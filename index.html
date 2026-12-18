@@ -497,10 +497,10 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 #inst{position:fixed;inset:0;z-index:200;display:none;background:rgba(6,12,28,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:Poppins,system-ui,sans-serif}
 #inst.on{display:block}
 #inst .sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;color:#141b2d;border-radius:26px 26px 0 0;padding:20px 20px calc(96px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
-#inst .top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
-#inst .top img{width:62px;height:62px;border-radius:16px;flex:none;box-shadow:0 4px 12px rgba(12,26,58,.25)}
-#inst h2{font-size:20px;line-height:1.2;font-weight:800;margin:0;color:#0c1a3a}
-#inst .top p{margin:3px 0 0;font-size:13.5px;color:#6b7387}
+#inst .ihd{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-right:44px;background:none;color:#141b2d;box-shadow:none;border-radius:0}
+#inst .ihd img{width:62px;height:62px;border-radius:16px;flex:none;box-shadow:0 4px 12px rgba(12,26,58,.25)}
+#inst h2{font-size:20px;line-height:1.2;font-weight:800;margin:0;color:#0c1a3a!important}
+#inst .ihd p{margin:3px 0 0;font-size:13.5px;color:#6b7387}
 #inst ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
 #inst li{display:flex;align-items:center;gap:12px;background:#f3f4f7;border-radius:16px;padding:11px 12px;font-size:15px;line-height:1.35}
 #inst li b{color:#0c1a3a}
@@ -1569,7 +1569,7 @@ route();
   const KEY = "mpg-install-later";
   const get = () => { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } };
   const put = v => { try { localStorage.setItem(KEY, String(v)); } catch (e) {} };
-  const head = (t, p) => `<button class="x" type="button" data-close aria-label="Fermer">×</button><div class="top"><img src="apple-touch-icon.png" alt=""><div><h2 id="insth">${t}</h2><p>${p}</p></div></div>`;
+  const head = (t, p) => `<button class="x" type="button" data-close aria-label="Fermer">×</button><div class="ihd"><img src="apple-touch-icon.png" alt=""><div><h2 id="insth">${t}</h2><p>${p}</p></div></div>`;
   function iosHtml() {
     return head("Installer Mali Prix sur votre iPhone", "Gratuit · l'icône s'ajoute à votre écran d'accueil")
       + (inApp ? `<p class="warn">Vous êtes dans WhatsApp, TikTok ou Facebook. Ouvrez d'abord ce lien dans <b>Safari</b> (menu ••• puis « Ouvrir dans Safari »), ou copiez le lien et collez-le dans Safari.</p>` : "")
