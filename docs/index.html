@@ -1,0 +1,1782 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mali Prix Global</title>
+<meta name="theme-color" content="#0c1a3a">
+<meta name="claude:search" content="Mali Prix Global, boutique de Bamako : catalogue d'électroménager, cuisine, informatique et mobilier de bureau avec affiches, prix de gros et de détail, panier et commande sur WhatsApp. Application mobile pour iPhone, à ajouter à l'écran d'accueil.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mali Prix">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<script src="mpg-web.js"></script>
+<link href="fonts/fonts.css" rel="stylesheet">
+<style>
+:root{--navy:#0c1a3a;--navy2:#1a2f66;--gold:#c9961c;--gold2:#f3cf63;--goldg:linear-gradient(135deg,#b8860b,#f3cf63 48%,#c9961c);--green:#1fae4b;--bg:#f4f4f1;--soft:#ebebe6;--card:#fff;--card2:#eef0f4;--ink:#141b2d;--mute:#6b7387;--line:#e6e6e1;--sh:0 1px 2px rgba(12,26,58,.05),0 6px 18px rgba(12,26,58,.07)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Poppins,system-ui,sans-serif}
+body{padding-bottom:104px}
+body.prod{padding-bottom:96px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+img{display:block;max-width:100%}
+.i{width:22px;height:22px;flex:none}
+.row{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.fill{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0}
+h1,h2,h3,p{margin:0}
+
+/* En-tête de l'accueil */
+.hd{background:var(--navy);background:radial-gradient(ellipse at 80% 0%,#24386f 0%,#0c1a3a 65%);color:#fff;padding:14px 16px 22px;border-radius:0 0 30px 30px}
+.hd .bar{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.hd .logo{width:150px;height:auto}
+.rb{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;margin-left:8px;color:#fff}
+.rb.lt{background:#fff;border-color:var(--line);color:var(--navy);box-shadow:var(--sh)}
+.cnt{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--goldg);color:var(--navy);font-size:11px;font-weight:700;line-height:19px;text-align:center}
+.hello{margin:14px 0 14px}
+.hello small{display:block;color:#aeb8d3;font-size:13px}
+.hello h1{font-size:22px;line-height:1.25;font-weight:700}
+.hello h1 b{color:var(--gold2);font-weight:700}
+.sb{background:#fff;border-radius:18px;height:54px;padding:0 6px 0 16px;color:var(--mute);box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.sb .i{color:var(--navy)}
+.sb span{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin-left:10px;font-size:14.5px}
+.sb i{font-style:normal;width:42px;height:42px;border-radius:13px;background:var(--goldg);color:var(--navy);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+
+/* Sections */
+.sec{margin-top:24px}
+.sh{padding:0 16px;margin-bottom:12px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.sh h2{font-size:18px;font-weight:700;line-height:1.2}
+.sh h2 small{display:block;font-size:12.5px;font-weight:400;color:var(--mute);margin-top:2px}
+.sh a{font-size:13.5px;font-weight:600;color:var(--gold);white-space:nowrap}
+.hs{display:-webkit-box;display:-webkit-flex;display:flex;overflow-x:auto;padding:2px 16px 8px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs>*{-webkit-flex:none;flex:none;scroll-snap-align:start;margin-right:12px}
+.hs>.rc{margin-right:4px}
+.hs>*:last-child{margin-right:0}
+
+/* Offres (carrousel) */
+.offer{width:calc(100vw - 32px);height:176px;border-radius:24px;position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 78% 70%,#36456f 0%,#16264f 55%,#0b1634 100%);display:block;box-shadow:var(--sh)}
+.offer svg{position:absolute;right:-6px;bottom:0;width:58%;height:100%}
+.offer .tx{position:absolute;left:18px;top:16px;width:52%}
+.offer em{display:block;font-style:normal;font-size:10px;font-weight:600;letter-spacing:.2px;text-transform:uppercase;color:var(--gold2);margin-bottom:6px}
+.offer b{display:block;font-size:19px;line-height:1.15;font-weight:700}
+.offer p{font-size:12px;color:#ccd4e8;margin-top:5px;line-height:1.35}
+.offer i{position:absolute;left:18px;bottom:16px;font-style:normal;background:var(--goldg);color:var(--navy);font-size:12.5px;font-weight:700;border-radius:999px;padding:7px 14px}
+.dots{-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin-top:6px}
+.dots i{width:7px;height:7px;border-radius:4px;background:#cfd1d8;margin:0 3px;-webkit-transition:width .25s;transition:width .25s}
+.dots i.on{width:22px;background:var(--gold)}
+
+/* Catégories rondes */
+.rc{width:84px;text-align:center;font-size:11px;font-weight:500;line-height:1.25;color:var(--ink)}
+.rc span{width:64px;height:64px;border-radius:50%;margin:0 auto 7px;background:#fff;box-shadow:var(--sh);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;color:var(--navy);border:2px solid #fff}
+.rc span .i{width:27px;height:27px}
+.rc.on span{background:var(--navy);color:var(--gold2);border-color:var(--gold)}
+
+/* Pastilles */
+.pills{display:-webkit-box;display:-webkit-flex;display:flex;overflow-x:auto;padding:2px 16px 6px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pill{-webkit-flex:none;flex:none;margin-right:8px;height:40px;padding:0 16px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:13.5px;font-weight:500;white-space:nowrap}
+.pill .i{width:18px;height:18px;margin-right:7px;color:var(--gold)}
+.pill.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.pill.on .i{color:var(--gold2)}
+
+/* Grille de produits */
+.grid{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:0 16px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.grid>.card{width:calc(50% - 6px);margin-bottom:12px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--sh);overflow:hidden;position:relative;width:168px}
+.card .pic{display:block;margin:6px 6px 0;border-radius:15px;background:var(--soft);position:relative;overflow:hidden;padding-top:133.3%}
+.card .pic img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.fav{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 2px 8px rgba(12,26,58,.15);color:var(--navy);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;z-index:2}
+.fav .i{width:18px;height:18px}
+.fav.on{color:#e0394a}
+.fav.on .i path{fill:currentColor}
+.badge{position:absolute;top:12px;left:12px;z-index:2;font-size:10.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--navy);color:var(--gold2)}
+.badge.promo{background:#e0394a;color:#fff}
+.card .cb{padding:9px 12px 12px}
+.card .nm{display:block;font-size:13px;font-weight:500;line-height:1.3;height:34px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.card .ct{font-size:11px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .pr{margin-top:6px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.amt{font-size:15px;font-weight:700;color:var(--navy);line-height:1.1}
+.amt small{display:block;font-size:10px;font-weight:500;color:var(--mute)}
+.amt span{font-size:10.5px;font-weight:600;white-space:nowrap}
+.add{width:36px;height:36px;border-radius:12px;background:var(--navy);color:var(--gold2);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none}
+.add .i{width:20px;height:20px}
+
+/* Bande avantages */
+.perks{margin:22px 16px 0;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px 6px}
+.perks div,.perks a{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;font-size:11px;font-weight:500;line-height:1.3;padding:0 4px}
+.perks .i{display:block;margin:0 auto 6px;color:var(--gold);width:24px;height:24px}
+
+/* Bandeau entreprises */
+.biz{margin:24px 16px 0;border-radius:22px;background:var(--goldg);color:var(--navy);padding:16px}
+.biz .ic{width:52px;height:52px;border-radius:16px;background:rgba(12,26,58,.12);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin-right:12px;-webkit-flex:none;flex:none}
+.biz .ic .i{width:28px;height:28px}
+.biz b{display:block;font-size:15.5px;line-height:1.25}
+.biz small{font-size:12px;font-weight:500}
+.biz .go{width:40px;height:40px;border-radius:50%;background:var(--navy);color:var(--gold2);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-flex:none;flex:none;margin-left:8px}
+
+/* En-tête des pages */
+.ph{padding:12px 16px 10px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;background:var(--bg);position:-webkit-sticky;position:sticky;top:0;z-index:20}
+.ph h1{font-size:18px;font-weight:700;text-align:center;-webkit-box-flex:1;-webkit-flex:1;flex:1;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph .rb{margin:0}
+.tools{padding:4px 16px 12px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;font-size:13px;color:var(--mute)}
+.tools b{color:var(--ink)}
+.sort button{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:999px;margin-left:4px;color:var(--mute)}
+.sort button.on{background:#fff;color:var(--navy);box-shadow:var(--sh);font-weight:600}
+
+/* Page catégories */
+.cg{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;padding:0 16px}
+.ctile{width:calc(50% - 6px);margin-bottom:12px;background:#fff;border-radius:20px;box-shadow:var(--sh);overflow:hidden;display:block}
+.ctile .im{margin:6px 6px 0;border-radius:15px;background:var(--soft);height:120px;overflow:hidden;position:relative}
+.ctile .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ctile .im .i{position:absolute;left:8px;top:8px;width:34px;height:34px;padding:7px;border-radius:50%;background:var(--navy);color:var(--gold2)}
+.ctile .lb{padding:10px 12px 12px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.ctile b{display:block;font-size:13.5px;line-height:1.25}
+.ctile small{font-size:11.5px;color:var(--mute)}
+.ctile .lb>.i{width:28px;height:28px;padding:6px;border-radius:50%;background:var(--bg);color:var(--navy);margin-left:6px}
+
+/* Fiche produit */
+.pv{position:relative;background:var(--soft);border-radius:0 0 30px 30px;padding:66px 0 18px}
+.pv .tb{position:absolute;left:16px;right:16px;top:12px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;z-index:3}
+.pv .tb .rb{margin:0 0 0 8px}
+.pv .tb .rb:first-child{margin:0}
+.pv .frame{display:block;width:72%;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(12,26,58,.22);position:relative;background:#fff}
+.pv .frame .zh{position:absolute;right:10px;bottom:10px;background:rgba(12,26,58,.78);color:#fff;font-size:11.5px;font-weight:500;padding:5px 10px 5px 8px;border-radius:999px}
+.pv .frame .zh .i{width:15px;height:15px;margin-right:4px}
+.pv .frame .badge{top:10px;left:10px}
+.thumbs{padding:16px 16px 0}
+.thumbs p{font-size:12px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.thumbs .hs{padding:0}
+.th{width:58px;height:58px;border-radius:14px;overflow:hidden;background:#fff;border:2px solid transparent;display:block}
+.th.on{border-color:var(--gold)}
+.th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.det{padding:18px 16px 0}
+.det .cat{font-size:12.5px;font-weight:600;color:var(--gold);display:inline-block}
+.det h1{font-size:20px;line-height:1.3;font-weight:700;margin-top:4px}
+.det .big{font-size:26px;font-weight:800;color:var(--navy);margin-top:8px;line-height:1.1}
+.det .big span{font-size:14px;font-weight:600;margin-left:5px}
+.det .big em{display:inline-block;font-style:normal;font-size:11px;font-weight:700;color:#fff;background:#e0394a;border-radius:999px;padding:3px 9px;margin-left:8px;vertical-align:middle}
+.box{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px 16px;margin-top:14px}
+.box h2{font-size:15px;font-weight:700}
+.box h2 small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.opt{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px}
+.opt button{border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;margin:0 8px 8px 0;text-align:left;font-size:13px;font-weight:600}
+.opt button small{display:block;font-size:11.5px;font-weight:500;color:var(--mute)}
+.opt button.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.opt button.on small{color:var(--gold2)}
+.spec{list-style:none;margin:8px 0 0;padding:0}
+.spec li{-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;font-size:13.5px;padding:4px 0}
+.spec .i{width:19px;height:19px;color:var(--gold);margin:1px 9px 0 0}
+.qty{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.step{background:var(--bg);border-radius:999px;padding:4px}
+.step button{width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:var(--sh);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;color:var(--navy)}
+.step button.pl{background:var(--navy);color:var(--gold2)}
+.step .i{width:18px;height:18px}
+.step output{min-width:40px;text-align:center;font-weight:700;font-size:16px}
+.step.sm button{width:30px;height:30px}
+.step.sm .i{width:15px;height:15px}
+.step.sm output{min-width:30px;font-size:14px}
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -6px 24px rgba(12,26,58,.12);padding:12px 16px 14px}
+.obar .t{font-size:11.5px;color:var(--mute);margin-right:10px}
+.obar .t b{display:block;font-size:16px;color:var(--navy);white-space:nowrap}
+.obar .wa{width:50px;height:50px;border-radius:16px;background:var(--green);color:#fff;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin-right:8px;-webkit-flex:none;flex:none}
+.obar .wa .i{width:25px;height:25px}
+.btn{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;height:50px;border-radius:16px;font-weight:700;font-size:14.5px;width:100%}
+.btn .i{margin-right:8px;width:20px;height:20px}
+.btn.gold{background:var(--goldg);color:var(--navy)}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.navy .i{color:var(--gold2)}
+.btn.green{background:var(--green);color:#fff}
+.btn.line{border:1.5px solid var(--navy);color:var(--navy);background:#fff}
+
+/* Orange Money */
+.om .oh{margin-bottom:10px}
+.om .oi{width:42px;height:42px;border-radius:13px;background:#ff7900;color:#fff;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin-right:10px;-webkit-flex:none;flex:none}
+.onum{background:var(--bg);border-radius:14px;padding:10px 12px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.onum span{display:block;font-size:11.5px;color:var(--mute)}
+.onum b{font-size:19px;letter-spacing:.5px;color:var(--navy)}
+.cpy{background:var(--navy);color:#fff;font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:12px}
+.cpy .i{width:16px;height:16px;margin-right:5px;color:var(--gold2)}
+.steps{margin:12px 0 12px;padding:0 0 0 20px;font-size:13px;color:var(--ink)}
+.steps li{margin-bottom:5px}
+.note{font-size:12.5px;color:var(--mute);margin-top:10px;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
+.note .i{width:18px;height:18px;color:var(--gold);margin:1px 8px 0 0}
+
+/* Panier */
+.ci{background:#fff;border-radius:20px;box-shadow:var(--sh);padding:8px;margin:0 16px 12px;-webkit-box-align:stretch;-webkit-align-items:stretch;align-items:stretch}
+.ci .im{width:84px;height:96px;border-radius:14px;overflow:hidden;background:var(--soft);-webkit-flex:none;flex:none;display:block}
+.ci .im img{width:100%;height:100%;object-fit:cover;object-position:top}
+.ci .in{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0;padding:4px 4px 2px 12px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.ci .nm{font-size:13px;font-weight:600;line-height:1.3;max-height:34px;overflow:hidden}
+.ci .op{font-size:11.5px;color:var(--mute)}
+.ci .bt{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.ci .rm{position:absolute;right:10px;top:10px;color:var(--mute)}
+.ci .rm .i{width:18px;height:18px}
+.ci{position:relative}
+.ci .nm{padding-right:24px}
+.sum{margin:4px 16px 0}
+.sum .ln{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;font-size:13.5px;padding:5px 0;color:var(--mute)}
+.sum .ln b{color:var(--ink);font-weight:600;text-align:right}
+.sum .tt{border-top:1px dashed var(--line);margin-top:6px;padding-top:10px}
+.sum .tt span{color:var(--ink);font-weight:700}
+.sum .tt b{font-size:19px;color:var(--navy);font-weight:800}
+.sum .btn{margin-top:12px}
+.empty{text-align:center;padding:40px 30px 10px;color:var(--mute);font-size:14px}
+.empty .ei{width:84px;height:84px;border-radius:50%;background:#fff;box-shadow:var(--sh);margin:0 auto 16px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;color:var(--gold)}
+.empty .ei .i{width:38px;height:38px}
+.empty b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.empty .btn{margin-top:18px}
+
+/* Recherche */
+.sfield{-webkit-box-flex:1;-webkit-flex:1;flex:1;background:#fff;border-radius:16px;height:48px;padding:0 14px;margin-left:10px;box-shadow:var(--sh);color:var(--navy)}
+.sfield input{border:0;outline:0;background:none;font:inherit;font-size:15px;margin-left:8px;width:100%;color:var(--ink)}
+.hint{padding:6px 16px 10px;font-size:13px;font-weight:600;color:var(--mute)}
+
+/* Contact */
+.ccard{background:#fff;border-radius:20px;box-shadow:var(--sh);margin:0 16px 14px;padding:14px 16px}
+.ccard h2{font-size:15.5px;font-weight:700;margin-bottom:8px}
+.cl{padding:9px 0;border-top:1px solid var(--line)}
+.cl:first-of-type{border-top:0}
+.cl .cic{width:42px;height:42px;border-radius:13px;background:var(--bg);color:var(--navy);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;margin-right:12px;-webkit-flex:none;flex:none}
+.cl .cic.g{background:var(--green);color:#fff}
+.cl div{-webkit-box-flex:1;-webkit-flex:1;flex:1;font-size:12px;color:var(--mute)}
+.cl div b{display:block;font-size:14.5px;color:var(--ink)}
+.cl>.i{color:var(--mute);width:18px;height:18px}
+.ccard p{font-size:13px;color:var(--ink)}
+
+/* Pied de page */
+.cfoot{margin:26px 16px 0;background:var(--navy);color:#d6dcec;border-radius:24px;padding:18px 16px;font-size:12.5px}
+.cfoot .k{color:var(--gold2);font-weight:700;font-size:14px;margin-bottom:4px}
+.cfoot .slog{color:#fff;font-size:13px;margin-bottom:12px}
+.cfoot .slog b{color:var(--gold2)}
+.cfoot .cb a{-webkit-box-flex:1;-webkit-flex:1;flex:1;border-radius:14px;padding:9px 10px;font-size:12.5px;font-weight:600;color:#fff;white-space:nowrap}
+.cfoot .cb a .i{width:20px;height:20px;margin-right:7px}
+.cfoot .cb a small{display:block;font-size:10.5px;font-weight:500;opacity:.85}
+.cfoot .cb .w{background:var(--green);margin-right:8px}
+.cfoot .cb .t{background:rgba(255,255,255,.1)}
+.cfoot .ml{margin-top:10px;color:#fff}
+.cfoot .ml .i,.cfoot .nt .i{width:18px;height:18px;margin-right:8px;color:var(--gold2)}
+.cfoot .nt{margin-top:8px;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start;line-height:1.45}
+.cfoot .nt b{color:#fff}
+.foot{text-align:center;font-size:11.5px;color:var(--mute);padding:18px 0 6px}
+
+/* Barre de navigation flottante */
+.nav{position:fixed;left:14px;right:14px;bottom:14px;z-index:40;height:66px;border-radius:33px;background:var(--navy);box-shadow:0 12px 30px rgba(12,26,58,.35);padding:0 9px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.nav a{height:48px;min-width:48px;border-radius:24px;color:#aab4cf;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;position:relative;font-size:13px;font-weight:600}
+.nav a span{display:none}
+.nav a.on{background:var(--goldg);color:var(--navy);padding:0 15px 0 12px}
+.nav a.on span{display:inline;margin-left:7px}
+.nav .cnt{top:4px;right:2px;min-width:17px;height:17px;line-height:17px;font-size:10px}
+.nav a.on .cnt{background:var(--navy);color:var(--gold2)}
+body.prod .nav{display:none}
+
+.toast{position:fixed;left:50%;bottom:96px;-webkit-transform:translate(-50%,20px);transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;-webkit-transition:all .25s;transition:all .25s;z-index:60;white-space:nowrap}
+.toast.on{opacity:1;-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
+
+/* ===== Thème sombre (html.dark) ===== */
+html.dark{--bg:#0a0e18;--soft:#0f1420;--card:#151b29;--card2:#1e2536;--ink:#f2f3f7;--mute:#8d95a9;--line:rgba(255,255,255,.07);--sh:0 10px 26px rgba(0,0,0,.35)}
+html.dark,html.dark body{background:var(--bg)}
+html.dark .hd{background:none;padding:16px 16px 6px;border-radius:0}
+html.dark .hd .logo{width:136px}
+html.dark .hello small{color:var(--mute)}
+html.dark .rb,html.dark .rb.lt{background:var(--card);border:1px solid var(--line);color:#fff;box-shadow:none}
+html.dark .sb{background:var(--card);border:1px solid var(--line);box-shadow:none;color:var(--mute)}
+html.dark .sb .i{color:#fff}
+html.dark .offer{background:radial-gradient(ellipse at 80% 75%,#3a3220 0%,#1b2131 50%,#121827 100%);border:1px solid rgba(243,207,99,.16)}
+html.dark .offer p{color:#a9b0c2}
+html.dark .dots i{background:#2a3246}
+html.dark .pill{background:var(--card);border-color:var(--line);color:var(--ink)}
+html.dark .pill .i{color:var(--gold2)}
+html.dark .pill.on{background:var(--goldg);border-color:transparent;color:var(--navy);font-weight:600}
+html.dark .pill.on .i{color:var(--navy)}
+html.dark .card{background:var(--card);border:1px solid var(--line)}
+html.dark .card .pic{background:var(--soft)}
+html.dark .fav{background:rgba(10,14,24,.72);color:#fff;box-shadow:none;border:1px solid rgba(255,255,255,.12)}
+html.dark .fav.on{color:#ff5d6c}
+html.dark .badge{background:rgba(10,14,24,.88);border:1px solid rgba(243,207,99,.35)}
+html.dark .amt{color:#fff}
+html.dark .amt span{color:var(--gold2)}
+html.dark .add{background:var(--goldg);color:var(--navy)}
+html.dark .perks{background:var(--card);border:1px solid var(--line)}
+html.dark .ph{background:var(--bg)}
+html.dark .sort button.on{background:var(--card);color:#fff;box-shadow:none;border:1px solid var(--line)}
+html.dark .ctile{background:var(--card);border:1px solid var(--line)}
+html.dark .ctile .lb>.i{background:var(--card2);color:#fff}
+html.dark .ctile .im .i{background:rgba(10,14,24,.85);border:1px solid rgba(243,207,99,.4)}
+html.dark .pv{background:radial-gradient(ellipse at 50% 40%,#2b3452 0%,#151c2e 48%,var(--bg) 78%);border-radius:0;padding-bottom:6px}
+html.dark .pv .frame{width:64%;box-shadow:0 34px 60px rgba(0,0,0,.65),0 0 0 1px rgba(243,207,99,.28);background:var(--card)}
+html.dark .th{background:var(--card);border-color:var(--line)}
+html.dark .det{margin:14px 12px 0;padding:16px 14px 4px;border-radius:26px;background:rgba(30,37,54,.55);border:1px solid var(--line)}
+html.dark .det .big{color:#fff}
+html.dark .det .big span{color:var(--gold2)}
+html.dark .box{background:var(--card);border:1px solid var(--line);box-shadow:none}
+html.dark .opt button{border-color:rgba(255,255,255,.12)}
+html.dark .opt button.on{background:var(--goldg);color:var(--navy);border-color:transparent}
+html.dark .opt button.on small{color:var(--navy)}
+html.dark .step{background:var(--soft)}
+html.dark .step button{background:var(--card2);color:#fff;box-shadow:none}
+html.dark .step button.pl{background:var(--goldg);color:var(--navy)}
+html.dark .obar{background:rgba(21,27,41,.97);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+html.dark .obar .t b{color:#fff}
+html.dark .obar .btn{border-radius:999px}
+html.dark .obar .wa{border-radius:50%}
+html.dark .btn.navy{background:var(--card2);color:#fff}
+html.dark .onum{background:var(--soft)}
+html.dark .onum b{color:#fff}
+html.dark .cpy{background:var(--card2)}
+html.dark .ci{background:var(--card);border:1px solid var(--line);box-shadow:none}
+html.dark .sum .tt b{color:var(--gold2)}
+html.dark .empty .ei{background:var(--card);border:1px solid var(--line)}
+html.dark .empty b{color:#fff}
+html.dark .sfield{background:var(--card);border:1px solid var(--line);box-shadow:none;color:#fff}
+html.dark .ccard{background:var(--card);border:1px solid var(--line);box-shadow:none}
+html.dark .cl .cic{background:var(--card2);color:#fff}
+html.dark .cfoot{background:linear-gradient(160deg,#1b2440,#10162a);border:1px solid rgba(243,207,99,.18)}
+html.dark .nav{background:#181e2e;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.6)}
+html.dark .nav a{color:#8e97ad}
+html.dark .toast{background:#fff;color:var(--navy)}
+.stage{position:relative;width:86%;height:44px;margin:-14px auto 0;border-radius:50%;border:1.5px solid rgba(243,207,99,.45);background:radial-gradient(ellipse at 50% 50%,rgba(243,207,99,.22),rgba(243,207,99,0) 70%)}
+.stage i{position:absolute;left:50%;bottom:-11px;-webkit-transform:translateX(-50%);transform:translateX(-50%);font-style:normal;font-size:10.5px;font-weight:600;background:var(--card2);color:var(--gold2);border:1px solid rgba(243,207,99,.4);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.thumbs{padding-top:22px}
+.pv .frame{background:#fff}
+.mode{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;margin-top:10px;background:var(--soft);border-radius:16px;padding:4px}
+.mode button{-webkit-box-flex:1;-webkit-flex:1;flex:1;height:40px;border-radius:12px;font-size:13px;font-weight:600;color:var(--mute)}
+.mode button .i{width:17px;height:17px;margin-right:6px}
+.mode button.on{background:var(--goldg);color:var(--navy)}
+.mode button span{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center}
+/* Écran d'accueil (bienvenue) */
+body.welc{padding:0}
+body.welc .nav{display:none}
+.wel{position:relative;height:100vh;min-height:640px;overflow:hidden;background:var(--bg)}
+.wel .art{position:absolute;left:0;right:0;top:0;height:74%;overflow:hidden}
+.wel .art .bsvg{width:100%;height:100%;display:block}
+.wel .art:after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to bottom,rgba(10,14,24,0),rgba(10,14,24,.85) 60%,#0a0e18)}
+.wel .top{position:absolute;left:20px;right:20px;top:18px;-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between;z-index:2}
+.wel .top img{width:150px}
+.wel .tag{display:inline-block;background:var(--goldg);color:var(--navy);font-size:12px;font-weight:700;border-radius:999px;padding:6px 14px}
+.wel .tx{position:absolute;left:22px;right:22px;bottom:150px;z-index:2}
+.wel h1{font-size:38px;line-height:1.08;font-weight:800;color:#fff;margin-top:12px}
+.wel h1 b{color:var(--gold2)}
+.wel p{color:#b9c0d0;font-size:14px;margin-top:10px}
+.swipe{position:absolute;left:22px;right:22px;bottom:44px;height:68px;border-radius:34px;background:rgba(30,37,54,.85);border:1px solid rgba(255,255,255,.1);z-index:3}
+.swipe .knob{position:absolute;left:6px;top:6px;width:56px;height:56px;border-radius:50%;background:var(--goldg);color:var(--navy);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;box-shadow:0 6px 18px rgba(201,150,28,.45)}
+.swipe .knob .i{width:26px;height:26px}
+.swipe span{position:absolute;left:76px;right:20px;top:0;line-height:68px;color:#dfe3ec;font-weight:600;font-size:14.5px}
+.swipe span i{font-style:normal;color:var(--gold2);letter-spacing:-2px;margin-left:8px}
+
+/* Finitions */
+.sb a{color:inherit}
+.sb .fill span{margin-left:10px;font-size:14.5px}
+.chipsr{margin-top:12px}
+.chipsr span{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;font-size:11.5px;font-weight:500;color:#d7ddec;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 11px 5px 8px;margin-right:8px;white-space:nowrap}
+.chipsr .i{width:16px;height:16px;margin-right:6px;color:var(--gold2)}
+html.dark .chipsr span{color:var(--mute);background:var(--card);border-color:var(--line)}
+.sh a .i{width:16px;height:16px;margin-left:2px}
+.ctile .im img{object-position:center 38%}
+.stage i{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.stage i .i{width:14px;height:14px;margin-right:5px}
+.ptrust{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 4px}
+.ptrust span,.ptrust a{-webkit-box-flex:1;-webkit-flex:1;flex:1;text-align:center;font-size:10.5px;font-weight:500;line-height:1.3;color:var(--mute);border-left:1px solid var(--line)}
+.ptrust span:first-child,.ptrust a:first-child{border-left:0}
+.ptrust .i{display:block;margin:0 auto 4px;width:20px;height:20px;color:var(--gold)}
+html.dark .nav a.on{color:var(--navy)}
+html:not(.dark) .stage i{color:#8a6408;background:#fff;border-color:rgba(201,150,28,.5)}
+.flogo{width:170px;margin:0 0 6px -4px}
+.cfoot .k{margin-top:4px}
+
+/* Bandeaux du matin en haut de l'accueil */
+.top{background:var(--navy);color:#fff;border-radius:0 0 28px 28px;overflow:hidden;box-shadow:0 10px 30px rgba(12,26,58,.25);padding-bottom:16px}
+html.dark .top{background:#101830;box-shadow:0 10px 30px rgba(0,0,0,.45);border:1px solid rgba(243,207,99,.12);border-top:0}
+.bn{display:-webkit-box;display:-webkit-flex;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.bn::-webkit-scrollbar{display:none}
+.bs{-webkit-flex:none;flex:none;width:100%;position:relative;display:block;scroll-snap-align:start}
+.bw{display:block;position:relative;padding-top:100%;overflow:hidden;background:#1a2440}
+.bph{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center bottom;display:block}
+.bsh{position:absolute;left:0;top:0;right:0;height:52%;background:linear-gradient(180deg,rgba(8,16,38,.78) 0%,rgba(8,16,38,.5) 45%,rgba(8,16,38,0) 100%)}
+.bw svg{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.blogo{position:absolute;left:2.5%;top:2.7%;width:47%;height:auto}
+.bt{position:absolute;right:12px;top:16px;width:48%;text-align:right;font-size:11.5px;line-height:1.35;color:#d6dcec}
+.bt em{display:block;font-style:normal;font-size:8.6px;font-weight:600;letter-spacing:.2px;white-space:nowrap;color:var(--gold2);margin-bottom:5px;text-transform:uppercase}
+.bt b{display:block;font-size:16px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:3px}
+.bt b::after{content:"";display:block;width:30px;height:3px;border-radius:3px;background:var(--goldg);margin:6px 0 0 auto}
+.bt i{font-style:normal;display:table;margin:9px 0 0 auto;background:var(--goldg);color:var(--navy);font-weight:700;font-size:12px;border-radius:999px;padding:5px 8px 5px 12px}
+.bt i .i{width:14px;height:14px;margin-left:2px;vertical-align:-3px}
+.bdots{margin-top:10px}
+.bdots i{background:rgba(255,255,255,.3)}
+.bdots i.on{background:var(--gold2)}
+.cinfo{padding:12px 16px 0}
+.tb2{margin-bottom:12px}
+.tb2 .slog{font-size:12px;color:#c5cde0;line-height:1.35}
+.tb2 .slog b{color:var(--gold2);font-size:13px;letter-spacing:.3px}
+.top .rb{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff}
+html.dark .top .sb{background:#1a2238;border-color:rgba(255,255,255,.1)}
+html.dark .top .chipsr span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#c5cde0}
+/* ===== 2.5 : étiquettes cliquables, rupture de stock, espace vendeur, notifications ===== */
+.chipsr a{display:block}
+.chipsr span::after{content:"\203A";margin-left:6px;font-size:14px;line-height:1;color:var(--gold2)}
+.ptrust a{color:var(--ink)}
+.ptrust a::after{content:"Voir \203A";display:block;font-size:9.5px;font-weight:600;color:var(--gold);margin-top:2px}
+.ptrust a u,.perks a u{display:block;text-decoration:none;font-size:9.5px;font-weight:600;color:var(--gold);margin-top:2px}
+.qty h2 small a{color:var(--gold);font-weight:600}
+.badge.out{background:#5b6170;color:#fff;border:0}
+.card.rupt .pic img{opacity:.55;-webkit-filter:grayscale(.7);filter:grayscale(.7)}
+.add.off{background:var(--soft);color:var(--mute)}
+.stk{display:-webkit-inline-box;display:-webkit-inline-flex;display:inline-flex;margin-top:8px;background:#fde8ea;color:#c62f3e;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 11px 4px 7px}
+.stk .i{width:16px;height:16px;margin-right:5px}
+.btn.off{background:var(--soft);color:var(--mute)}
+.op.out{color:#c62f3e;font-weight:600}
+.own{border:1.5px dashed var(--gold)}
+.own .btn{margin-top:10px}
+.ownbar{margin:14px 16px 0;padding:10px 14px;border-radius:16px;background:var(--goldg);color:var(--navy);font-size:13px;font-weight:700}
+.ownbar .i{width:18px;height:18px;margin-right:8px}
+.vfield{background:var(--bg);border-radius:14px;height:50px;padding:0 14px;margin:12px 0;color:var(--navy)}
+.vfield input{border:0;outline:0;background:none;font:inherit;font-size:16px;margin-left:8px;width:100%;color:var(--ink);letter-spacing:2px}
+.vl img{width:44px;height:52px;border-radius:10px;object-fit:cover;object-position:top;margin-right:10px;-webkit-flex:none;flex:none;background:var(--soft)}
+.vl .cpy{margin-left:8px;-webkit-flex:none;flex:none}
+.vlink{color:var(--mute);text-decoration:underline}
+.info .btn{margin-top:10px}
+.info p+p{margin-top:8px}
+html.dark .stk{background:rgba(224,57,74,.16);color:#ff8f99}
+html.dark .op.out{color:#ff8f99}
+html.dark .vfield{background:var(--card2)}
+html.dark .ptrust a{color:var(--ink)}
+.badge.low{background:var(--goldg);color:var(--navy);max-width:calc(100% - 50px);line-height:1.25;border-radius:12px;white-space:normal}
+.stk.low{background:#fdf1d2;color:#8a5d00}
+.stk.ok{background:#e3f6e9;color:#167a36}
+html.dark .stk.ok{background:rgba(31,174,75,.16);color:#6fdc94}
+html.dark .stk.low{background:rgba(243,207,99,.16);color:var(--gold2)}
+.seg{display:-webkit-box;display:-webkit-flex;display:flex;margin-top:10px}
+.seg .btn{-webkit-box-flex:1;-webkit-flex:1;flex:1;margin:0;height:auto;min-height:50px;padding:6px 4px;font-size:12.5px;line-height:1.2;text-align:center;-webkit-box-orient:vertical;-webkit-flex-direction:column;flex-direction:column}
+.seg .btn+.btn{margin-left:6px}
+.seg .btn .i{margin:0 0 3px}
+.seg .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg .btn.on .i{color:var(--gold2)}
+.nrow{margin-top:10px;padding:8px 8px 8px 14px;border-radius:16px;border:1.5px solid var(--navy);font-weight:700;font-size:14px;color:var(--navy)}
+.nrow.on{background:var(--navy);color:#fff}
+.nrow input{width:64px;height:38px;margin:0 8px;border:0;border-radius:10px;background:var(--bg);text-align:center;font:inherit;font-size:18px;color:var(--ink);-webkit-flex:none;flex:none}
+.nrow .cpy{margin-left:auto;background:var(--goldg);color:var(--navy)}
+.own .hint{font-size:12.5px;color:var(--mute);margin-top:8px}
+html.dark .nrow{border-color:var(--gold);color:var(--ink)}
+.ostk{display:block;font-size:11.5px;font-weight:700;color:var(--gold);margin-top:3px}
+.ostk.out{color:#c62f3e}
+</style>
+<style>
+/* ===== Affiches du dossier (2.1) ===== */
+.aff{width:150px}
+.grid>.aff{width:calc(50% - 6px)}
+.aff .pic{padding-top:125%;background:var(--soft)}
+.aff .pic img{object-fit:contain;object-position:center}
+.aff .cb{padding:8px 12px 11px}
+.aff .nm{height:auto;-webkit-line-clamp:1;font-size:12.5px}
+.aff .ct{color:var(--gold)}
+.apg{padding:0 16px}
+.apg .frame{display:block;width:100%;border:0;padding:0;margin:4px 0 0;border-radius:18px;overflow:hidden;background:var(--soft);box-shadow:var(--sh);position:relative}
+.apg .frame img{display:block;width:100%;height:auto;min-height:200px}
+.apg .hint{text-align:center;font-size:12.5px;color:var(--mute);margin:10px 0 14px}
+.apg .hint .i{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
+.apg .btn{margin-top:4px}
+.apg .note{margin-top:14px}
+/* ===== 2.6 : visionneuse avec zoom, accueil sans doublons, partage, recherche ===== */
+.card .nm{height:51px;-webkit-line-clamp:3}
+.aff .nm{height:51px;-webkit-line-clamp:3;font-size:13px}
+.card .ct.when{color:var(--gold);font-weight:600}
+html.dark .card .ct.when{color:var(--gold2)}
+button.stage{display:block;padding:0;font:inherit;cursor:pointer;color:inherit}
+.pv .frame .zh{top:10px;right:10px;bottom:auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;z-index:2}
+.pv .frame .zh .i{width:15px;height:15px;margin-right:4px}
+.pv{padding-bottom:26px}
+.zv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:#05070d;color:#fff;-webkit-user-select:none;user-select:none;-webkit-transition:background .15s;transition:background .15s}
+.zv[hidden]{display:none}
+.zvst{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;touch-action:none}
+.zvst img{position:absolute;left:0;top:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;will-change:transform;-webkit-user-drag:none}
+.zvtop{position:absolute;left:0;right:0;top:0;padding:12px 12px 26px 16px;background:linear-gradient(rgba(5,7,13,.88),rgba(5,7,13,0))}
+.zvtop p{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:10px}
+.zvtop{pointer-events:none}
+.zvx{pointer-events:auto;background:rgba(255,255,255,.95);color:var(--navy);font-weight:700;font-size:14px;padding:10px 16px 10px 12px;border-radius:999px;-webkit-flex:none;flex:none}
+.zvx .i{width:18px;height:18px;margin-right:4px}
+.zvbar{position:absolute;left:50%;bottom:22px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(20,26,40,.9);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px}
+.zvbar button{min-width:48px;height:44px;border-radius:999px;font-size:22px;font-weight:600;color:#fff;line-height:1}
+.zvbar #zvpct{font-size:13px;min-width:88px;background:rgba(255,255,255,.1)}
+.zvhint{position:absolute;left:20px;right:20px;bottom:88px;text-align:center;font-size:12.5px;line-height:1.4;color:#e6e9f2;-webkit-transition:opacity .6s;transition:opacity .6s;pointer-events:none}
+.zvhint span{display:inline-block;background:rgba(20,26,40,.88);border-radius:14px;padding:7px 12px}
+.zvhint.off{opacity:0}
+.zvld{position:absolute;left:50%;top:66px;-webkit-transform:translateX(-50%);transform:translateX(-50%);font-size:12px;white-space:nowrap;background:rgba(20,26,40,.9);padding:6px 12px;border-radius:999px;pointer-events:none}
+.zvld[hidden]{display:none}
+body.zvon{overflow:hidden}
+.feat .nt2{font-size:13px;color:var(--mute);margin-top:6px}
+.feat .btn{margin-top:10px;height:46px}
+.feat .btn.line{background:transparent}
+html.dark .btn.line{border-color:var(--gold2);color:var(--gold2)}
+.grp{padding:6px 16px 10px;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.sh .clr{color:var(--mute);font-weight:500}
+.offl{margin:12px 16px 0;padding:10px 14px;border-radius:14px;background:#fff4d6;color:#7a5600;font-size:12.5px;font-weight:600;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
+.offl .i{width:18px;height:18px;margin-right:8px;-webkit-flex:none;flex:none}
+html.dark .offl{background:rgba(243,207,99,.12);color:var(--gold2)}
+.qchips{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:0 16px 4px}
+.qchips button{height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500;margin:0 8px 8px 0}
+.qchips button .i{width:15px;height:15px;margin-right:6px;color:var(--gold)}
+.qchips button span{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.hint.row{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.hint .clr{font-weight:500;color:var(--gold)}
+.shr .btn{margin-top:10px}
+.ver{text-align:center;font-size:11px;color:var(--mute);margin-top:-2px}
+.empty .btn+.btn{margin-top:10px}
+</style>
+<link rel="stylesheet" href="web.css">
+</head>
+<body>
+<main id="app"></main>
+<nav class="nav row" id="nav" aria-label="Menu"></nav>
+<div class="toast" id="toast" role="status"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></symbol>
+  <symbol id="c-tout" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+  <symbol id="c-mobilier" viewBox="0 0 24 24"><path d="M3 9h18M5 9v10M19 9v10M13 9v6h6"/></symbol>
+  <symbol id="c-menager" viewBox="0 0 24 24"><path d="M7 3h10v18H7zM7 10h10M10 6v2M10 13v3"/></symbol>
+  <symbol id="c-cuisine" viewBox="0 0 24 24"><path d="M4 10h16v3a7 7 0 0 1-7 7h-2a7 7 0 0 1-7-7zM2 10h2M20 10h2M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2"/></symbol>
+  <symbol id="c-maison" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10M10 20v-6h4v6"/></symbol>
+  <symbol id="c-info" viewBox="0 0 24 24"><path d="M5 5h14v10H5zM2 19h20"/></symbol>
+  <symbol id="c-audio" viewBox="0 0 24 24"><path d="M7 3h10v18H7z"/><circle cx="12" cy="14" r="3"/><path d="M12 7.5v.01"/></symbol>
+  <symbol id="c-tv" viewBox="0 0 24 24"><path d="M3 5h18v12H3zM8 21h8M12 17v4"/></symbol>
+  <symbol id="c-coffre" viewBox="0 0 24 24"><path d="M4 4h16v15H4zM7 19v2M17 19v2"/><circle cx="12" cy="11.5" r="3"/></symbol>
+  <symbol id="c-pro" viewBox="0 0 24 24"><path d="M3 8h18v11H3zM8 8V5h8v3M3 13h18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 10"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V4h10v17M14 9h6v12M2 21h20M7 8h1M10 8h1M7 12h1M10 12h1M7 16h1M10 16h1M17 13h.01M17 17h.01"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M4 7h15a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h11v3"/><path d="M16 13.5h.01"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><path d="M9 9h11v11H9z"/><path d="M5 15H4V4h11v1"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-9.2-9.4C1.7 7.4 3.8 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.2 0 5.3 2.9 4.2 6.1C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+<symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.3 12.4a10 10 0 0 1 13.4 0M8.7 15.9a5 5 0 0 1 6.6 0"/><path d="M12 19.5h.01M3 3l18 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+<symbol id="i-auto" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+</svg>
+<script>
+(function () {
+"use strict";
+const PHONE = "22368353554";
+const CATS = [
+  ["tout","Tout"],
+  ["mobilier","Mobilier de bureau"],
+  ["menager","Électroménager"],
+  ["cuisine","Cuisine"],
+  ["maison","Maison et beauté"],
+  ["info","Informatique et bureautique"],
+  ["audio","Audio et son"],
+  ["tv","TV et image"],
+  ["coffre","Coffres-forts"],
+  ["pro","Équipement professionnel"]
+];
+
+// Produits des affiches Mali Prix. o = tailles ou modèles avec leur prix.
+const BUILTIN = [
+  {c:"mobilier",i:"p03",n:"Bureau de direction",d:"Robuste et durable, design moderne, finition soignée",o:[["1m80",195000],["1m60",165000],["1m40",115000]]},
+  {c:"mobilier",i:"p02",n:"Bureau de direction en L, Bureau Luxe 1,60 m",d:"Marron foncé, pieds métalliques argentés, panneaux ajourés et liserés dorés",p:186000},
+  {c:"mobilier",i:"p07",n:"Bureau de direction 120 cm",d:"Bois foncé et blanc, longueur 120 cm",p:110000,nw:1},
+  {c:"mobilier",i:"p01",n:"Table de conférence / réunion",d:"Design moderne, grande capacité, plateau robuste",o:[["Modèle 2,40 m",250000],["Modèle 3,00 m",350000]]},
+  {c:"mobilier",i:"p08",n:"Bureau de travail avec cloison",d:"Caisson de 3 tiroirs, tiroir avec serrure, 120 x 110 x 60 cm",p:175000},
+  {c:"mobilier",i:"p09",n:"Bureau de travail d'angle (L) 1,60 m",d:"3 tiroirs, tiroir avec serrure, rangement à portes coulissantes",p:115000,nw:1},
+  {c:"mobilier",i:"p10",n:"Bureau de travail 1,40 m",d:"3 tiroirs, tiroir avec serrure, structure bicolore bois et noir",p:90000,pr:1},
+  {c:"mobilier",i:"p11",n:"Bureau de bureau 1,20 m",d:"3 tiroirs, tiroir avec serrure, plateau solide",p:75000,nw:1},
+  {c:"mobilier",i:"p12",n:"Chaise de visiteur",d:"Dossier en maille, assise rembourrée, structure métallique robuste",p:65000},
+  {c:"mobilier",i:"p15",n:"Chaise de bureau ergonomique en maille 101, noire",d:"Hauteur réglable, inclinaison verrouillable, roulettes",p:50000},
+  {c:"mobilier",i:"p38",n:"Armoire de bureau 2 battants semi vitrés",d:"200 x 80 cm, bois mélaminé, 2 portes vitrées et 2 portes pleines, étagères réglables",p:120000},
+  {c:"menager",i:"p05",n:"Climatiseur LG Dual Inverter",d:"Split mural LG, nouveau prix",o:[["1 CV",275000],["1,5 CV",285000],["2 CV",385000],["2,5 CV",490000]]},
+  {c:"menager",i:"p06",n:"Congélateur Sharp SCF 250XL, 200 litres",d:"Congélation super rapide",p:230000},
+  {c:"menager",i:"p04",n:"Réfrigérateur Étoile XR-100, 90 litres",d:"Régulateur de tension, étagères en verre trempé, super économique",p:95000},
+  {c:"cuisine",i:"p16",n:"Cuiseur à riz électrique Sonifer SF-4041, 15 litres",d:"6,6 L de riz cru, cuisson, vapeur et maintien au chaud, garantie 14 mois",p:65000},
+  {c:"cuisine",i:"p25",n:"Cuiseur à riz électrique Sonifer SF-4053, 23 litres",d:"3 000 W, cuisson rapide et homogène, fonction vapeur",p:80000},
+  {c:"cuisine",i:"p24",n:"Cuiseur à riz électrique BOMA BM-1950, 13 litres",d:"Cuisson et maintien au chaud, design allemand",p:65000},
+  {c:"cuisine",i:"p17",n:"Friteuse à air électrique BOMA BM-794, 8 litres",d:"2 400 W, écran tactile, jusqu'à 80 % d'huile en moins, garantie 1 an",p:60000},
+  {c:"cuisine",i:"p18",n:"Friteuse à air sans huile Sonifer SF-1028PRO, 6,5 litres",d:"1 500 W, de 80 à 200 °C, écran tactile, garantie 14 mois",p:55000},
+  {c:"cuisine",i:"p19",n:"Friteuse à air intelligente BOMA BM-880, 12 litres",d:"2 200 W, jusqu'à 200 °C, minuterie 60 minutes, garantie 1 an",p:55000},
+  {c:"cuisine",i:"p22",n:"Mixeur électrique BOMA BM-765, multifonction 9 en 1",d:"1 000 W, bols de 2,5, 2 et 0,8 litres, écran tactile, garantie 1 an",p:55000},
+  {c:"cuisine",i:"p23",n:"Mixeur électrique BOMA BM-778, multifonction 6 en 1",d:"1 500 W, bols de 3 litres, 2 litres et 600 ml, garantie 1 an",p:45000},
+  {c:"cuisine",i:"p31",n:"Blender portable multifonctionnel BOMA BM-B35",d:"500 ml, batterie 2 000 mAh, 6 lames inox, garantie 1 an",p:25000},
+  {c:"cuisine",i:"p30",n:"Blender portable RAF",d:"300 ml, batterie 1 300 mAh, recharge USB, 8 lames inox",p:15000},
+  {c:"cuisine",i:"p39",n:"Machine à café expresso RAF R.0205",d:"1 350 W, 15 bars, réservoir 2,3 L, broyeur à café intégré, mousseur à lait, garantie 3 ans",p:150000},
+  {c:"cuisine",i:"p33",n:"Cuiseur portable multifonction BOMA CRISPi BM-871",d:"4 en 1 : friture sans huile, rôti, réchauffage, pâtisserie. 1 500 W, 2 bols en verre de 6 L et 3 L, garantie 1 an",p:65000},
+  {c:"cuisine",i:"p20",n:"Machine à glaçons RAF R.0307",d:"Réservoir 1,5 litre, 100 W, nettoyage automatique, garantie 3 ans",p:70000},
+  {c:"cuisine",i:"p21",n:"Machine à glaçons BOMA BM-1882",d:"Réservoir 1,5 litre, 100 W, nettoyage automatique, garantie 1 an",p:65000},
+  {c:"cuisine",i:"p27",n:"Bouilloire électrique BOMA BM-1907, 5 litres",d:"1 800 W, inox, arrêt automatique, garantie 3 ans",p:25000},
+  {c:"cuisine",i:"p26",n:"Bouilloire électrique Winning Star ST-6011, 1,8 litre",d:"Inox, chauffe rapide, arrêt automatique, garantie 3 ans",p:10000},
+  {c:"cuisine",i:"p28",n:"Mousseur à lait électrique Sonifer SF-8154",d:"3 vitesses, jusqu'à 8 500 tr/min, avec fouet pour les œufs",p:10000},
+  {c:"maison",i:"p32",n:"Nettoyeur vapeur multifonction RAF",d:"Aspiration 16 000 Pa, pour canapés, tapis, matelas, rideaux et sièges de voiture, garantie 3 ans",p:75000},
+  {c:"maison",i:"p37",n:"Mini aspirateur BOMA BM-1904, 3 en 1",d:"Aspirateur balai, à main et aspirateur, 2 600 W, réservoir 400 ml, filtre à particules fines",p:65000},
+  {c:"maison",i:"p40",n:"Fer à repasser électrique à vapeur BOMA BM-2201",d:"2 200 W, vapeur verticale, arrêt automatique, garantie 1 an",p:25000},
+  {c:"maison",i:"p41",n:"Fer à repasser électrique BOMA BM-3002A",d:"Fer sec, 1 000 à 1 200 W, arrêt thermostatique automatique, garantie 1 an",p:20000},
+  {c:"maison",i:"p42",n:"Fer à repasser électrique à vapeur Sonifer SF-9044",d:"2 000 W, réservoir 200 ml, vapeur verticale, auto-nettoyage, garantie 14 mois",p:20000},
+  {c:"maison",i:"p43",n:"Fer à repasser à vapeur électrique Sonifer SF-9146B",d:"1 400 W, réservoir 200 ml, auto-nettoyage, garantie 14 mois",p:15000},
+  {c:"maison",i:"p44",n:"Fer à repasser électrique Sonifer SF-9034",d:"1 600 W, réservoir 180 ml, vapeur verticale, cordon rotatif",p:15000},
+  {c:"maison",i:"p29",n:"Sèche-cheveux multifonction 3 en 1 BOMA BM-8090",d:"3 000 W, séchage, coiffage et mise en forme",p:15000},
+  {c:"info",i:"p14",n:"Ordinateur de bureau complet HP Pro Tower 290 G9",d:"Core i5-12400, 8 Go, SSD 512 Go, FreeDOS, écran, clavier et souris inclus",p:450000},
+  {c:"info",i:"p13",n:"Imprimante HP LaserJet Pro 4003dw (2Z610A)",d:"Jusqu'à 40 pages par minute, bacs de 100 et 250 feuilles",p:275000},
+  {c:"info",i:"p36",n:"Ordinateur portable HP ProBook 650 G8",d:"Core i7 11e génération, 16 Go, SSD 512 Go, écran 15,6 pouces Full HD, Windows 11 Pro",p:510000},
+  {c:"info",i:"p35",n:"Ordinateur portable HP 15",d:"Core i7, 8 Go, SSD 512 Go, écran 15,6 pouces Full HD, Windows 11",p:485000},
+  {c:"info",i:"p45",n:"Écran HP 527sf 27 pouces Full HD IPS",d:"100 Hz, 2 ports HDMI et 1 port VGA, écran antireflet, pied inclinable",p:185000},
+  {c:"info",i:"p46",n:"Compteuse de billets Premax PM-CC100A",d:"Jusqu'à 1 200 billets par minute, détection des faux billets UV, MG et IR, plusieurs devises",p:130000},
+  {c:"info",i:"p47",n:"Compteuse de billets Premax PM-CC85A",d:"Détection UV, MG, MT, IR et DD, calcul de la valeur totale, 200 billets",p:120000},
+  {c:"info",i:"p48",n:"Compteuse de billets Premax PM-CC35D",d:"1 000 billets par minute, écran LCD et afficheur séparé, traitement par lots",p:115000},
+  {c: "cuisine", i: "p49", n: "Friteuse à air BOMA BM-691", d: "14 litres, 2 400 W, écran tactile, double chauffe", p: 65000},
+  {c: "cuisine", i: "p50", n: "Bouilloire électrique BOMA BM-1802", d: "3 litres, acier inoxydable, arrêt automatique", p: 20000},
+  {c: "cuisine", i: "p51", n: "Friteuse à air BOMA BM-693", d: "10 litres, 2 400 W, écran tactile", p: 65000},
+  {c: "cuisine", i: "p52", n: "Friteuse à air RAF R.5002", d: "5 litres, 1 450 W, garantie 3 ans", p: 45000},
+  {c: "cuisine", i: "p53", n: "Crêpière électrique BOMA BM-165", d: "650 W, surface antiadhésive", p: 22500},
+  {c: "cuisine", i: "p54", n: "Pizza pan BOMA BM-4205", d: "42 cm, 1 500 W, revêtement antiadhésif", p: 30000},
+  {c: "cuisine", i: "p55", n: "Machine à crêpes électrique BOMA BM-2008", d: "1 000 W, réglage de température", p: 25000},
+  {c: "cuisine", i: "p56", n: "Bouilloire électrique BOMA BM-1801", d: "2,5 litres, 1 000 W, acier inoxydable", p: 15000},
+  {c: "cuisine", i: "p57", n: "Friteuse électrique double BOMA BM-82", d: "2 cuves, 12 litres, 2 500 W + 2 500 W", p: 65000},
+  {c: "cuisine", i: "p58", n: "Friteuse électrique BOMA BM-81", d: "6 litres, 2 500 W, acier inoxydable", p: 45000},
+  {c: "cuisine", i: "p59", n: "Machine à takoyaki RAF R.513", d: "1 200 W, chauffage double face, garantie 3 ans", p: 30000},
+  {c: "cuisine", i: "p60", n: "Cuiseur infrarouge BOMA BM-17", d: "2 500 W, commande tactile", p: 35000},
+  {c: "cuisine", i: "p61", n: "Robot pâtissier Sonifer SF-8082", d: "12 litres, 2 000 W, 6 vitesses", p: 115000},
+  {c: "cuisine", i: "p62", n: "Robot pâtissier Sonifer SF-8220", d: "16 litres, 2 800 W, 6 vitesses", p: 150000},
+  {c: "cuisine", i: "p63", n: "Machine à granité BOMA BM-1883", d: "2 litres, slushie, 6 modes", p: 175000},
+  {c: "cuisine", i: "p64", n: "Friteuse à air BOMA BM-882", d: "3 compartiments, 10 litres, 2 000 W", p: 65000, pr: 1},
+  {c: "cuisine", i: "p65", n: "Friteuse à air multifonction Sonifer SF-1051", d: "10 litres, 1 800 W, 10 menus", p: 65000},
+  {c: "cuisine", i: "p66", n: "Bouilloire électrique RAF R.7811", d: "2 litres, 1 360 W, sans BPA", p: 15000},
+  {c: "maison", i: "p67", n: "Brosse soufflante 6 en 1 Sonifer SF-9624", d: "800 W, 5 accessoires inclus", p: 25000},
+  {c: "cuisine", i: "p68", n: "Bouilloire électrique BOMA BM-1403", d: "2 litres, 1 500 W, acier inoxydable", p: 10000},
+  {c: "menager", i: "p69", n: "Distributeur d'eau Winning Star S-6505-YS", d: "Eau chaude et froide, 3 robinets", o: [["Argent", 85000], ["Noir", 95000]]},
+  {c: "cuisine", i: "p70", n: "Plaque de cuisson infrarouge double BOMA BM-16", d: "Double foyer, 5 000 W", p: 60000},
+  {c: "cuisine", i: "p71", n: "Four électrique BOMA BM-38B-F", d: "38 litres, 3 200 W, convection", p: 70000},
+  {c: "audio", i: "p72", n: "Haut-parleur rechargeable Avcrowns CH-2127", d: "Bluetooth, 2 micros sans fil, télécommande", p: 125000},
+  {c: "audio", i: "p73", n: "Haut-parleur rechargeable Avcrowns MT-1234", d: "Bluetooth, 2 micros sans fil, télécommande", p: 160000},
+  {c: "cuisine", i: "p74", n: "Micro-ondes BOMA BM-C42PGP26", d: "42 litres, convection et grill", p: 110000},
+  {c: "cuisine", i: "p75", n: "Four électrique BOMA BM-60B-RLZ", d: "60 litres, 2 000 W, convection", p: 90000},
+  {c: "audio", i: "p76", n: "Enceinte Party Box Winning Star ST-8101", d: "50 W, Bluetooth, micros karaoké", p: 75000},
+  {c: "cuisine", i: "p77", n: "Friteuse à air RAF R.5268", d: "9 litres, 2 200 W, garantie 3 ans", p: 65000},
+  {c: "audio", i: "p78", n: "Enceinte portable OKOP KP-8013", d: "500 W, Bluetooth, étanche IPX6", p: 125000},
+  {c: "cuisine", i: "p79", n: "Hachoir électrique Winning Star ST-5565", d: "12 litres, 1 800 W, bol inox", p: 60000},
+  {c: "audio", i: "p80", n: "Enceinte Bluetooth OKOP KP-8005", d: "Batterie 16 000 mAh, 350 W, lumière RGB", p: 100000},
+  {c: "audio", i: "p81", n: "Enceinte Bluetooth OKOP KP-8006", d: "Batterie 6 000 mAh, 100 W, USB et carte TF", p: 65000},
+  {c: "audio", i: "p82", n: "Enceinte Bluetooth OKOP KP-8010", d: "Batterie 12 000 mAh, 250 W, son 360°", p: 80000},
+  {c: "audio", i: "p83", n: "Enceinte Bluetooth OKOP KP-8011", d: "Batterie 5 400 mAh, 150 W, radio FM", p: 60000},
+  {c: "audio", i: "p84", n: "Écouteurs Bluetooth OKOP KP-225", d: "Bluetooth 5.3, micro intégré, boîtier de charge", p: 7500},
+  {c: "audio", i: "p85", n: "Enceinte Bluetooth OKOP KP-8007", d: "250 W, 12 000 mAh, micro sans fil inclus", p: 75000},
+  {c: "maison", i: "p86", n: "Sèche-cheveux professionnel BOMA BM-312", d: "2 200 W, 3 températures", p: 25000},
+  {c: "cuisine", i: "p87", n: "Cafetière électrique BOMA BM-6838", d: "1,5 litre, 650 W", p: 25000},
+  {c: "cuisine", i: "p88", n: "Extracteur de jus 2 en 1 BOMA BM-991", d: "Extraction lente et presse-agrumes, 400 W", p: 65000},
+  {c: "info", i: "p89", n: "Onduleur Premax UPS 1500 VA", d: "900 W, protection et secours électrique", p: 85000},
+  {c: "cuisine", i: "p90", n: "Plaque de cuisson infrarouge BOMA BM-15", d: "2 500 W, commandes tactiles", p: 35000},
+  {c: "maison", i: "p91", n: "Aspirateur BOMA BM-35V", d: "35 litres, 2 200 W, eau et poussière", p: 75000},
+  {c: "maison", i: "p92", n: "Kit de toilettage Kemei KM-600 11 en 1", d: "Cheveux, barbe, corps et nez", p: 22500},
+  {c: "cuisine", i: "p93", n: "Extracteur de jus lent BOMA BM-992", d: "400 W, filtre métallique", p: 55000},
+  {c: "maison", i: "p94", n: "Kit de toilettage Sonifer SF-9681 5 en 1", d: "Rechargeable, étanche IPX5", p: 18500},
+  {c: "maison", i: "p95", n: "Tondeuse professionnelle Kemei KM-2242", d: "Lame inox, écran LCD, recharge USB", p: 20000},
+  {c: "maison", i: "p96", n: "Tondeuse rechargeable Kemei KM-605", d: "Étanche, 5 sabots de coupe", p: 13000},
+  {c: "maison", i: "p97", n: "Tondeuse professionnelle Kemei KM-1690A", d: "Écran LCD, batterie 1 600 mAh", p: 17500},
+  {c: "maison", i: "p98", n: "Tondeuse professionnelle Kemei KM-651", d: "Lame inox, 3 sabots", p: 7500},
+  {c: "maison", i: "p99", n: "Tondeuse professionnelle Kemei KM-PG232", d: "Batterie 1 200 mAh, écran digital", p: 15000},
+  {c: "maison", i: "p100", n: "Tondeuse de finition Kemei KM-2299", d: "Batterie 1 200 mAh, recharge USB", o: [["Noire", 18500], ["Dorée, corps en métal", 20000]]},
+  {c: "maison", i: "p101", n: "Rasoir électrique Kemei KM-T228", d: "Double grille, écran LED, IPX6", p: 20000},
+  {c: "maison", i: "p102", n: "Tondeuse professionnelle Kemei KM-2362", d: "Batterie 1 200 mAh, écran LCD", p: 17500},
+  {c: "maison", i: "p103", n: "Aspirateur professionnel Sonifer SF-2211", d: "21 litres, 2 100 W, eau et poussière", p: 65000},
+  {c: "cuisine", i: "p104", n: "Machine à café à capsules Sonifer SF-3579", d: "4 en 1, 19 bars, 1 400 W", p: 85000},
+  {c: "maison", i: "p105", n: "Tondeuse bébé Kemei KM-1319", d: "Silencieuse, rechargeable", p: 10000},
+  {c: "tv", i: "p106", n: "Téléviseur TCL 85 pouces Premium QLED", d: "Google TV, son Onkyo 2.1", p: 790000},
+  {c: "tv", i: "p107", n: "Support TV mobile, chariot en métal avec étagère", d: "Écrans de 50 à 100 pouces, jusqu'à 150 kg", p: 160000},
+  {c: "maison", i: "p108", n: "Station de vapeur électrique Sonifer SF-9112", d: "2 400 W, réservoir 1,5 litre", p: 55000},
+  {c: "pro", i: "p109", n: "Machine automatique d'emballage verticale", d: "Pour liquides en sachets : eau, yaourt", p: 1310000},
+  {c: "tv", i: "p110", n: "Support mural pour téléviseur YSD-900", d: "Écrans de 60 à 120 pouces", p: 22500},
+  {c: "tv", i: "p111", n: "Support mural mobile pour téléviseur JR-502", d: "32 à 85 pouces, jusqu'à 65 kg", p: 30000},
+  {c: "tv", i: "p112", n: "Support mural pour téléviseur NS-400", d: "26 à 65 pouces, jusqu'à 40 kg", p: 18000},
+  {c: "cuisine", i: "p113", n: "Blender portable Sonifer SF-8175", d: "500 ml, rechargeable USB", p: 20000},
+  {c: "menager", i: "p114", n: "Support mural pour climatiseur Tianzao TZ-500", d: "Pour unité extérieure de clim split", p: 10000},
+  {c: "cuisine", i: "p115", n: "Friteuse à air RAF R.50001", d: "8 litres, 1 700 W, 12 programmes", p: 60000},
+  {c: "menager", i: "p116", n: "Support mural pour climatiseur Tianzao TZ-460", d: "Pour climatiseurs de 1 à 2 CV", p: 7500},
+  {c: "mobilier", i: "p117", n: "Pupitre de conférence moderne", d: "Finition effet bois, structure robuste", p: 165000},
+  {c: "cuisine", i: "p118", n: "Mini robot pâtissier BOMA BM-133T", d: "260 W, 7 vitesses, bol 2 litres", p: 22500},
+  {c: "tv", i: "p119", n: "Support TV mobile sur roulettes", d: "Écrans de 32 à 65 pouces, avec étagère", p: 100000},
+  {c: "mobilier", i: "p120", n: "Bureau de direction moderne 140 cm", d: "Caisson latéral clair à 3 tiroirs, passe-câbles", p: 125000},
+  {c: "info", i: "p121", n: "Téléphone sans fil Panasonic KX-TG1611FX", d: "Répertoire 50 contacts, écran rétroéclairé", p: 35000},
+  {c: "mobilier", i: "p122", n: "Table de bureau exécutive 2,00 m", d: "Grand espace de rangement", p: 275000},
+  {c: "info", i: "p123", n: "Imprimante HP LaserJet Pro MFP 4103dw", d: "3 en 1, jusqu'à 40 pages par minute", p: 335000},
+  {c: "info", i: "p124", n: "Imprimante Canon i-SENSYS MF3010", d: "Laser 3 en 1, cartouche Canon 725", p: 210000},
+  {c: "info", i: "p125", n: "Imprimante HP LaserJet Pro 137fnw", d: "Laser noir et blanc, impression, copie, scan et fax", p: 235000},
+  {c: "info", i: "p126", n: "Imprimante HP Color LaserJet Pro 3303sdw", d: "Laser couleur, 3 en 1", p: 380000},
+  {c: "maison", i: "p127", n: "Fer à repasser BOMA BM-2805", d: "Fer sec 1 000 W, semelle en téflon", p: 15000},
+  {c: "info", i: "p128", n: "Imprimante HP OfficeJet Pro 9730", d: "Grand format jusqu'au A3, 3 en 1", p: 280000},
+  {c: "info", i: "p129", n: "Enregistreur Premax AHD DVR 4 canaux", d: "4 caméras, accès à distance", p: 100000},
+  {c: "cuisine", i: "p130", n: "Moulin électrique multifonction BOMA", d: "Broyage rapide, lames en acier inoxydable", o: [["BM-150G (150 g)", 25000], ["BM-250G (250 g)", 30000], ["BM-500G (500 g)", 60000]]},
+  {c: "cuisine", i: "p131", n: "Sandwich maker BOMA BM-801B", d: "8 en 1, 850 W, 8 plaques", p: 45000},
+  {c: "cuisine", i: "p132", n: "Robot culinaire BOMA BM-6182", d: "5 en 1, 600 W", p: 65000},
+  {c: "maison", i: "p133", n: "Aspirateur industriel 80 L", d: "Eau et poussière, 2 moteurs", p: 150000},
+  {c: "mobilier", i: "p134", n: "Bureau d'accueil / cloison de bureau 200 cm", d: "Pour l'accueil, les bureaux et les commerces", p: 285000},
+  {c: "cuisine", i: "p135", n: "Extracteur de jus 2 en 1 BOMA BM-Y66AA", d: "800 W, 1,5 litre, blender et broyeur", p: 25000},
+  {c: "mobilier", i: "p136", n: "Bureau de direction design moderne 1,40 m", d: "Façade blanche, 3 tiroirs", p: 125000},
+  {c: "mobilier", i: "p137", n: "Fauteuil de bureau avec appui-tête", d: "Dossier en maille, accoudoirs, base à roulettes", p: 120000},
+  {c: "cuisine", i: "p138", n: "Robot pâtissier BOMA BM-6002", d: "8 litres, 2 000 W, 3 en 1", p: 90000},
+  {c: "menager", i: "p139", n: "Cuisinière à gaz Ferre FR-N60X60G4BS", d: "4 brûleurs, 60 x 60 cm, corps en acier inoxydable", p: 160000},
+  {c: "menager", i: "p140", n: "Cuisinière à gaz Yucel 50 x 50", d: "4 brûleurs, avec four", p: 115000},
+  {c: "menager", i: "p141", n: "Cuisinière à gaz Roch 5 brûleurs", d: "Four intégré, couvercle en verre, finition inox", p: 265000},
+  {c: "menager", i: "p142", n: "Congélateur coffre Kaysun 900 litres", d: "Grande capacité, 2 portes", p: 685000},
+  {c: "menager", i: "p143", n: "Congélateur coffre Super 300 litres", d: "Congélateur horizontal", p: 260000},
+  {c: "menager", i: "p144", n: "Congélateur coffre Super 550 litres", d: "Congélateur horizontal, 2 portes", p: 360000},
+  {c: "menager", i: "p145", n: "Réfrigérateur Victoria 3 portes vitrées", d: "Montage supérieur, séparateur d'étagères", p: 985000},
+  {c: "menager", i: "p146", n: "Vitrine réfrigérée à boissons Victoria", d: "1 porte vitrée, verticale", p: 340000},
+  {c: "mobilier", i: "p147", n: "Salon de bureau, canapé 5 places", d: "1 canapé 3 places et 2 fauteuils", p: 975000},
+  {c: "mobilier", i: "p148", n: "Table de conférence plateau noir et bois", d: "Grand format pour réunions et formations", o: [["2,40 m", 350000], ["3,00 m", 560000]]},
+  {c: "coffre", i: "p149", n: "Coffre-fort électronique numérique", d: "4 kg, tout en acier, clavier programmable", p: 65000},
+  {c: "coffre", i: "p150", n: "Coffre-fort ignifuge compact", d: "55 kg, double serrure à clé", p: 140000},
+  {c: "coffre", i: "p151", n: "Coffre-fort Xiafort JY-45", d: "30 kg, double serrure à clé, compartiment intérieur", p: 215000},
+  {c: "coffre", i: "p152", n: "Coffre-fort ignifuge en acier gris JY-1000", d: "106 kg, double clé, poignée chromée", p: 265000},
+  {c: "coffre", i: "p153", n: "Coffre-fort Xiafort JY-1000", d: "80 kg, double serrure à clé", p: 315000},
+  {c: "audio", i: "p154", n: "Barre de son EXLG S5 Pro 2.1", d: "Caisson de basses, Bluetooth, HDMI ARC, télécommande", p: 110000},
+  {c:"info",i:"p34",n:"Enregistreur vidéo Premax AHD DVR 8 canaux",d:"8 caméras AHD ou analogiques, sorties HDMI et VGA, accès à distance sur téléphone et PC",p:125000}
+];
+
+
+const BDEFS = "<svg width=\"0\" height=\"0\" style=\"position:absolute\" aria-hidden=\"true\"><defs>\n<linearGradient id=\"gMetalH\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#7c8591\"/><stop offset=\".16\" stop-color=\"#dde2e8\"/><stop offset=\".4\" stop-color=\"#a9b2bc\"/><stop offset=\".62\" stop-color=\"#f4f6f9\"/><stop offset=\".84\" stop-color=\"#b7bfc9\"/><stop offset=\"1\" stop-color=\"#858e99\"/></linearGradient>\n<linearGradient id=\"gMetalV\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#e9edf1\"/><stop offset=\"1\" stop-color=\"#9aa3ae\"/></linearGradient>\n<linearGradient id=\"gSide\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#6a727d\"/><stop offset=\"1\" stop-color=\"#3c434d\"/></linearGradient>\n<linearGradient id=\"gWhite\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#c7ced7\"/><stop offset=\".25\" stop-color=\"#fbfcfd\"/><stop offset=\".7\" stop-color=\"#eef1f5\"/><stop offset=\"1\" stop-color=\"#c3cad3\"/></linearGradient>\n<linearGradient id=\"gWhiteSide\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#aeb6c0\"/><stop offset=\"1\" stop-color=\"#7f8893\"/></linearGradient>\n<linearGradient id=\"gBlack\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#3d4450\"/><stop offset=\".45\" stop-color=\"#191c23\"/><stop offset=\"1\" stop-color=\"#0b0d12\"/></linearGradient>\n<linearGradient id=\"gBlackH\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#15181e\"/><stop offset=\".28\" stop-color=\"#3a414d\"/><stop offset=\".62\" stop-color=\"#14171d\"/><stop offset=\"1\" stop-color=\"#2a3039\"/></linearGradient>\n<linearGradient id=\"gGlass\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#2a3446\"/><stop offset=\".55\" stop-color=\"#121822\"/><stop offset=\"1\" stop-color=\"#070a10\"/></linearGradient>\n<linearGradient id=\"gChrome\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#f6f8fa\"/><stop offset=\".5\" stop-color=\"#a3acb6\"/><stop offset=\"1\" stop-color=\"#dfe4ea\"/></linearGradient>\n<linearGradient id=\"gChromeH\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#7d8691\"/><stop offset=\".45\" stop-color=\"#f6f8fa\"/><stop offset=\"1\" stop-color=\"#8b949f\"/></linearGradient>\n<linearGradient id=\"gScreen\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0d2a72\"/><stop offset=\".45\" stop-color=\"#3466d6\"/><stop offset=\".72\" stop-color=\"#f19a3e\"/><stop offset=\"1\" stop-color=\"#ffd27d\"/></linearGradient>\n<linearGradient id=\"gScreen2\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#0a1f5c\"/><stop offset=\".55\" stop-color=\"#1f5bd1\"/><stop offset=\"1\" stop-color=\"#41b4f5\"/></linearGradient>\n<linearGradient id=\"gWood\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#5c3013\"/><stop offset=\".3\" stop-color=\"#8c4f22\"/><stop offset=\".7\" stop-color=\"#7a431c\"/><stop offset=\"1\" stop-color=\"#552c11\"/></linearGradient>\n<linearGradient id=\"gWoodTop\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#b06c35\"/><stop offset=\".5\" stop-color=\"#93552a\"/><stop offset=\"1\" stop-color=\"#6e3b18\"/></linearGradient>\n<linearGradient id=\"gLeather\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#0a0c10\"/><stop offset=\".32\" stop-color=\"#2e353f\"/><stop offset=\".62\" stop-color=\"#171a20\"/><stop offset=\"1\" stop-color=\"#08090c\"/></linearGradient>\n<linearGradient id=\"gGrey\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#8b939e\"/><stop offset=\".3\" stop-color=\"#d6dbe1\"/><stop offset=\".72\" stop-color=\"#bcc3cc\"/><stop offset=\"1\" stop-color=\"#89919c\"/></linearGradient>\n<linearGradient id=\"gJuice\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffc25a\"/><stop offset=\"1\" stop-color=\"#ef7d0b\"/></linearGradient>\n<linearGradient id=\"gCoffee\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7a4a22\"/><stop offset=\"1\" stop-color=\"#2e1a0c\"/></linearGradient>\n<linearGradient id=\"gBlade\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#c9d8ec\"/><stop offset=\"1\" stop-color=\"#7f97b8\"/></linearGradient>\n<radialGradient id=\"gShadow\"><stop offset=\"0\" stop-color=\"#000\" stop-opacity=\".6\"/><stop offset=\"1\" stop-color=\"#000\" stop-opacity=\"0\"/></radialGradient>\n<g id=\"p-cabinet\">\n<path d=\"M105,-442 l30,-21 v436 l-30,19z\" fill=\"#525a65\"/>\n<path d=\"M-105,-442 l30,-21 h210 l-30,21z\" fill=\"#cdd2d9\"/>\n<rect x=\"-105\" y=\"-442\" width=\"210\" height=\"434\" rx=\"4\" fill=\"url(#gGrey)\" stroke=\"#59606b\" stroke-opacity=\".4\"/>\n<rect x=\"-95\" y=\"-430\" width=\"88\" height=\"164\" rx=\"3\" fill=\"#1b2230\"/><rect x=\"-89\" y=\"-412\" width=\"11\" height=\"140\" rx=\"2\" fill=\"#1a2f66\"/><rect x=\"-76\" y=\"-404\" width=\"11\" height=\"132\" rx=\"2\" fill=\"#c9961c\"/><rect x=\"-63\" y=\"-412\" width=\"11\" height=\"140\" rx=\"2\" fill=\"#2d6a9f\"/><rect x=\"-50\" y=\"-404\" width=\"11\" height=\"132\" rx=\"2\" fill=\"#6b737e\"/><rect x=\"-37\" y=\"-412\" width=\"11\" height=\"140\" rx=\"2\" fill=\"#1a2f66\"/><rect x=\"-24\" y=\"-404\" width=\"11\" height=\"132\" rx=\"2\" fill=\"#9b2d2d\"/>\n<rect x=\"7\" y=\"-430\" width=\"88\" height=\"164\" rx=\"3\" fill=\"#1b2230\"/><rect x=\"13\" y=\"-412\" width=\"11\" height=\"140\" rx=\"2\" fill=\"#1a2f66\"/><rect x=\"26\" y=\"-404\" width=\"11\" height=\"132\" rx=\"2\" fill=\"#c9961c\"/><rect x=\"39\" y=\"-412\" width=\"11\" height=\"140\" rx=\"2\" fill=\"#2d6a9f\"/><rect x=\"52\" y=\"-404\" width=\"11\" height=\"132\" rx=\"2\" fill=\"#6b737e\"/><rect x=\"65\" y=\"-412\" width=\"11\" height=\"140\" rx=\"2\" fill=\"#1a2f66\"/><rect x=\"78\" y=\"-404\" width=\"11\" height=\"132\" rx=\"2\" fill=\"#9b2d2d\"/>\n<rect x=\"-95\" y=\"-430\" width=\"88\" height=\"164\" rx=\"3\" fill=\"url(#gGlass)\" opacity=\".45\"/><rect x=\"7\" y=\"-430\" width=\"88\" height=\"164\" rx=\"3\" fill=\"url(#gGlass)\" opacity=\".45\"/>\n<path d=\"M-95,-430 h40 l-40,90z M7,-430 h40 l-40,90z\" fill=\"#fff\" opacity=\".1\"/>\n<rect x=\"-1.5\" y=\"-440\" width=\"3\" height=\"420\" fill=\"#6b737e\"/>\n<rect x=\"-95\" y=\"-256\" width=\"190\" height=\"3\" fill=\"#7d8691\" opacity=\".6\"/>\n<rect x=\"-16\" y=\"-236\" width=\"6\" height=\"46\" rx=\"3\" fill=\"url(#gChromeH)\"/><rect x=\"10\" y=\"-236\" width=\"6\" height=\"46\" rx=\"3\" fill=\"url(#gChromeH)\"/>\n<circle cx=\"18\" cy=\"-176\" r=\"4\" fill=\"#4b5360\"/>\n<rect x=\"-105\" y=\"-16\" width=\"210\" height=\"10\" fill=\"#2a2f38\"/>\n</g><g id=\"p-chair\">\n<g stroke=\"#121419\" stroke-width=\"13\" stroke-linecap=\"round\"><path d=\"M0,-44 L-112,-22 M0,-44 L-60,-12 M0,-44 L60,-12 M0,-44 L112,-22 M0,-44 L0,-30\"/></g>\n<g fill=\"#07080b\"><circle cx=\"-112\" cy=\"-12\" r=\"11\"/><circle cx=\"-60\" cy=\"-2\" r=\"11\"/><circle cx=\"60\" cy=\"-2\" r=\"11\"/><circle cx=\"112\" cy=\"-12\" r=\"11\"/></g>\n<rect x=\"-9\" y=\"-134\" width=\"18\" height=\"92\" fill=\"url(#gChromeH)\"/>\n<rect x=\"-14\" y=\"-104\" width=\"28\" height=\"58\" rx=\"4\" fill=\"#1b1f26\"/>\n<rect x=\"-42\" y=\"-154\" width=\"84\" height=\"20\" rx=\"4\" fill=\"#121419\"/>\n<path d=\"M-86,-206 C-98,-306 -92,-414 -60,-434 C-30,-450 30,-450 60,-434 C92,-414 98,-306 86,-206Z\" fill=\"url(#gLeather)\"/>\n<path d=\"M-62,-396 C-20,-410 20,-410 62,-396 M-74,-340 C-25,-352 25,-352 74,-340 M-80,-282 C-26,-294 26,-294 80,-282\" stroke=\"#000\" stroke-opacity=\".55\" stroke-width=\"2.5\" fill=\"none\"/>\n<path d=\"M-62,-394 C-20,-408 20,-408 62,-394 M-74,-338 C-25,-350 25,-350 74,-338 M-80,-280 C-26,-292 26,-292 80,-280\" stroke=\"#fff\" stroke-opacity=\".09\" stroke-width=\"2\" fill=\"none\"/>\n<path d=\"M-38,-428 V-214 M38,-428 V-214\" stroke=\"#000\" stroke-opacity=\".4\" stroke-width=\"2\"/>\n<path d=\"M-108,-152 C-114,-188 -92,-200 -60,-200 H60 C92,-200 114,-188 108,-152 C100,-140 -100,-140 -108,-152Z\" fill=\"url(#gLeather)\"/>\n<path d=\"M-90,-186 C-40,-196 40,-196 90,-186\" stroke=\"#fff\" stroke-opacity=\".1\" stroke-width=\"3\" fill=\"none\"/>\n<path d=\"M-128,-236 h50 a9,9 0 0 1 0,18 h-34 v64 h-16z\" fill=\"#121419\"/><path d=\"M128,-236 h-50 a9,9 0 0 0 0,18 h34 v64 h16z\" fill=\"#121419\"/>\n<rect x=\"-132\" y=\"-242\" width=\"62\" height=\"14\" rx=\"7\" fill=\"url(#gLeather)\"/><rect x=\"70\" y=\"-242\" width=\"62\" height=\"14\" rx=\"7\" fill=\"url(#gLeather)\"/>\n</g><g id=\"p-coffee\">\n<rect x=\"-100\" y=\"-262\" width=\"200\" height=\"254\" rx=\"12\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-100\" y=\"-266\" width=\"200\" height=\"14\" rx=\"6\" fill=\"url(#gChrome)\"/>\n<rect x=\"-84\" y=\"-240\" width=\"168\" height=\"80\" rx=\"10\" fill=\"#1d2129\" stroke=\"#3a414d\"/>\n<rect x=\"-66\" y=\"-226\" width=\"54\" height=\"32\" rx=\"4\" fill=\"#0a0d13\"/>\n<rect x=\"-59\" y=\"-218\" width=\"26\" height=\"8\" rx=\"1.5\" fill=\"#53c6ff\" opacity=\".9\"/><rect x=\"-59\" y=\"-206\" width=\"16\" height=\"5\" rx=\"1\" fill=\"#53c6ff\" opacity=\".5\"/>\n<circle cx=\"22\" cy=\"-210\" r=\"8\" fill=\"#d6a531\"/><circle cx=\"46\" cy=\"-210\" r=\"8\" fill=\"#d6a531\" opacity=\".75\"/><circle cx=\"70\" cy=\"-210\" r=\"8\" fill=\"#d6a531\" opacity=\".55\"/>\n<rect x=\"-82\" y=\"-150\" width=\"164\" height=\"114\" rx=\"6\" fill=\"#07090d\"/>\n<rect x=\"-32\" y=\"-152\" width=\"64\" height=\"18\" rx=\"4\" fill=\"url(#gChrome)\"/>\n<path d=\"M26,-146 h70 a7,7 0 0 1 0,14 h-70z\" fill=\"#121418\"/>\n<rect x=\"-3\" y=\"-134\" width=\"6\" height=\"46\" fill=\"url(#gCoffee)\"/>\n<path d=\"M-28,-90 h56 l-6,48 a8,8 0 0 1 -8,7 h-28 a8,8 0 0 1 -8,-7z\" fill=\"#fff\" fill-opacity=\".18\" stroke=\"#eef3f8\" stroke-opacity=\".7\"/>\n<path d=\"M-25,-72 h50 l-4,30 a6,6 0 0 1 -6,5 h-30 a6,6 0 0 1 -6,-5z\" fill=\"url(#gCoffee)\"/>\n<ellipse cx=\"0\" cy=\"-72\" rx=\"25\" ry=\"4\" fill=\"#c8945a\"/>\n<path d=\"M28,-80 h8 a8,8 0 0 1 8,8 v12 a8,8 0 0 1 -8,8 h-10\" fill=\"none\" stroke=\"#eef3f8\" stroke-opacity=\".6\" stroke-width=\"4\"/>\n<rect x=\"-90\" y=\"-36\" width=\"180\" height=\"22\" rx=\"5\" fill=\"url(#gChrome)\"/>\n<path d=\"M-80,-25 H80\" stroke=\"#7d8691\" stroke-width=\"2\" stroke-dasharray=\"5 4\"/>\n<rect x=\"-100\" y=\"-12\" width=\"200\" height=\"12\" rx=\"4\" fill=\"#0a0c10\"/>\n</g><g id=\"p-desk\">\n<path d=\"M190,-205 l42,-30 v16 l-42,30z\" fill=\"#4e2a10\"/>\n<path d=\"M188,-189 l42,-30 v180 l-42,30z\" fill=\"#4a280f\"/>\n<path d=\"M-190,-205 l42,-30 h342 l-42,30z\" fill=\"url(#gWoodTop)\"/>\n<path d=\"M-150,-218 h300\" stroke=\"#c58548\" stroke-opacity=\".35\" stroke-width=\"2\"/>\n<rect x=\"-148\" y=\"-189\" width=\"210\" height=\"122\" fill=\"#3d200b\"/>\n<rect x=\"-190\" y=\"-205\" width=\"380\" height=\"17\" rx=\"3\" fill=\"url(#gWood)\"/>\n<rect x=\"-188\" y=\"-189\" width=\"28\" height=\"181\" fill=\"url(#gWood)\"/>\n<rect x=\"58\" y=\"-189\" width=\"130\" height=\"181\" fill=\"url(#gWood)\"/>\n<g fill=\"#7d451d\" stroke=\"#4e2a10\" stroke-width=\"2\">\n<rect x=\"66\" y=\"-182\" width=\"114\" height=\"52\" rx=\"3\"/><rect x=\"66\" y=\"-125\" width=\"114\" height=\"52\" rx=\"3\"/><rect x=\"66\" y=\"-68\" width=\"114\" height=\"52\" rx=\"3\"/></g>\n<g fill=\"url(#gChromeH)\"><rect x=\"103\" y=\"-160\" width=\"40\" height=\"7\" rx=\"3.5\"/><rect x=\"103\" y=\"-103\" width=\"40\" height=\"7\" rx=\"3.5\"/><rect x=\"103\" y=\"-46\" width=\"40\" height=\"7\" rx=\"3.5\"/></g>\n<rect x=\"-190\" y=\"-12\" width=\"32\" height=\"6\" fill=\"#2a160a\"/><rect x=\"58\" y=\"-12\" width=\"130\" height=\"6\" fill=\"#2a160a\"/>\n</g><g id=\"p-fan\">\n<ellipse cx=\"0\" cy=\"-10\" rx=\"74\" ry=\"15\" fill=\"#0d0f14\"/>\n<ellipse cx=\"0\" cy=\"-15\" rx=\"70\" ry=\"12\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-7\" y=\"-250\" width=\"14\" height=\"238\" fill=\"url(#gChromeH)\"/>\n<rect x=\"-13\" y=\"-120\" width=\"26\" height=\"14\" rx=\"4\" fill=\"#1b1f26\"/>\n<rect x=\"-13\" y=\"-266\" width=\"26\" height=\"30\" rx=\"7\" fill=\"#1d2129\"/>\n<circle cx=\"0\" cy=\"-330\" r=\"96\" fill=\"#0d1a3a\" opacity=\".25\"/>\n<ellipse cx=\"0\" cy=\"-376\" rx=\"27\" ry=\"46\" fill=\"url(#gBlade)\" opacity=\".9\"/>\n<ellipse cx=\"0\" cy=\"-376\" rx=\"27\" ry=\"46\" fill=\"url(#gBlade)\" opacity=\".9\" transform=\"rotate(120 0 -330)\"/>\n<ellipse cx=\"0\" cy=\"-376\" rx=\"27\" ry=\"46\" fill=\"url(#gBlade)\" opacity=\".9\" transform=\"rotate(240 0 -330)\"/>\n<circle cx=\"0\" cy=\"-330\" r=\"19\" fill=\"url(#gChrome)\"/><circle cx=\"0\" cy=\"-330\" r=\"7\" fill=\"#1a1e25\"/>\n<path d=\"M20.0,-330.0 L95.0,-330.0 M19.5,-325.5 L92.6,-308.9 M18.0,-321.3 L85.6,-288.8 M15.6,-317.5 L74.3,-270.8 M12.5,-314.4 L59.2,-255.7 M8.7,-312.0 L41.2,-244.4 M4.5,-310.5 L21.1,-237.4 M0.0,-310.0 L0.0,-235.0 M-4.5,-310.5 L-21.1,-237.4 M-8.7,-312.0 L-41.2,-244.4 M-12.5,-314.4 L-59.2,-255.7 M-15.6,-317.5 L-74.3,-270.8 M-18.0,-321.3 L-85.6,-288.8 M-19.5,-325.5 L-92.6,-308.9 M-20.0,-330.0 L-95.0,-330.0 M-19.5,-334.5 L-92.6,-351.1 M-18.0,-338.7 L-85.6,-371.2 M-15.6,-342.5 L-74.3,-389.2 M-12.5,-345.6 L-59.2,-404.3 M-8.7,-348.0 L-41.2,-415.6 M-4.5,-349.5 L-21.1,-422.6 M-0.0,-350.0 L-0.0,-425.0 M4.5,-349.5 L21.1,-422.6 M8.7,-348.0 L41.2,-415.6 M12.5,-345.6 L59.2,-404.3 M15.6,-342.5 L74.3,-389.2 M18.0,-338.7 L85.6,-371.2 M19.5,-334.5 L92.6,-351.1 \" stroke=\"#2e3440\" stroke-width=\"1.4\" opacity=\".85\" fill=\"none\"/>\n<circle cx=\"0\" cy=\"-330\" r=\"45\" fill=\"none\" stroke=\"#2e3440\" stroke-width=\"1.6\"/>\n<circle cx=\"0\" cy=\"-330\" r=\"70\" fill=\"none\" stroke=\"#2e3440\" stroke-width=\"1.6\"/>\n<circle cx=\"0\" cy=\"-330\" r=\"96\" fill=\"none\" stroke=\"url(#gChrome)\" stroke-width=\"6\"/>\n</g><g id=\"p-freezer\">\n<path d=\"M150,-192 l32,-24 v200 l-32,16z\" fill=\"url(#gWhiteSide)\"/>\n<path d=\"M-150,-192 l32,-24 h300 l-32,24z\" fill=\"#f4f6f9\" stroke=\"#c3cad3\"/>\n<rect x=\"-150\" y=\"-192\" width=\"300\" height=\"36\" rx=\"7\" fill=\"url(#gWhite)\" stroke=\"#aab2bd\" stroke-opacity=\".6\"/>\n<rect x=\"-42\" y=\"-180\" width=\"84\" height=\"11\" rx=\"5.5\" fill=\"#8f98a3\"/>\n<rect x=\"-150\" y=\"-158\" width=\"300\" height=\"148\" rx=\"8\" fill=\"url(#gWhite)\" stroke=\"#aab2bd\" stroke-opacity=\".6\"/>\n<rect x=\"-150\" y=\"-158\" width=\"300\" height=\"3\" fill=\"#9aa3ae\"/>\n<rect x=\"-130\" y=\"-140\" width=\"210\" height=\"104\" rx=\"6\" fill=\"none\" stroke=\"#d3d9e0\" stroke-width=\"2\"/>\n<rect x=\"96\" y=\"-66\" width=\"40\" height=\"24\" rx=\"5\" fill=\"#e3e7ec\" stroke=\"#aeb6c0\"/>\n<circle cx=\"108\" cy=\"-54\" r=\"5\" fill=\"#5ee08f\"/><circle cx=\"124\" cy=\"-54\" r=\"5\" fill=\"#9aa3ae\"/>\n<rect x=\"-150\" y=\"-22\" width=\"300\" height=\"14\" rx=\"3\" fill=\"#3a404a\" opacity=\".9\"/>\n</g><g id=\"p-fridge\">\n<path d=\"M115,-470 l28,-16 v472 l-28,14z\" fill=\"url(#gSide)\"/>\n<path d=\"M-115,-470 l28,-16 h230 l-28,16z\" fill=\"#cfd5dc\"/>\n<rect x=\"-115\" y=\"-470\" width=\"230\" height=\"462\" rx=\"8\" fill=\"url(#gMetalH)\" stroke=\"#59606b\" stroke-opacity=\".35\"/>\n<rect x=\"-46\" y=\"-468\" width=\"16\" height=\"458\" fill=\"#fff\" opacity=\".16\"/>\n<rect x=\"-115\" y=\"-318\" width=\"230\" height=\"5\" fill=\"#3e444e\" opacity=\".6\"/>\n<rect x=\"-101\" y=\"-455\" width=\"10\" height=\"122\" rx=\"5\" fill=\"url(#gChromeH)\" stroke=\"#5d6570\" stroke-opacity=\".4\"/>\n<rect x=\"-101\" y=\"-300\" width=\"10\" height=\"170\" rx=\"5\" fill=\"url(#gChromeH)\" stroke=\"#5d6570\" stroke-opacity=\".4\"/>\n<rect x=\"28\" y=\"-446\" width=\"62\" height=\"30\" rx=\"6\" fill=\"#0d121b\"/>\n<rect x=\"36\" y=\"-438\" width=\"24\" height=\"12\" rx=\"2\" fill=\"#53c6ff\" opacity=\".9\"/>\n<circle cx=\"74\" cy=\"-432\" r=\"4\" fill=\"#53c6ff\" opacity=\".6\"/>\n<rect x=\"-108\" y=\"-12\" width=\"24\" height=\"12\" rx=\"3\" fill=\"#15181e\"/><rect x=\"84\" y=\"-12\" width=\"24\" height=\"12\" rx=\"3\" fill=\"#15181e\"/>\n</g><g id=\"p-ink\"><g transform=\"translate(-78,0)\"><rect x=\"-23\" y=\"-84\" width=\"46\" height=\"76\" rx=\"6\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-23\" y=\"-72\" width=\"46\" height=\"35\" fill=\"#1c1f26\"/>\n<rect x=\"-23\" y=\"-84\" width=\"46\" height=\"6\" rx=\"3\" fill=\"#fff\" opacity=\".12\"/>\n<rect x=\"-11\" y=\"-9\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#9aa3ad\"/></g><g transform=\"translate(-26,0)\"><rect x=\"-23\" y=\"-80\" width=\"46\" height=\"72\" rx=\"6\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-23\" y=\"-68\" width=\"46\" height=\"33\" fill=\"#1fa6d8\"/>\n<rect x=\"-23\" y=\"-80\" width=\"46\" height=\"6\" rx=\"3\" fill=\"#fff\" opacity=\".12\"/>\n<rect x=\"-11\" y=\"-9\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#9aa3ad\"/></g><g transform=\"translate(26,0)\"><rect x=\"-23\" y=\"-80\" width=\"46\" height=\"72\" rx=\"6\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-23\" y=\"-68\" width=\"46\" height=\"33\" fill=\"#d6337f\"/>\n<rect x=\"-23\" y=\"-80\" width=\"46\" height=\"6\" rx=\"3\" fill=\"#fff\" opacity=\".12\"/>\n<rect x=\"-11\" y=\"-9\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#9aa3ad\"/></g><g transform=\"translate(78,0)\"><rect x=\"-23\" y=\"-84\" width=\"46\" height=\"76\" rx=\"6\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-23\" y=\"-72\" width=\"46\" height=\"35\" fill=\"#f2c318\"/>\n<rect x=\"-23\" y=\"-84\" width=\"46\" height=\"6\" rx=\"3\" fill=\"#fff\" opacity=\".12\"/>\n<rect x=\"-11\" y=\"-9\" width=\"22\" height=\"9\" rx=\"2\" fill=\"#9aa3ad\"/></g></g><g id=\"p-juicer\">\n<g transform=\"translate(112,0)\">\n<path d=\"M-30,-8 V-112 H30 V-8 a6,6 0 0 1 -6,6 H-24 a6,6 0 0 1 -6,-6Z\" fill=\"#fff\" fill-opacity=\".16\" stroke=\"#eef3f8\" stroke-opacity=\".7\" stroke-width=\"2\"/>\n<path d=\"M-27,-82 H27 V-10 a4,4 0 0 1 -4,4 H-23 a4,4 0 0 1 -4,-4Z\" fill=\"url(#gJuice)\"/>\n<rect x=\"-27\" y=\"-82\" width=\"54\" height=\"5\" fill=\"#ffd98a\"/>\n<path d=\"M30,-96 h12 a9,9 0 0 1 9,9 v40 a9,9 0 0 1 -9,9 h-12\" fill=\"none\" stroke=\"#eef3f8\" stroke-opacity=\".7\" stroke-width=\"5\"/>\n</g>\n<path d=\"M-70,-8 V-122 C-70,-142 -55,-152 -35,-152 H35 C55,-152 70,-142 70,-122 V-8Z\" fill=\"url(#gWhite)\" stroke=\"#9aa3ae\" stroke-opacity=\".5\"/>\n<rect x=\"-70\" y=\"-74\" width=\"140\" height=\"10\" fill=\"url(#gChrome)\"/>\n<circle cx=\"0\" cy=\"-40\" r=\"13\" fill=\"url(#gChrome)\" stroke=\"#8a939e\"/><circle cx=\"0\" cy=\"-40\" r=\"4\" fill=\"#5ee08f\"/>\n<path d=\"M-52,-152 L-46,-238 H46 L52,-152Z\" fill=\"#cfe3f3\" fill-opacity=\".3\" stroke=\"#eaf3fb\" stroke-opacity=\".8\" stroke-width=\"2\"/>\n<path d=\"M-13,-156 L-9,-230 H9 L13,-156Z\" fill=\"#ffb347\" opacity=\".55\"/>\n<rect x=\"-52\" y=\"-250\" width=\"104\" height=\"15\" rx=\"6\" fill=\"url(#gChrome)\"/>\n<rect x=\"-17\" y=\"-306\" width=\"34\" height=\"60\" rx=\"6\" fill=\"#dfe8f0\" fill-opacity=\".7\" stroke=\"#f3f7fa\"/>\n<path d=\"M50,-176 h30 v9 h-30z\" fill=\"#a3acb6\"/>\n</g><g id=\"p-laptop\">\n<rect x=\"-142\" y=\"-232\" width=\"284\" height=\"184\" rx=\"11\" fill=\"#1a1e25\" stroke=\"#3a404b\"/>\n<rect x=\"-132\" y=\"-222\" width=\"264\" height=\"162\" rx=\"3\" fill=\"url(#gScreen2)\"/>\n<path d=\"M-132,-110 C-60,-172 40,-92 132,-162 V-60 H-132Z\" fill=\"#fff\" opacity=\".12\"/>\n<path d=\"M-132,-84 C-40,-130 60,-70 132,-118 V-60 H-132Z\" fill=\"#fff\" opacity=\".1\"/>\n<circle cx=\"0\" cy=\"-227\" r=\"2\" fill=\"#4b5360\"/>\n<rect x=\"-142\" y=\"-50\" width=\"284\" height=\"6\" fill=\"#2a2f38\"/>\n<path d=\"M-142,-44 H142 L170,-12 H-170Z\" fill=\"url(#gMetalV)\"/>\n<path d=\"M-120,-41 H120 L136,-24 H-136Z\" fill=\"#20242c\"/>\n<path d=\"M-118,-35 H118 M-124,-29 H124\" stroke=\"#3a404b\" stroke-width=\"1.5\"/>\n<path d=\"M-28,-21 H28 L30,-15 H-30Z\" fill=\"#aab2bc\"/>\n<path d=\"M-170,-12 H170 V-7 a4,4 0 0 1 -4,4 H-166 a4,4 0 0 1 -4,-4Z\" fill=\"#7f8893\"/>\n</g><g id=\"p-micro\">\n<path d=\"M150,-176 l24,-15 v166 l-24,15z\" fill=\"url(#gSide)\"/>\n<path d=\"M-150,-176 l24,-15 h300 l-24,15z\" fill=\"#d9dee4\"/>\n<rect x=\"-150\" y=\"-176\" width=\"300\" height=\"166\" rx=\"10\" fill=\"url(#gMetalH)\" stroke=\"#59606b\" stroke-opacity=\".35\"/>\n<rect x=\"-138\" y=\"-163\" width=\"212\" height=\"140\" rx=\"8\" fill=\"#12161d\"/>\n<rect x=\"-126\" y=\"-151\" width=\"188\" height=\"116\" rx=\"6\" fill=\"url(#gGlass)\"/>\n<path d=\"M-126,-151 h76 l-54,116 h-22z\" fill=\"#fff\" opacity=\".07\"/>\n<rect x=\"63\" y=\"-150\" width=\"7\" height=\"112\" rx=\"3.5\" fill=\"url(#gChromeH)\"/>\n<rect x=\"86\" y=\"-154\" width=\"52\" height=\"20\" rx=\"3\" fill=\"#0b0f16\"/>\n<rect x=\"92\" y=\"-149\" width=\"30\" height=\"9\" rx=\"1.5\" fill=\"#57f0a0\" opacity=\".9\"/>\n<g fill=\"#30363f\"><rect x=\"88\" y=\"-126\" width=\"21\" height=\"10\" rx=\"2\"/><rect x=\"115\" y=\"-126\" width=\"21\" height=\"10\" rx=\"2\"/><rect x=\"88\" y=\"-111\" width=\"21\" height=\"10\" rx=\"2\"/><rect x=\"115\" y=\"-111\" width=\"21\" height=\"10\" rx=\"2\"/></g>\n<circle cx=\"112\" cy=\"-72\" r=\"15\" fill=\"url(#gChrome)\" stroke=\"#6b737e\"/><circle cx=\"112\" cy=\"-36\" r=\"10\" fill=\"url(#gChrome)\" stroke=\"#6b737e\"/>\n<rect x=\"-136\" y=\"-12\" width=\"22\" height=\"8\" rx=\"3\" fill=\"#15181e\"/><rect x=\"114\" y=\"-12\" width=\"22\" height=\"8\" rx=\"3\" fill=\"#15181e\"/>\n</g><g id=\"p-printer\">\n<path d=\"M160,-200 l26,-19 v188 l-26,21z\" fill=\"#14171d\"/>\n<path d=\"M-160,-200 l26,-19 h294 l-26,19z\" fill=\"#3b424d\"/>\n<path d=\"M-96,-206 l9,-12 h170 l-9,12z\" fill=\"#f6f7f9\"/>\n<rect x=\"-160\" y=\"-200\" width=\"320\" height=\"190\" rx=\"10\" fill=\"url(#gBlack)\"/>\n<rect x=\"-160\" y=\"-200\" width=\"320\" height=\"4\" fill=\"#fff\" opacity=\".12\"/>\n<rect x=\"-122\" y=\"-194\" width=\"214\" height=\"9\" rx=\"3\" fill=\"#07090d\"/>\n<rect x=\"72\" y=\"-182\" width=\"76\" height=\"42\" rx=\"6\" fill=\"#1b1f26\" stroke=\"#3a404b\"/>\n<rect x=\"80\" y=\"-175\" width=\"40\" height=\"23\" rx=\"3\" fill=\"#0d3658\"/>\n<rect x=\"84\" y=\"-170\" width=\"26\" height=\"5\" fill=\"#7fd4ff\" opacity=\".85\"/><rect x=\"84\" y=\"-162\" width=\"16\" height=\"4\" fill=\"#7fd4ff\" opacity=\".5\"/>\n<circle cx=\"134\" cy=\"-168\" r=\"5\" fill=\"#5ee08f\"/><circle cx=\"134\" cy=\"-152\" r=\"5\" fill=\"#4f5763\"/>\n<path d=\"M-112,-132 h224 l22,24 h-268z\" fill=\"#262b34\"/>\n<path d=\"M-82,-130 h164 l14,18 h-192z\" fill=\"#f4f6f9\"/>\n<rect x=\"-160\" y=\"-108\" width=\"320\" height=\"3\" fill=\"#000\" opacity=\".45\"/>\n<rect x=\"-142\" y=\"-74\" width=\"284\" height=\"52\" rx=\"6\" fill=\"url(#gBlackH)\"/>\n<rect x=\"-42\" y=\"-55\" width=\"84\" height=\"9\" rx=\"4.5\" fill=\"#07090d\"/>\n<rect x=\"-150\" y=\"-12\" width=\"22\" height=\"8\" rx=\"3\" fill=\"#07090d\"/><rect x=\"128\" y=\"-12\" width=\"22\" height=\"8\" rx=\"3\" fill=\"#07090d\"/>\n</g><g id=\"p-rice\">\n<rect x=\"-106\" y=\"-116\" width=\"14\" height=\"24\" rx=\"5\" fill=\"#1b1f26\"/><rect x=\"92\" y=\"-116\" width=\"14\" height=\"24\" rx=\"5\" fill=\"#1b1f26\"/>\n<path d=\"M-95,-124 C-95,-130 -88,-134 -80,-134 H80 C88,-134 95,-130 95,-124 V-32 C95,-16 80,-9 64,-9 H-64 C-80,-9 -95,-16 -95,-32Z\" fill=\"url(#gMetalH)\" stroke=\"#59606b\" stroke-opacity=\".35\"/>\n<path d=\"M-90,-134 C-80,-196 80,-196 90,-134Z\" fill=\"url(#gBlack)\"/>\n<path d=\"M-60,-176 C-30,-188 30,-188 60,-176\" stroke=\"#fff\" stroke-opacity=\".18\" stroke-width=\"3\" fill=\"none\"/>\n<rect x=\"-98\" y=\"-140\" width=\"196\" height=\"11\" rx=\"5.5\" fill=\"url(#gChrome)\"/>\n<rect x=\"-36\" y=\"-184\" width=\"72\" height=\"11\" rx=\"5.5\" fill=\"#2a2f38\"/>\n<rect x=\"30\" y=\"-176\" width=\"22\" height=\"12\" rx=\"4\" fill=\"#3a404b\"/>\n<rect x=\"-42\" y=\"-104\" width=\"84\" height=\"60\" rx=\"11\" fill=\"#12161d\"/>\n<rect x=\"-28\" y=\"-96\" width=\"56\" height=\"18\" rx=\"3\" fill=\"#07090d\"/>\n<rect x=\"-21\" y=\"-92\" width=\"34\" height=\"9\" rx=\"1.5\" fill=\"#ff5a4f\" opacity=\".9\"/>\n<circle cx=\"-22\" cy=\"-60\" r=\"6\" fill=\"#3a404b\"/><circle cx=\"0\" cy=\"-60\" r=\"6\" fill=\"#d6a531\"/><circle cx=\"22\" cy=\"-60\" r=\"6\" fill=\"#3a404b\"/>\n<rect x=\"-70\" y=\"-10\" width=\"20\" height=\"8\" rx=\"3\" fill=\"#15181e\"/><rect x=\"50\" y=\"-10\" width=\"20\" height=\"8\" rx=\"3\" fill=\"#15181e\"/>\n</g><g id=\"p-toner\">\n<path d=\"M-128,-62 h236 l20,14 v40 a6,6 0 0 1 -6,6 h-250 a6,6 0 0 1 -6,-6 v-48z\" fill=\"url(#gBlack)\"/>\n<path d=\"M-128,-62 h236 l20,14 h-256z\" fill=\"#3a414c\"/>\n<rect x=\"-116\" y=\"-40\" width=\"92\" height=\"20\" rx=\"3\" fill=\"#e6e9ee\"/>\n<rect x=\"-110\" y=\"-35\" width=\"50\" height=\"4\" fill=\"#0c1a3a\"/><rect x=\"-110\" y=\"-28\" width=\"34\" height=\"3\" fill=\"#8a939e\"/>\n<rect x=\"-10\" y=\"-26\" width=\"104\" height=\"12\" rx=\"3\" fill=\"#1f5b3a\"/>\n<rect x=\"102\" y=\"-52\" width=\"22\" height=\"34\" rx=\"5\" fill=\"#2a2f38\"/>\n</g><g id=\"p-tv\">\n<rect x=\"-195\" y=\"-262\" width=\"390\" height=\"230\" rx=\"9\" fill=\"#0b0e13\"/>\n<rect x=\"-186\" y=\"-253\" width=\"372\" height=\"212\" rx=\"3\" fill=\"url(#gScreen)\"/>\n<circle cx=\"46\" cy=\"-150\" r=\"36\" fill=\"#ffe6a6\" opacity=\".95\"/>\n<circle cx=\"46\" cy=\"-150\" r=\"60\" fill=\"#ffe6a6\" opacity=\".18\"/>\n<path d=\"M-186,-96 C-120,-136 -64,-104 -6,-124 S120,-158 186,-112 V-41 H-186Z\" fill=\"#0b1b46\" opacity=\".92\"/>\n<path d=\"M-186,-70 C-110,-92 -40,-66 40,-84 S140,-96 186,-78 V-41 H-186Z\" fill=\"#06102c\"/>\n<path d=\"M-186,-253 H-40 L-186,-120Z\" fill=\"#fff\" opacity=\".07\"/>\n<rect x=\"-195\" y=\"-36\" width=\"390\" height=\"5\" fill=\"#1a1e25\"/>\n<path d=\"M-152,-31 l-26,29 h12 l28,-29z\" fill=\"#1d2129\"/><path d=\"M152,-31 l26,29 h-12 l-28,-29z\" fill=\"#1d2129\"/>\n</g></defs></svg>";
+/* 2.5 : bannières en photos (b1.webp … b4.webp). */
+
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, "\u202f");
+const fmt = n => num(n) + " F CFA";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const waLink = text => "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+const SYM = {};
+Array.prototype.forEach.call(document.querySelectorAll("symbol"), s => { SYM[s.id] = [s.getAttribute("viewBox"), s.innerHTML]; });
+const icon = (id, cls) => { const s = SYM[id] || (id.indexOf("c-") === 0 && SYM["i-tag"]) || ["0 0 24 24", ""]; return `<svg class="i${cls ? " " + cls : ""}" viewBox="${s[0]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s[1]}</svg>`; };
+const app = document.getElementById("app");
+
+BUILTIN.forEach((it, k) => { it.k = k; it.sel = 0; it.q = 1; });
+/* 2.2 : ITEMS = produits des affiches qui ont un prix (en premier) + catalogue intégré. Voir rebuild(). */
+let ITEMS = BUILTIN;
+let ALLCATS = CATS;
+let used = new Set(ITEMS.map(it => it.c));
+let shownCats = CATS.filter(c => c[0] === "tout" || used.has(c[0]));
+let realCats = shownCats.filter(c => c[0] !== "tout");
+const catName = k => (ALLCATS.find(c => c[0] === k) || [k, k])[1];
+const inCat = k => ITEMS.filter(it => k === "tout" || it.c === k);
+const PCACHE = {};
+const keyOf = s => /^\d+$/.test(String(s)) ? +s : String(s);
+const byKey = k => typeof k === "number" || /^\d+$/.test(String(k)) ? BUILTIN[+k] : PCACHE[k] && PCACHE[k].live ? PCACHE[k] : undefined;
+const thumbOf = it => it.img ? pImg(it.img, 480) : "t/" + it.i + ".webp";
+const bigOf = it => it.img ? pImg(it.img, 1400) : "z/" + it.i + ".webp";
+const zoomOf = it => it.img ? pImg(it.img, 2000) : "z/" + it.i + ".webp";
+const imgErr = it => it.img ? ` onerror="var c=this.closest('.card');if(c)c.style.display='none'"` : "";
+
+const priceOf = it => it.o ? it.o[it.sel][1] : it.p;
+const minOf = it => it.o ? Math.min.apply(null, it.o.map(o => o[1])) : it.p;
+const nameOf = it => it.o ? it.n + " (" + it.o[it.sel][0] + ")" : it.n;
+const msgOf = it => (it.q > 1
+  ? `Bonjour Mali Prix Global, je voudrais commander : ${it.q} x ${nameOf(it)}, au prix unitaire de ${fmt(priceOf(it))}, soit ${fmt(priceOf(it) * it.q)} au total. Est-il disponible ?`
+  : `Bonjour Mali Prix Global, je voudrais commander : ${nameOf(it)}, au prix de ${fmt(priceOf(it))}. Est-il disponible ?`)
+  + (it.img ? ` (affiche : https://drive.google.com/file/d/${it.img}/view)` : "");
+const HELLO = waLink("Bonjour Mali Prix Global, je voudrais des informations sur vos produits.");
+const QUOTE = waLink("Bonjour Mali Prix Global, je représente une entreprise et je voudrais un devis pour : ");
+// Numéro Orange Money de la boutique (confirmé par le propriétaire).
+const OM = "78 35 35 54";
+const OM_FULL = "+223 " + OM;
+const DELIVERY = "Frais de livraison à la charge de l'acheteur, à convenir avec le livreur.";
+const proofMsg = it => "Bonjour Mali Prix Global, je viens de payer par Orange Money" + (it ? " pour : " + nameOf(it) + (it.q > 1 ? " (quantité " + it.q + ")" : "") : " pour ma commande") + ". Je vous envoie la capture du paiement.";
+/* 2.5 : stock des articles, lu dans le fichier « stock-mali-prix.json » du dossier Fiches (écrit par Claude pour la boutique).
+   Sans fichier ou sans ligne pour un article : « Stock disponible ». L'espace vendeur dans l'application est masqué pour l'instant. */
+const SELLER = false;
+const skey = it => it.img ? "a" + it.img : String(it.i || it.k);
+let STOCK = new Set(), LOW = new Map();
+function readStock() {
+  let l = [], w = {};
+  if (SHOT) { const m = location.search.match(/out=([\w,-]+)/), n = location.search.match(/low=([\w,:-]+)/); l = m ? m[1].split(",") : []; if (n) n[1].split(",").forEach(x => { const [k, v] = x.split(":"); w[k] = +v || 1; }); }
+  else try { if (window.MPG && MPG.stock) { const a = JSON.parse(MPG.stock()); if (Array.isArray(a)) l = a; else if (a) { l = a.rupture || []; w = a.reste || {}; } } } catch (e) {}
+  STOCK = new Set(l.map(String)); LOW = new Map();
+  Object.keys(w).forEach(k => { const n = Math.floor(+w[k]); if (n >= 1 && n <= 999) LOW.set(String(k), n); });
+}
+const isOut = it => !!it && STOCK.has(skey(it));
+const leftOf = it => !it || isOut(it) ? 0 : (LOW.get(skey(it)) || 0);
+const isLow = it => leftOf(it) > 0;
+const leftTxt = n => n === 1 ? "Il reste 1 pièce" : "Il reste " + n + " pièces";
+const stateOf = it => isOut(it) ? "rupture" : isLow(it) ? "reste" : "dispo";
+const mpgFlag = f => { try { return !!(window.MPG && MPG[f] && MPG[f]()); } catch (e) { return false; } };
+const isOwner = () => SELLER && (SHOT ? /owner/.test(location.search) : mpgFlag("owner"));
+const stockOn = () => SHOT || mpgFlag("stockOn");
+const backMsg = it => `Bonjour Mali Prix Global, l'article « ${nameOf(it)} » est affiché en rupture de stock dans l'application. Pouvez-vous me prévenir quand il sera de nouveau disponible ?`;
+const specs = it => it.pts ? it.pts : it.d.split(/,\s*/).map(s => s.trim()).filter(Boolean).map(s => s.charAt(0).toUpperCase() + s.slice(1));
+
+function copyText(t) {
+  const done = () => { const el = document.getElementById("toast"); el.textContent = "Numéro copié : " + OM; el.className = "toast on"; setTimeout(() => { el.className = "toast"; }, 1800); };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, () => fallback()); return; } } catch (e) {}
+  fallback();
+  function fallback() { const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); } catch (e) {} document.body.removeChild(ta); done(); }
+}
+
+
+/* ---------- 2.6 : visionneuse plein écran (zoom à deux doigts, double toucher, déplacement) ---------- */
+/* Calculs seuls (testés) : z = {s, tx, ty, W, H, bw, bh}. L'image (bw x bh à l'échelle 1) est dessinée en translate(tx,ty) scale(s). */
+const ZMAX = 6;
+const zClamp = z => {
+  z.s = Math.max(1, Math.min(ZMAX, z.s));
+  const sw = z.bw * z.s, shh = z.bh * z.s;
+  z.tx = sw <= z.W ? (z.W - sw) / 2 : Math.min(0, Math.max(z.W - sw, z.tx));
+  z.ty = shh <= z.H ? (z.H - shh) / 2 : Math.min(0, Math.max(z.H - shh, z.ty));
+  return z;
+};
+const zAt = (z, ns, fx, fy) => {
+  ns = Math.max(1, Math.min(ZMAX, ns));
+  z.tx = fx - (fx - z.tx) * ns / z.s; z.ty = fy - (fy - z.ty) * ns / z.s; z.s = ns;
+  return zClamp(z);
+};
+const zFit = (z, nw, nh) => {
+  const r = nw > 0 && nh > 0 ? Math.min(z.W / nw, z.H / nh) : 1;
+  z.bw = nw > 0 ? nw * r : z.W; z.bh = nh > 0 ? nh * r : z.H;
+  return z;
+};
+window.MPGZ = {clamp: zClamp, at: zAt, fit: zFit};
+const ZV = (() => {
+  document.body.insertAdjacentHTML("beforeend", `<div id="zv" class="zv" role="dialog" aria-modal="true" aria-label="Affiche en grand" hidden>
+    <div class="zvst" id="zvst"><img id="zvimg" alt="" draggable="false"></div>
+    <div class="zvtop row"><p class="fill" id="zvtt"></p><button type="button" class="zvx row" id="zvx">${icon("i-x")}Fermer</button></div>
+    <p class="zvld" id="zvld" hidden>Chargement en haute qualité…</p>
+    <p class="zvhint" id="zvhint"><span>Écartez deux doigts pour zoomer, ou touchez deux fois.<br>Glissez pour vous déplacer.</span></p>
+    <div class="zvbar row"><button type="button" data-zs="-1" aria-label="Dézoomer">−</button><button type="button" data-zs="0" id="zvpct">Ajuster</button><button type="button" data-zs="1" aria-label="Zoomer">+</button></div>
+  </div>`);
+  const el = document.getElementById("zv"), st = document.getElementById("zvst"), img = document.getElementById("zvimg");
+  const ld = document.getElementById("zvld"), hint = document.getElementById("zvhint"), pct = document.getElementById("zvpct");
+  const z = {s: 1, tx: 0, ty: 0, W: 1, H: 1, bw: 1, bh: 1};
+  let open = false, token = 0, g = null, lastTap = null, hintT = 0, dragY = 0;
+  const dims = () => [img.naturalWidth || 0, img.naturalHeight || 0];
+  const measure = () => { z.W = st.clientWidth || window.innerWidth || 360; z.H = st.clientHeight || window.innerHeight || 640; const d = dims(); zFit(z, d[0], d[1]); img.style.width = z.bw + "px"; img.style.height = z.bh + "px"; };
+  const draw = anim => {
+    zClamp(z);
+    img.style.transition = anim ? "transform .22s ease-out" : "none";
+    img.style.transform = "translate(" + z.tx + "px," + (z.ty + dragY) + "px) scale(" + z.s + ")";
+    pct.textContent = z.s > 1.02 ? Math.round(z.s * 100) + " %" : "Ajuster";
+    el.style.background = dragY > 0 ? "rgba(5,7,13," + Math.max(.35, 1 - dragY / 400) + ")" : "";
+  };
+  const reset = anim => { z.s = 1; z.tx = 0; z.ty = 0; dragY = 0; measure(); draw(anim); };
+  const pt = (t, r) => ({x: t.clientX - r.left, y: t.clientY - r.top});
+  const begin = ts => {
+    const r = st.getBoundingClientRect();
+    if (ts.length >= 2) { const a = pt(ts[0], r), b = pt(ts[1], r); g = {m: "pinch", mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: z.s, tx: z.tx, ty: z.ty, moved: true}; }
+    else if (ts.length === 1) { const a = pt(ts[0], r); g = {m: "pan", x: a.x, y: a.y, tx: z.tx, ty: z.ty, t: Date.now(), moved: false}; }
+    else g = null;
+  };
+  const move = ts => {
+    if (!g) return;
+    const r = st.getBoundingClientRect();
+    if (g.m === "pinch" && ts.length >= 2) {
+      const a = pt(ts[0], r), b = pt(ts[1], r), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const ns = Math.max(1, Math.min(ZMAX, g.s * d / g.d));
+      z.tx = mx - (g.mx - g.tx) * ns / g.s; z.ty = my - (g.my - g.ty) * ns / g.s; z.s = ns;
+      draw(false);
+    } else if (g.m === "pan" && ts.length === 1) {
+      const a = pt(ts[0], r), dx = a.x - g.x, dy = a.y - g.y;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) g.moved = true;
+      if (z.s > 1.01) { z.tx = g.tx + dx; z.ty = g.ty + dy; dragY = 0; }
+      else dragY = Math.max(0, dy);
+      draw(false);
+    }
+  };
+  const end = (left, ch) => {
+    if (left && left.length) { begin(left); return; }
+    const was = g; g = null;
+    if (!was) return;
+    if (was.m === "pan" && dragY > 110) { close(); return; }
+    if (was.m === "pan" && !was.moved && Date.now() - was.t < 300 && ch && ch[0]) {
+      const r = st.getBoundingClientRect(), p = pt(ch[0], r), now = Date.now();
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 40) { lastTap = null; toggle(p.x, p.y); return; }
+      lastTap = {t: now, x: p.x, y: p.y};
+    }
+    dragY = 0; draw(true);
+  };
+  const toggle = (x, y) => { if (z.s > 1.05) reset(true); else { zAt(z, 2.5, x, y); draw(true); } hideHint(); };
+  const hideHint = () => { clearTimeout(hintT); hint.className = "zvhint off"; };
+  st.addEventListener("touchstart", e => { e.preventDefault(); begin(e.touches); }, {passive: false});
+  st.addEventListener("touchmove", e => { e.preventDefault(); move(e.touches); if (e.touches.length >= 2) hideHint(); }, {passive: false});
+  st.addEventListener("touchend", e => { e.preventDefault(); end(e.touches, e.changedTouches); }, {passive: false});
+  st.addEventListener("touchcancel", () => { g = null; dragY = 0; draw(true); });
+  st.addEventListener("dblclick", e => { const r = st.getBoundingClientRect(); toggle(e.clientX - r.left, e.clientY - r.top); });
+  st.addEventListener("wheel", e => { e.preventDefault(); const r = st.getBoundingClientRect(); zAt(z, z.s * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX - r.left, e.clientY - r.top); draw(false); }, {passive: false});
+  el.addEventListener("click", e => {
+    if (e.target.closest("#zvx")) { close(); return; }
+    const b = e.target.closest("[data-zs]");
+    if (b) { const k = +b.dataset.zs; if (!k) reset(true); else { zAt(z, z.s * (k > 0 ? 1.6 : 1 / 1.6), z.W / 2, z.H / 2); draw(true); } hideHint(); }
+  });
+  /* Nouvelle image (HD) ou nouvelle taille d'écran : on garde le zoom et le même endroit au centre. */
+  const refit = () => { if (!open) return; const s0 = z.s, cx = (z.W / 2 - z.tx) / (z.bw * s0), cy = (z.H / 2 - z.ty) / (z.bh * s0); measure(); z.tx = z.W / 2 - cx * z.bw * s0; z.ty = z.H / 2 - cy * z.bh * s0; draw(false); };
+  img.addEventListener("load", refit);
+  window.addEventListener("resize", refit);
+  function show(lo, hi, title) {
+    const my = ++token;
+    open = true; el.hidden = false; document.body.classList.add("zvon");
+    document.getElementById("zvtt").textContent = title || "";
+    img.src = lo; reset(false);
+    hint.className = "zvhint"; clearTimeout(hintT); hintT = setTimeout(hideHint, 3500);
+    ld.hidden = true;
+    if (hi && hi !== lo) {
+      ld.hidden = false;
+      const im = new Image();
+      im.onload = () => { if (open && my === token) { img.src = hi; ld.hidden = true; } };
+      im.onerror = () => { if (my === token) ld.hidden = true; };
+      im.src = hi;
+    }
+  }
+  function close() { if (!open) return; open = false; token++; el.hidden = true; document.body.classList.remove("zvon"); g = null; dragY = 0; }
+  return {show: show, close: close, isOpen: () => open, state: () => z};
+})();
+/* Touche Retour d'Android : ferme d'abord la visionneuse. */
+window.mpgBack = () => { if (ZV.isOpen()) { ZV.close(); return 1; } return 0; };
+
+/* ---------- Panier et favoris (gardés sur le téléphone) ---------- */
+const SHOT = /[?&]shot/.test(location.search);
+const mem = {};
+function load(key, def) {
+  try { const v = window.localStorage && localStorage.getItem(key); if (v) return JSON.parse(v); } catch (e) {}
+  return mem[key] || def;
+}
+function save(key, val) {
+  mem[key] = val;
+  try { if (window.localStorage) localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+}
+let CART = load("mpg_cart", []).filter(l => l && (typeof l.k === "string" || BUILTIN[l.k]));
+let FAV = load("mpg_fav", []).filter(k => typeof k === "string" || BUILTIN[k]);
+/* 2.6 : articles vus récemment (sur ce téléphone seulement). */
+let RECENT = load("mpg_recent", []).filter(k => typeof k === "string" || BUILTIN[k]);
+function noteSeen(k) { RECENT = [k].concat(RECENT.filter(x => x !== k)).slice(0, 12); save("mpg_recent", RECENT); }
+/* 2.6 : partager un article ou l'application (WhatsApp, SMS, Facebook…, au choix du téléphone). */
+const PAGE = (() => { try { if (window.MPG && MPG.page) { const u = String(MPG.page()); if (/^https:\/\//.test(u)) return u; } } catch (e) {} return "https://claude.ai/artifact/QBN9t8yKMequrWUXYnjkpW"; })();
+const appVersion = () => { try { if (window.MPG && MPG.version) return String(MPG.version()); } catch (e) {} return ""; };
+const shareMsg = it => `${nameOf(it)} : ${it.o && it.sel === 0 && it.o.length > 1 ? "à partir de " + fmt(minOf(it)) : fmt(priceOf(it))}, chez Mali Prix Global à Bamako.`
+  + (it.img ? `\nAffiche : https://drive.google.com/file/d/${it.img}/view` : "")
+  + `\nCommande sur WhatsApp : +223 68 35 35 54\nApplication Mali Prix Global : ${PAGE}`;
+const APP_MSG = "Je te conseille Mali Prix Global à Bamako : électroménager, cuisine, informatique et mobilier de bureau, prix de gros et de détail, commande sur WhatsApp et paiement Orange Money.\nTélécharge l'application : " + PAGE;
+function shareText(t) {
+  try { if (window.MPG && MPG.share) { MPG.share(t); return; } } catch (e) {}
+  try { if (navigator.share) { navigator.share({text: t}).catch(() => {}); return; } } catch (e) {}
+  location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+}
+if (SHOT) {
+  const f = k => BUILTIN.findIndex(it => it.c === k);
+  const pick = [f("mobilier"), f("menager"), f("info"), f("cuisine")].filter(k => k >= 0);
+  CART = pick.slice(0, 3).map((k, j) => ({k: k, sel: 0, q: j === 0 ? 2 : 1}));
+  FAV = pick.concat([f("coffre"), f("tv")]).filter(k => k >= 0).slice(0, 4);
+}
+/* Thème : automatique (comme le téléphone), clair ou sombre */
+let THEME = load("mpg_theme", "auto");
+if (SHOT) { const tm = location.search.match(/theme=(\w+)/); THEME = tm ? tm[1] : "dark"; }
+const sysDark = () => {
+  try { if (window.MPG && MPG.isNight) return !!MPG.isNight(); } catch (e) {}
+  return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+};
+const isDark = () => THEME === "dark" || (THEME === "auto" && sysDark());
+function setBars(d) { try { if (window.MPG && MPG.setBars) MPG.setBars(d); } catch (e) {} }
+function applyTheme() { const d = isDark(); document.documentElement.className = d ? "dark" : ""; setBars(d); }
+applyTheme();
+if (window.matchMedia) { const mq = window.matchMedia("(prefers-color-scheme: dark)"); const f = () => { if (THEME === "auto") applyTheme(); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
+const MODES = [["auto", "i-auto", "Auto"], ["light", "i-sun", "Clair"], ["dark", "i-moon", "Sombre"]];
+const modeBox = () => `<section class="box"><h2>Apparence<small>Automatique suit le réglage de votre téléphone</small></h2>
+  <div class="mode row">${MODES.map(([m, ic, lb]) => `<button type="button" data-mode="${m}"${m === THEME ? ` class="on"` : ""}><span>${icon(ic)}${lb}</span></button>`).join("")}</div></section>`;
+
+const isFav = k => FAV.indexOf(k) >= 0;
+const cartCount = () => CART.reduce((s, l) => s + l.q, 0);
+const lineItem = l => byKey(l.k);
+const linePrice = l => { const it = lineItem(l); return it.o ? it.o[l.sel][1] : it.p; };
+const lineName = l => { const it = lineItem(l); return it.o ? it.n + " (" + it.o[l.sel][0] + ")" : it.n; };
+const cartTotal = () => CART.reduce((s, l) => s + linePrice(l) * l.q, 0);
+
+function toast(t) {
+  const el = document.getElementById("toast");
+  el.textContent = t; el.className = "toast on";
+  clearTimeout(toast.t); toast.t = setTimeout(() => { el.className = "toast"; }, 1900);
+}
+function addToCart(k, sel, q) {
+  if (isOut(byKey(k))) { toast("Cet article est en rupture de stock"); return; }
+  const l = CART.find(x => x.k === k && x.sel === sel);
+  if (l) l.q = Math.min(999, l.q + q); else CART.push({k: k, sel: sel, q: q});
+  save("mpg_cart", CART); drawNav();
+  toast("Ajouté au panier");
+}
+function toggleFav(k) {
+  const j = FAV.indexOf(k);
+  if (j >= 0) FAV.splice(j, 1); else FAV.unshift(k);
+  save("mpg_fav", FAV); drawNav();
+  toast(j >= 0 ? "Retiré des favoris" : "Ajouté aux favoris");
+  return j < 0;
+}
+function cartMsg() {
+  const lines = CART.map((l, j) => `${j + 1}. ${l.q} x ${lineName(l)} : ${fmt(linePrice(l) * l.q)}`);
+  return "Bonjour Mali Prix Global, je voudrais commander :\n" + lines.join("\n") + "\nTotal : " + fmt(cartTotal()) + " (hors livraison).\nPouvez-vous me confirmer la disponibilité ?";
+}
+
+/* ---------- Petits morceaux réutilisés ---------- */
+function badge(it) {
+  if (it.pr) return `<span class="badge promo">Promo</span>`;
+  if (it.img && it.nw) return `<span class="badge">Nouveau</span>`;
+  return "";
+}
+const heart = (k, cls) => `<button type="button" class="${cls || "fav"}${isFav(k) ? " on" : ""}" data-fav="${k}" aria-label="Favori">${icon("i-heart")}</button>`;
+function amount(it) {
+  const pre = it.o ? `<small>À partir de</small>` : "";
+  return `<div class="amt">${pre}${esc(num(minOf(it)))} <span>F CFA</span></div>`;
+}
+function card(it, withCat, sub) {
+  const out = isOut(it);
+  return `<div class="card${out ? " rupt" : ""}">
+    <a class="pic" href="#p/${it.k}">${out ? `<span class="badge out">Rupture de stock</span>` : isLow(it) ? `<span class="badge low">${leftTxt(leftOf(it))}</span>` : badge(it)}<img src="${esc(thumbOf(it))}" alt="" loading="lazy"${imgErr(it)}></a>${heart(it.k)}
+    <div class="cb">
+      <a href="#p/${it.k}" class="nm">${esc(it.n)}</a>
+      ${sub ? `<p class="ct when">${esc(sub)}</p>` : withCat ? `<p class="ct">${esc(catName(it.c))}</p>` : ""}
+      ${isOwner() ? `<a class="ostk${out ? " out" : ""}" href="#p/${it.k}">Stock : ${out ? "rupture" : isLow(it) ? "il reste " + leftOf(it) : "disponible"} ›</a>` : ""}
+      <div class="pr row">${amount(it)}${out ? `<a class="add off" href="#p/${it.k}" aria-label="Rupture de stock">${icon("i-x")}</a>` : it.o ? `<a class="add" href="#p/${it.k}" aria-label="Choisir le modèle">${icon("i-plus")}</a>` : `<button type="button" class="add" data-add="${it.k}" aria-label="Ajouter au panier">${icon("i-plus")}</button>`}</div>
+    </div>
+  </div>`;
+}
+const grid = list => `<div class="grid">${list.map(it => card(it)).join("")}</div>`;
+const sh = (title, sub, href, more) => `<div class="sh row"><h2>${esc(title)}${sub ? `<small>${esc(sub)}</small>` : ""}</h2>${href ? `<a class="row" href="${href}">${esc(more || "Voir tout")}${icon("i-chev")}</a>` : ""}</div>`;
+const pageHead = (title, right) => `<header class="ph row"><a class="rb lt" href="#" data-back="1" aria-label="Retour">${icon("i-back")}</a><h1>${esc(title)}</h1>${right || `<span style="width:44px"></span>`}</header>`;
+const foot = () => `<p class="foot">Mali Prix Global · Bamako, Mali</p>`;
+const perks = () => `<div class="perks row">
+  <a href="#infos/livraison">${icon("i-truck")}Livraison à Bamako<u>En savoir plus</u></a>
+  <a href="#infos/gros">${icon("i-tag")}Prix de gros et de détail<u>En savoir plus</u></a>
+  <a href="#infos/sav">${icon("i-shield")}Service après-vente<u>En savoir plus</u></a></div>`;
+const biz = () => `<a class="biz row" href="${esc(QUOTE)}" target="_blank" rel="noopener">
+  <span class="ic">${icon("i-building")}</span>
+  <div class="fill"><b>Équipez votre entreprise</b><small>Bureaux, hôtels, administrations : devis gratuit sur WhatsApp</small></div>
+  <span class="go">${icon("i-chev")}</span></a>`;
+const NOTE = "Les modalités de livraison sont convenues directement entre l'acheteur et le livreur après la confirmation de la commande.";
+function payBox(proof) {
+  return `<section class="box om">
+    <div class="oh row"><span class="oi">${icon("i-wallet")}</span><h2>Payer par Orange Money<small>Après accord sur le prix, par WhatsApp</small></h2></div>
+    <div class="onum row"><div><span>Numéro Orange Money</span><b>${OM}</b></div><button type="button" class="cpy row" data-copy="${OM.replace(/\s/g, "")}">${icon("i-copy")}Copier</button></div>
+    <ol class="steps"><li>Convenez du prix avec nous sur WhatsApp.</li><li>Envoyez le montant convenu au ${OM}.</li><li>Envoyez-nous la capture du paiement.</li></ol>
+    <a class="btn green" href="${esc(waLink(proof))}" target="_blank" rel="noopener">${icon("i-wa")}Envoyer la preuve de paiement</a>
+  </section>`;
+}
+function contactFoot() {
+  return `<section class="cfoot">
+    <img class="flogo" src="logo.webp" alt="Mali Prix Global">
+    <p class="slog"><b>MALI PRIX GLOBAL</b> – Les meilleurs prix au cœur du Mali.</p>
+    <p class="k">Nous contacter</p>
+    <div class="cb row">
+      <a class="w row" href="${esc(HELLO)}" target="_blank" rel="noopener">${icon("i-wa")}<span><small>WhatsApp</small>+223 68 35 35 54</span></a>
+      <a class="t row" href="tel:+22378353554">${icon("i-phone")}<span><small>Appel</small>+223 78 35 35 54</span></a>
+    </div>
+    <a class="ml row" href="mailto:maliprixglobal@gmail.com">${icon("i-mail")}<span>maliprixglobal@gmail.com</span></a>
+    <p class="nt row">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p>
+  </section>`;
+}
+
+/* ---------- Offres spéciales : dessins des produits ---------- */
+const OFFERS = [
+  ["menager", "Électroménager", "Réfrigérateurs, congélateurs, TV, ventilateurs", [["fridge", 150, .62], ["fan", 330, .5]]],
+  ["cuisine", "Cuisine", "Micro-ondes, cafetières, autocuiseurs", [["micro", 170, .78], ["coffee", 370, .78]]],
+  ["info", "Informatique", "Ordinateurs, imprimantes, cartouches", [["printer", 160, .78], ["laptop", 385, .74]]],
+  ["mobilier", "Mobilier de bureau", "Tables, fauteuils et armoires", [["desk", 180, .74], ["chair", 400, .62]]]
+].filter(o => used.has(o[0]));
+function offerArt(items) {
+  return `<svg viewBox="0 0 520 440" preserveAspectRatio="xMaxYMax meet" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <ellipse cx="290" cy="250" rx="240" ry="170" fill="#f3cf63" fill-opacity=".14"/>
+    ${items.map(([p, x, s]) => `<ellipse cx="${x}" cy="414" rx="${140 * s}" ry="${14 * s}" fill="#000" fill-opacity=".28"/><g transform="translate(${x},416) scale(${s})"><use href="#p-${p}" xlink:href="#p-${p}"/></g>`).join("")}
+  </svg>`;
+}
+
+/* ---------- Affiches du dossier Google Drive (2.1) ---------- */
+const POSTERS = () => {
+  if (SHOT) return [{ id: "SHOTp05xxxxxxxxxxxxxxxxxx", n: "Promo frigo.png", t: Date.now() }, { id: "SHOTp31xxxxxxxxxxxxxxxxxx", n: "ChatGPT Image 12 déc.png", t: 1 }, { id: "SHOTp77xxxxxxxxxxxxxxxxxx", n: "Bureau direction.jpg", t: 1 }];
+  try { if (window.MPG && MPG.posters) { const l = JSON.parse(MPG.posters()); return Array.isArray(l) ? l.filter(p => p && /^[\w-]{20,}$/.test(p.id)) : []; } } catch (e) {}
+  return [];
+};
+const pImg = (id, w) => SHOT && id.indexOf("SHOT") === 0 ? "z/" + id.slice(4, 7) + ".webp" : "https://lh3.googleusercontent.com/d/" + id + "=w" + w;
+/* 2.6 : « Nouveau » seulement sur les 6 affiches les plus récentes, et seulement si elles ont moins de 7 jours. */
+const NEW_DAYS = 7, NEW_MAX = 6;
+let NEWIDS = new Set();
+const markNew = list => { NEWIDS = new Set(list.filter(p => p.t > 1 && Date.now() - p.t < NEW_DAYS * 864e5).sort((a, b) => b.t - a.t).slice(0, NEW_MAX).map(p => p.id)); };
+const pNew = p => NEWIDS.has(p.id);
+/* « Ajouté aujourd'hui », « hier », « il y a 3 jours » (date lue dans le dossier Drive). */
+const ago = t => {
+  if (!(t > 1)) return "";
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const d1 = new Date(t); d1.setHours(0, 0, 0, 0);
+  const n = Math.round((d0 - d1) / 864e5);
+  return n <= 0 ? "Ajouté aujourd'hui" : n === 1 ? "Ajouté hier" : n <= 30 ? "Ajouté il y a " + n + " jours" : "";
+};
+const byNew = l => l.slice().sort((a, b) => b.t - a.t);
+/* 2.2 : le nom du fichier donne le nom, le prix et la catégorie.
+   Exemple : « Congélateur Fizzen 210 L - 210000 - Électroménager.png ».
+   Séparateurs : tiret entouré d'espaces, « | », « ; », tiret long. Prix : 210000, 210.000, 210 000, avec ou sans F / FCFA. */
+const PRICE_RX = /^(?:prix\s*:?\s*)?(\d{1,3}(?:[\s.,'\u00a0\u202f]\d{3})+|\d+)\s*(?:f\s*cfa|fcfa|cfa|f|francs?(?:\s*cfa)?)?\.?$/i;
+const TAIL_RX = /^(.*\S)\s+(?:prix\s*:?\s*)?(\d{1,3}(?:[\s.,'\u00a0\u202f]\d{3})+|\d{4,})\s*(f\s*cfa|fcfa|cfa|f|francs?(?:\s*cfa)?)?\.?$/i;
+const JUNK_RX = /^(img|image|images|photo|pxl|dsc|dcim|screenshot|capture|chatgpt|dall|file|fichier|whatsapp|received|telechargement|download|untitled|sans titre|scan)\b/;
+const priceVal = s => { const v = parseInt(String(s).replace(/\D/g, ""), 10); return v >= 100 && v < 1e9 ? v : 0; };
+const clean = s => norm(String(s)).replace(/[^a-z0-9]+/g, " ").trim();
+const CAT_WORDS = {mobilier: ["mobilier", "meuble", "meubles"], menager: ["electromenager", "menager", "electro"], cuisine: ["cuisine"], maison: ["maison", "beaute"], info: ["informatique", "bureautique", "info"], audio: ["audio", "son", "sono"], tv: ["tv", "tele", "television", "televiseur", "image", "ecran"], coffre: ["coffre", "coffres", "coffre fort", "coffres forts"], pro: ["professionnel", "pro", "equipement", "equipements"]};
+function matchCat(part) {
+  const n = clean(part);
+  if (!n) return null;
+  for (const [k, nm] of CATS) { if (k !== "tout" && (n === k || n === clean(nm))) return k; }
+  for (const [k, nm] of CATS) { const c = clean(nm); if (k !== "tout" && n.length >= 4 && (c.indexOf(n) >= 0 || n.indexOf(c) >= 0)) return k; }
+  for (const k in CAT_WORDS) { if (CAT_WORDS[k].indexOf(n) >= 0) return k; }
+  const ws = n.split(" ");
+  for (const k in CAT_WORDS) { if (CAT_WORDS[k].some(w => w.length >= 5 && ws.indexOf(w) >= 0)) return k; }
+  return null;
+}
+/* Sans catégorie écrite : on devine d'après les mots des produits déjà connus. */
+let WORDCAT = null;
+function guessCat(name) {
+  if (!WORDCAT) {
+    WORDCAT = {};
+    BUILTIN.forEach(it => clean(it.n).split(" ").forEach(w => { if (w.length >= 4 && !/^\d/.test(w)) { const m = WORDCAT[w] || (WORDCAT[w] = {}); m[it.c] = (m[it.c] || 0) + 1; } }));
+  }
+  const score = {};
+  clean(name).split(" ").forEach(w => { const m = WORDCAT[w]; if (m) for (const c in m) score[c] = (score[c] || 0) + m[c]; });
+  let best = null;
+  for (const c in score) if (!best || score[c] > score[best]) best = c;
+  return best;
+}
+function parseName(raw) {
+  let s = String(raw || "").replace(/\.[a-z][a-z0-9]{1,4}$/i, "").replace(/_+/g, " ").replace(/\s+/g, " ").trim();
+  let parts = s.split(/\s+[-\u2013\u2014]+\s+|\s*[|;\u2013\u2014]\s*/).map(x => x.trim()).filter(Boolean);
+  let pi = parts.findIndex(x => PRICE_RX.test(x) && priceVal(x));
+  if (pi < 0 && s.indexOf("-") > 0) {
+    const alt = s.split(/\s*-\s*/).map(x => x.trim()).filter(Boolean);
+    const ai = alt.findIndex(x => PRICE_RX.test(x) && priceVal(x));
+    if (ai > 0) { parts = alt; pi = ai; }
+  }
+  let price = 0;
+  if (pi >= 0) { price = priceVal(parts[pi]); parts.splice(pi, 1); }
+  let promo = false;
+  parts = parts.filter(x => { if (/^(promo|promotion|en promo|solde|soldes)$/i.test(clean(x))) { promo = true; return false; } return true; });
+  if (!price && parts.length) {
+    const m = parts[0].match(TAIL_RX);
+    if (m && (m[3] || /\D/.test(m[2]) || m[2].length >= 5) && priceVal(m[2])) { price = priceVal(m[2]); parts[0] = m[1].trim(); }
+  }
+  let name = parts.shift() || "";
+  if (JUNK_RX.test(clean(name)) || !/[a-z]{2}/i.test(norm(name))) name = "";
+  let cat = null, catLabel = "";
+  if (parts.length) {
+    const last = parts[parts.length - 1];
+    cat = matchCat(last);
+    if (cat) parts.pop();
+    else if (parts.length === 1 && last.length <= 30 && last.split(" ").length <= 4 && !/\d/.test(last)) { catLabel = last; parts.pop(); }
+  }
+  return {name: name, price: price, cat: cat, catLabel: catLabel, desc: parts.join(", "), promo: promo};
+}
+/* 2.3 : fiches remplies par Claude pour les affiches à plusieurs modèles (dossier « Fiches Mali Prix »).
+   Une fiche : {"affiche":"ID","nom":"…","categorie":"…","description":"…","points":["…"],"modeles":[{"nom":"1 CV","prix":240000}],"prix":0,"promo":false} */
+const FICHES = () => {
+  const map = {};
+  let l = [];
+  if (SHOT) l = [{ p: "SHOTp31xxxxxxxxxxxxxxxxxx", d: JSON.stringify({ affiche: "SHOTp31xxxxxxxxxxxxxxxxxx", nom: "Climatiseur Split Samsung Inverter", categorie: "Climatisation", points: ["Technologie Inverter", "Économie d'énergie", "Faible niveau sonore", "Refroidissement rapide", "Confort optimal"], modeles: [{ nom: "1 CV Inverter", prix: 240000 }, { nom: "1,5 CV Inverter", prix: 265000 }, { nom: "2 CV Inverter", prix: 385000 }] }) }];
+  else try { if (window.MPG && MPG.fiches) { const a = JSON.parse(MPG.fiches()); if (Array.isArray(a)) l = a; } } catch (e) {}
+  l.forEach(x => {
+    try {
+      const f = typeof x.d === "string" ? JSON.parse(x.d) : x.d;
+      if (!f || typeof f !== "object") return;
+      const id = String(f.affiche || x.p || "").trim();
+      if (/^[\w-]{20,}$/.test(id)) map[id] = f;
+    } catch (e) {}
+  });
+  return map;
+};
+const ficheModels = f => (Array.isArray(f.modeles) ? f.modeles : [])
+  .map(m => [String((m && (m.nom || m.modele)) || "").trim(), priceVal(m && m.prix)])
+  .filter(m => m[1] > 0);
+function catFor(cat, catLabel, name) {
+  let c = cat;
+  if (!c && catLabel) {
+    const slug = "n-" + clean(catLabel).replace(/ /g, "-");
+    if (!EXTRA.some(x => x[0] === slug)) EXTRA.push([slug, catLabel.charAt(0).toUpperCase() + catLabel.slice(1)]);
+    c = slug;
+  }
+  if (!c) c = guessCat(name);
+  if (!c) { c = "n-autres"; if (!EXTRA.some(x => x[0] === c)) EXTRA.push([c, "Autres produits"]); }
+  return c;
+}
+let FMAP = {};
+const pName = p => (FMAP[p.id] && String(FMAP[p.id].nom || "").trim()) || parseName(p.n).name || "Nouvelle affiche";
+let EXTRA = [];
+function posterItems(list) {
+  markNew(list);
+  Object.keys(PCACHE).forEach(k => { PCACHE[k].live = false; });
+  EXTRA = [];
+  FMAP = FICHES();
+  const out = [];
+  list.forEach(p => {
+    const r = parseName(p.n);
+    const f = FMAP[p.id];
+    let name = r.name, price = r.price, opts = null, cat = r.cat, catLabel = r.catLabel, desc = r.desc, pts = null, promo = r.promo;
+    if (f) {
+      const ms = ficheModels(f);
+      const fn = String(f.nom || "").trim();
+      if (fn) name = fn;
+      if (ms.length > 1) { opts = ms.map(m => [m[0] || "Modèle", m[1]]); price = Math.min.apply(null, ms.map(m => m[1])); }
+      else if (ms.length === 1) { price = ms[0][1]; if (ms[0][0] && name.indexOf(ms[0][0]) < 0) name = name + " " + ms[0][0]; }
+      else if (priceVal(f.prix)) price = priceVal(f.prix);
+      if (f.categorie) { const fc = matchCat(String(f.categorie)); cat = fc; catLabel = fc ? "" : String(f.categorie).trim(); }
+      const pl = (Array.isArray(f.points) ? f.points : []).map(x => String(x).trim()).filter(Boolean);
+      const fd = String(f.description || "").trim();
+      if (pl.length) pts = (fd ? [fd] : []).concat(pl);
+      else if (fd) desc = fd;
+      if (f.promo === true || f.promo === 1 || /^(oui|yes|true|1|promo)$/i.test(String(f.promo || ""))) promo = true;
+    }
+    if (!price || !name) return;
+    const c = catFor(cat, catLabel, name);
+    const k = "a" + p.id;
+    const it = PCACHE[k] || (PCACHE[k] = {k: k, sel: 0, q: 1});
+    it.c = c; it.img = p.id; it.n = name; it.p = price; it.t = p.t; it.live = true;
+    it.o = opts || undefined;
+    if (!it.o || it.sel >= it.o.length) it.sel = 0;
+    it.pts = pts || undefined;
+    it.d = desc || (pts ? pts.join(", ") : "");
+    it.nw = pNew(p) ? 1 : 0; it.pr = promo ? 1 : 0;
+    out.push(it);
+  });
+  return out;
+}
+function rebuild() {
+  readStock();
+  const pi = posterItems(POSTERS());
+  ITEMS = pi.concat(BUILTIN);
+  ALLCATS = CATS.concat(EXTRA);
+  used = new Set(ITEMS.map(it => it.c));
+  shownCats = ALLCATS.filter(c => c[0] === "tout" || used.has(c[0]));
+  realCats = shownCats.filter(c => c[0] !== "tout");
+  const nc = CART.filter(l => byKey(l.k)), nf = FAV.filter(k => byKey(k));
+  if (RECENT.some(k => !byKey(k))) RECENT = RECENT.filter(k => byKey(k));
+  let fixed = false;
+  nc.forEach(l => { const it = byKey(l.k); const n = it && it.o ? it.o.length : 0; if (n ? !(l.sel >= 0 && l.sel < n) : l.sel) { l.sel = 0; fixed = true; } });
+  if (fixed && nc.length === CART.length) save("mpg_cart", CART);
+  if (nc.length !== CART.length) { CART = nc; save("mpg_cart", CART); }
+  if (nf.length !== FAV.length) { FAV = nf; save("mpg_fav", FAV); }
+}
+const pCard = p => byKey("a" + p.id) ? card(byKey("a" + p.id)) : `<div class="card aff"><a class="pic" href="#a/${esc(p.id)}">${pNew(p) ? `<span class="badge">Nouveau</span>` : ""}<img src="${esc(pImg(p.id, 480))}" alt="Affiche : ${esc(pName(p))}" loading="lazy" onerror="var c=this.closest('.card');if(c)c.style.display='none'"></a><a class="cb" href="#a/${esc(p.id)}"><span class="nm">${esc(pName(p))}</span><span class="ct${ago(p.t) ? " when" : ""}">${esc(ago(p.t) || "Voir l'affiche")}</span></a></div>`;
+const fCard = p => { const it = byKey("a" + p.id); return it ? card(it, false, ago(p.t)) : pCard(p); };
+function postersView() {
+  const l = byNew(POSTERS());
+  const week = l.filter(p => p.t > 1 && Date.now() - p.t < NEW_DAYS * 864e5), rest = l.filter(p => week.indexOf(p) < 0);
+  const g = (t, list) => list.length ? (t ? `<p class="grp">${t}</p>` : "") + `<div class="grid">${list.map(fCard).join("")}</div>` : "";
+  return pageHead("Nouveautés") + (l.length
+    ? `<div style="margin-top:6px">${week.length && rest.length ? g("Cette semaine", week) + g("Plus tôt", rest) : g("", l)}</div>`
+    : `<div class="empty"><span class="ei">${icon("i-tag")}</span><b>Pas de nouveauté pour le moment</b>Revenez bientôt, ou écrivez-nous sur WhatsApp.<a class="btn green" href="${esc(HELLO)}" target="_blank" rel="noopener">${icon("i-wa")}Écrire sur WhatsApp</a></div>`) + foot();
+}
+function posterView(id) {
+  const p = POSTERS().find(x => x.id === id) || { id: id, n: "", t: 0 };
+  const msg = "Bonjour Mali Prix Global, je suis intéressé(e) par cette affiche vue dans l'application : https://drive.google.com/file/d/" + id + "/view . Est-ce disponible ?";
+  return pageHead(pName(p)) + `<div class="apg">
+    <button type="button" class="frame" id="pzbtn" aria-label="Voir l'affiche en grand"><img src="${esc(pImg(id, 1400))}" alt="Affiche : ${esc(pName(p))}"></button>
+    <button type="button" class="hint" data-zoom="1" style="display:block;width:100%">${icon("i-zoom")}Touchez l'affiche pour l'agrandir et zoomer</button>
+    <a class="btn green" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${icon("i-wa")}Commander sur WhatsApp</a>
+    <p class="note row">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p>
+  </div>` + foot();
+}
+function bindPoster(id) {
+  const p = POSTERS().find(x => x.id === id);
+  const z = () => ZV.show(pImg(id, 1400), pImg(id, 2000), p ? pName(p) : "Affiche");
+  Array.prototype.forEach.call(app.querySelectorAll("#pzbtn,[data-zoom]"), b => b.addEventListener("click", z));
+}
+window.onPosters = () => {
+  rebuild();
+  const c = (curHash || "").split("/")[0];
+  if (c === "recherche") drawRes();
+  else if (curHash !== null && !ZV.isOpen() && ["", "affiches", "nouveautes", "cats", "c", "panier", "favoris", "a", "vendeur"].indexOf(c) >= 0) redraw();
+};
+
+/* ---------- Accueil ---------- */
+/* 2.6 : chaque article n'apparaît qu'une fois sur l'accueil. Ordre : Nouveautés (juste sous la recherche),
+   catégories, vus récemment, sélection, entreprises, puis 3 catégories. */
+function homeParts() {
+  const shown = new Set();
+  const fl = byNew(POSTERS()).slice(0, 12);
+  fl.forEach(p => { const it = byKey("a" + p.id); if (it) shown.add(it); });
+  const rec = RECENT.map(byKey).filter(it => it && !shown.has(it)).slice(0, 8);
+  if (rec.length >= 2) rec.forEach(it => shown.add(it)); else rec.length = 0;
+  const pool = ITEMS.filter(it => !shown.has(it));
+  const sel = pool.filter(it => it.pr).concat(realCats.map(([k]) => pool.find(x => x.c === k)), pool).filter((it, j, a) => it && a.indexOf(it) === j).slice(0, 6);
+  sel.forEach(it => shown.add(it));
+  const rows = [];
+  realCats.slice(0, 3).forEach(([k, nm]) => {
+    const all = inCat(k), list = all.filter(it => !shown.has(it)).slice(0, 8);
+    list.forEach(it => shown.add(it));
+    if (list.length) rows.push([k, nm, all.length, list]);
+  });
+  return {fl: fl, rec: rec, sel: sel, rows: rows};
+}
+const offBar = () => navigator.onLine === false ? `<p class="offl row">${icon("i-wifi")}<span>Pas de connexion internet : les nouveautés s'afficheront dès le retour du réseau.</span></p>` : "";
+function home() {
+  const n = cartCount();
+  const P = homeParts();
+  const bn = [
+    ["b1", "menager", "Électroménager", "Réfrigérateurs, congélateurs, TV et ventilateurs"],
+    ["b2", "cuisine", "Cuisine", "Micro-ondes, cafetières, autocuiseurs et jus"],
+    ["b3", "info", "Informatique et bureautique", "Imprimantes, ordinateurs portables et cartouches"],
+    ["b4", "mobilier", "Mobilier de bureau", "Tables de bureau, fauteuils et armoires"]
+  ].map(b => [b[0], used.has(b[1]) ? b[1] : "tout", b[2], b[3]]);
+  let h = `<header class="top">
+    <div class="bn" id="bn">${bn.map(([img, c, t, sub]) => `<a class="bs" href="#c/${c}" aria-label="${esc(t)} : ${esc(sub)}">
+      <span class="bw"><img class="bph" src="${img}.webp" alt="" decoding="async"><span class="bsh"></span><img class="blogo" src="logo.webp" alt="Mali Prix Global"></span>
+      <span class="bt"><em>Commerce général · Gros &amp; détail</em><b>${esc(t)}</b>${esc(sub)}<i class="row">Découvrir${icon("i-chev")}</i></span></a>`).join("")}</div>
+    <div class="dots bdots row" id="bdots">${bn.map((b, j) => `<i${j ? "" : ` class="on"`}></i>`).join("")}</div>
+    <div class="cinfo">
+      <div class="row tb2"><p class="slog fill"><b>MALI PRIX GLOBAL</b><br>Les meilleurs prix au cœur du Mali</p>
+        <button type="button" class="rb" data-toggle-theme="1" aria-label="${isDark() ? "Passer en clair" : "Passer en sombre"}">${icon(isDark() ? "i-sun" : "i-moon")}</button>
+        <a class="rb" href="#favoris" aria-label="Favoris">${icon("i-heart")}${FAV.length ? `<span class="cnt">${FAV.length}</span>` : ""}</a>
+        <a class="rb" href="#panier" aria-label="Panier">${icon("i-bag")}${n ? `<span class="cnt">${n}</span>` : ""}</a></div>
+      <div class="sb row"><a class="row fill" href="#recherche">${icon("i-search")}<span>Rechercher parmi ${ITEMS.length} produits…</span></a><a href="#cats" aria-label="Catégories"><i>${icon("i-filter")}</i></a></div>
+      <div class="chipsr row"><a href="#infos/livraison"><span>${icon("i-truck")}Livraison à Bamako</span></a><a href="#infos/paiement"><span>${icon("i-wallet")}Orange Money</span></a></div>
+    </div>
+  </header>
+  ${offBar()}
+  ${isOwner() ? `<a class="ownbar row" href="#vendeur">${icon("i-lock")}<span class="fill">Espace vendeur ouvert : touchez un article pour régler son stock</span>${icon("i-chev")}</a>` : ""}
+  ${P.fl.length ? `<section class="sec nouv">${sh("Nouveautés", "Les derniers arrivages en premier", "#nouveautes", "Tout voir")}<div class="hs">${P.fl.map(fCard).join("")}</div></section>` : ""}
+  <section class="sec">${sh("Catégories", "", "#cats")}
+    <div class="pills">${shownCats.map(([k, nm], j) => `<a class="pill row${j ? "" : " on"}" href="${k === "tout" ? "#c/tout" : "#c/" + k}">${icon("c-" + k)}${esc(k === "tout" ? "Tout" : nm)}</a>`).join("")}</div></section>
+  ${P.rec.length ? `<section class="sec">${sh("Vus récemment", "", "")}<div class="hs">${P.rec.map(it => card(it)).join("")}</div></section>` : ""}
+  ${P.sel.length ? `<section class="sec">${sh("Sélection pour vous", "Promotions et incontournables", "#c/tout")}${grid(P.sel)}</section>` : ""}
+  ${biz()}`;
+  P.rows.forEach(([k, nm, total, list]) => {
+    h += `<section class="sec">${sh(nm, total + (total > 1 ? " produits" : " produit"), "#c/" + k)}<div class="hs">${list.map(it => card(it)).join("")}</div></section>`;
+  });
+  return h + contactFoot() + foot();
+}
+function startCarousel(carId, dotsId, gap, every) {
+  const car = document.getElementById(carId), dots = document.getElementById(dotsId);
+  if (!car) return;
+  const n = car.children.length;
+  let cur = 0, idle = true;
+  const step = () => car.children[0].offsetWidth + gap;
+  const upd = () => {
+    cur = Math.max(0, Math.min(n - 1, Math.round(car.scrollLeft / step())));
+    Array.prototype.forEach.call(dots.children, (d, j) => { d.className = j === cur ? "on" : ""; });
+  };
+  car.addEventListener("scroll", upd, {passive: true});
+  car.addEventListener("touchstart", () => { idle = false; }, {passive: true});
+  const t = setInterval(() => {
+    if (!document.body.contains(car)) { clearInterval(t); return; }
+    if (!idle) return;
+    const next = (cur + 1) % n;
+    if (car.scrollTo) car.scrollTo({left: next * step(), behavior: "smooth"}); else car.scrollLeft = next * step();
+  }, every);
+}
+
+/* ---------- Écran de bienvenue ---------- */
+function welcomeArt() {
+  const put = (p, x, y, sc, o) => `<ellipse cx="${x}" cy="${y}" rx="${150 * sc}" ry="${17 * sc}" fill="#000" fill-opacity=".45"/><g transform="translate(${x},${y}) scale(${sc})"${o ? ` opacity="${o}"` : ""}><use href="#p-${p}" xlink:href="#p-${p}"/></g>`;
+  return `<svg class="bsvg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true">
+    <defs><radialGradient id="wbg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#2e3858"/><stop offset=".55" stop-color="#141b2e"/><stop offset="1" stop-color="#0a0e18"/></radialGradient>
+    <radialGradient id="wgl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f3cf63" stop-opacity=".35"/><stop offset="1" stop-color="#f3cf63" stop-opacity="0"/></radialGradient></defs>
+    <rect width="600" height="900" fill="url(#wbg)"/>
+    <g fill="none" stroke="#fff" stroke-linecap="round"><path d="M-40 150 C 140 60, 420 70, 640 190" stroke-opacity=".5" stroke-width="5"/><path d="M-40 215 C 180 120, 430 150, 640 260" stroke-opacity=".22" stroke-width="3"/><path d="M120 40 C 260 120, 330 180, 610 120" stroke-opacity=".14" stroke-width="2"/></g>
+    <ellipse cx="300" cy="560" rx="300" ry="190" fill="url(#wgl)"/>
+    <path d="M0 640 H600" stroke="#f3cf63" stroke-opacity=".18" stroke-width="2"/>
+    ${put("tv", 330, 470, .62, .9)}${put("fridge", 112, 640, .7)}${put("desk", 300, 660, .78)}${put("printer", 270, 520, .42)}${put("chair", 490, 690, .62)}
+  </svg>`;
+}
+function welcomeView() {
+  return `<section class="wel">
+    <div class="art">${welcomeArt()}</div>
+    <div class="top row"><img src="logo.webp" alt="Mali Prix Global"></div>
+    <div class="tx"><span class="tag">Commerce général · Gros &amp; détail</span>
+      <h1>Tout pour<br>votre <b>bureau</b><br>et votre maison</h1>
+      <p>${ITEMS.length} produits, commande sur WhatsApp, paiement Orange Money.</p></div>
+    <div class="swipe" id="swipe"><button type="button" class="knob" id="knob" aria-label="Commencer">${icon("i-chev")}</button><span>Glisser pour commencer<i>›››</i></span></div>
+  </section>`;
+}
+function bindWelcome() {
+  const sw = document.getElementById("swipe"), kn = document.getElementById("knob");
+  const go = () => { save("mpg_seen", 1); location.replace("#"); };
+  let x0 = null, dx = 0;
+  const max = () => sw.offsetWidth - kn.offsetWidth - 12;
+  kn.addEventListener("click", go);
+  sw.addEventListener("touchstart", e => { x0 = e.touches[0].clientX; dx = 0; kn.style.transition = "none"; }, {passive: true});
+  sw.addEventListener("touchmove", e => { if (x0 === null) return; dx = Math.max(0, Math.min(max(), e.touches[0].clientX - x0)); kn.style.transform = "translateX(" + dx + "px)"; }, {passive: true});
+  sw.addEventListener("touchend", () => { if (x0 === null) return; x0 = null; kn.style.transition = "transform .2s"; if (dx > max() * 0.6) { kn.style.transform = "translateX(" + max() + "px)"; setTimeout(go, 180); } else kn.style.transform = ""; });
+}
+
+/* ---------- Toutes les catégories ---------- */
+function catsView() {
+  return pageHead("Catégories", `<a class="rb lt" href="#recherche" aria-label="Rechercher">${icon("i-search")}</a>`) +
+  `<div class="cg">${realCats.map(([k, nm]) => { const list = inCat(k); return `<a class="ctile" href="#c/${k}">
+      <div class="im"><img src="${esc(thumbOf(list.find(x => !x.img) || list[0]))}" alt="" loading="lazy">${icon("c-" + k)}</div>
+      <div class="lb row"><div class="fill"><b>${esc(nm)}</b><small>${list.length} ${list.length > 1 ? "produits" : "produit"}</small></div>${icon("i-chev")}</div></a>`; }).join("")}</div>
+  ${biz()}${foot()}`;
+}
+
+/* ---------- Liste d'une catégorie ---------- */
+let sortMode = 0;
+function catView(k) {
+  if (!shownCats.some(c => c[0] === k)) k = "tout";
+  let list = inCat(k).slice();
+  if (sortMode === 1) list.sort((a, b) => minOf(a) - minOf(b));
+  if (sortMode === 2) list.sort((a, b) => minOf(b) - minOf(a));
+  if (sortMode === 3) list.sort((a, b) => (b.img ? b.t || 1 : 0) - (a.img ? a.t || 1 : 0));
+  return pageHead(k === "tout" ? "Tous les produits" : catName(k), `<a class="rb lt" href="#recherche" aria-label="Rechercher">${icon("i-search")}</a>`) +
+  `<div class="pills" id="chips">${shownCats.map(([c, nm]) => `<a class="pill row${c === k ? " on" : ""}" href="#c/${c}" data-r="1">${icon("c-" + c)}${esc(c === "tout" ? "Tout" : nm)}</a>`).join("")}</div>
+  <div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "produits" : "produit"}</p>
+    <div class="sort row" id="sort">${[["Pertinence", 0], ["Récents", 3], ["Prix ↑", 1], ["Prix ↓", 2]].map(([s, j]) => `<button type="button" data-s="${j}"${j === sortMode ? ` class="on"` : ""}>${s}</button>`).join("")}</div></div>
+  ${grid(list)}${foot()}`;
+}
+
+/* ---------- Fiche produit ---------- */
+/* 2.6 : « Points clés » quand on les connaît ; sinon on dit franchement que tout est sur l'affiche, avec un bouton pour l'agrandir. */
+const askMsg = it => `Bonjour Mali Prix Global, j'ai une question sur : ${nameOf(it)} (${fmt(priceOf(it))}).` + (it.img ? ` (affiche : https://drive.google.com/file/d/${it.img}/view)` : "") + " Ma question : ";
+function featBox(it) {
+  const pts = it.d || it.pts ? specs(it) : [];
+  const zoomBtn = `<button type="button" class="btn line" data-zoom="1">${icon("i-zoom")}Agrandir l'affiche</button>`;
+  const ask = `<a class="btn line" href="${esc(waLink(askMsg(it)))}" target="_blank" rel="noopener">${icon("i-wa")}Poser une question sur WhatsApp</a>`;
+  if (pts.length) return `<div class="box feat"><h2>Points clés</h2><ul class="spec">${pts.map(s => `<li class="row">${icon("i-check")}<span>${esc(s)}</span></li>`).join("")}</ul>${it.img ? `<p class="nt2">Tous les détails sont aussi sur l'affiche.</p>${zoomBtn}` : ""}</div>`;
+  return `<div class="box feat"><h2>Caractéristiques</h2><p class="nt2">Toutes les caractéristiques de cet article sont écrites sur l'affiche. Agrandissez-la pour les lire, ou posez-nous la question.</p>${zoomBtn}${ask}</div>`;
+}
+function prodView(k) {
+  const it = byKey(k);
+  if (!it) return home();
+  const sim = ITEMS.filter(x => x.c === it.c && x !== it).slice(0, 8);
+  const opts = it.o ? `<div class="box"><h2>Choisir le modèle</h2><div class="opt" id="opt">${it.o.map((o, j) => `<button type="button" data-j="${j}"${j === it.sel ? ` class="on"` : ""}>${esc(o[0])}<small>${esc(fmt(o[1]))}</small></button>`).join("")}</div></div>` : "";
+  return `<div class="pv">
+    <div class="tb row"><a class="rb lt" href="#c/${it.c}" data-back="1" aria-label="Retour">${icon("i-back")}</a><div class="row">${heart(it.k, "rb lt")}<button type="button" class="rb lt" data-share="${it.k}" aria-label="Partager">${icon("i-share")}</button></div></div>
+    <button type="button" class="frame" id="zbtn" aria-label="Voir l'affiche en grand">${badge(it)}<img src="${esc(bigOf(it))}" alt="Affiche : ${esc(it.n)}"><span class="zh">${icon("i-zoom")}Agrandir</span></button>
+    <button type="button" class="stage" data-zoom="1"><i>${icon("i-zoom")}Touchez pour agrandir et zoomer</i></button>
+  </div>
+  <div class="det">
+    <a class="cat" href="#c/${it.c}">${esc(catName(it.c))}</a>
+    <h1>${esc(it.n)}</h1>
+    <p class="big" id="big"></p>
+    ${isOut(it) ? `<p class="stk row">${icon("i-x")}Rupture de stock pour le moment</p>` : isLow(it) ? `<p class="stk low row">${icon("i-box")}${leftTxt(leftOf(it))}</p>` : `<p class="stk ok row">${icon("i-check")}Stock disponible</p>`}
+    <div class="ptrust row"><a href="#infos/livraison/${it.k}">${icon("i-truck")}Livraison<br>à Bamako</a><a href="#infos/gros/${it.k}">${icon("i-tag")}Prix de gros<br>et de détail</a><a href="#infos/sav/${it.k}">${icon("i-shield")}Service<br>après-vente</a></div>
+    ${isOwner() ? ownerBox(it) : ""}
+    ${opts}
+    ${featBox(it)}
+    <div class="box qty row"><h2>Quantité<small><a href="#infos/gros/${it.k}">Prix de gros pour les grandes quantités ›</a></small></h2>
+      <div class="step row"><button type="button" data-d="-1" aria-label="Moins">${icon("i-minus")}</button><output id="qn">${it.q}</output><button type="button" class="pl" data-d="1" aria-label="Plus">${icon("i-plus")}</button></div></div>
+    ${payBox(proofMsg(it))}
+    <p class="note row">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p>
+  </div>
+  ${sim.length ? `<section class="sec">${sh("Vous aimerez aussi", "", "#c/" + it.c)}<div class="hs">${sim.map(x => card(x)).join("")}</div></section>` : ""}
+  ${foot()}
+  <div class="obar row"><p class="t">Total<b id="tot"></b></p><a class="wa" id="buy" href="#" target="_blank" rel="noopener" aria-label="Commander sur WhatsApp">${icon("i-wa")}</a>${isOut(it) ? `<button type="button" class="btn off fill" id="addp">${icon("i-x")}Rupture de stock</button>` : `<button type="button" class="btn gold fill" id="addp">${icon("i-bag")}Ajouter au panier</button>`}</div>`;
+}
+function bindProd(it) {
+  const upd = () => {
+    document.getElementById("big").innerHTML = `${esc(num(priceOf(it)))}<span>F CFA</span>${it.pr ? "<em>Promo</em>" : ""}`;
+    document.getElementById("qn").textContent = it.q;
+    document.getElementById("tot").textContent = fmt(priceOf(it) * it.q);
+    document.getElementById("buy").href = waLink(isOut(it) ? backMsg(it) : msgOf(it));
+  };
+  upd();
+  const opt = document.getElementById("opt");
+  if (opt) opt.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    it.sel = +b.dataset.j;
+    Array.prototype.forEach.call(opt.children, x => { x.className = x === b ? "on" : ""; });
+    upd();
+  });
+  app.querySelector(".step").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    it.q = Math.max(1, Math.min(999, it.q + +b.dataset.d));
+    upd();
+  });
+  document.getElementById("addp").addEventListener("click", () => isOut(it) ? toast("Cet article est en rupture de stock") : addToCart(it.k, it.sel, it.q));
+  const z = () => ZV.show(bigOf(it), zoomOf(it), it.n);
+  Array.prototype.forEach.call(app.querySelectorAll("#zbtn,[data-zoom]"), b => b.addEventListener("click", z));
+}
+
+/* ---------- Panier ---------- */
+function cartView() {
+  const n = cartCount();
+  const right = CART.length ? `<button type="button" class="rb lt" id="clear" aria-label="Vider le panier">${icon("i-trash")}</button>` : "";
+  if (!CART.length) return pageHead("Mon panier") + `<div class="empty"><span class="ei">${icon("i-bag")}</span><b>Votre panier est vide</b>Ajoutez des produits avec le bouton « + », puis envoyez toute votre commande en un seul message WhatsApp.<a class="btn navy" href="#c/tout">${icon("i-search")}Voir les produits</a></div>${foot()}`;
+  return pageHead("Mon panier", right) +
+  `<div class="tools row"><p><b>${n}</b> ${n > 1 ? "articles" : "article"}</p></div>
+  ${CART.map((l, j) => { const it = lineItem(l); return `<div class="ci row">
+    <a class="im" href="#p/${it.k}"><img src="${esc(thumbOf(it))}" alt=""></a>
+    <div class="in"><div><p class="nm">${esc(it.n)}</p>${it.o ? `<p class="op">${esc(it.o[l.sel][0])}</p>` : `<p class="op">${esc(catName(it.c))}</p>`}${isOut(it) ? `<p class="op out">Rupture de stock</p>` : ""}</div>
+      <div class="bt row"><div class="amt">${esc(num(linePrice(l) * l.q))} <span>F CFA</span></div>
+      <div class="step sm row" data-line="${j}"><button type="button" data-d="-1" aria-label="Moins">${icon("i-minus")}</button><output>${l.q}</output><button type="button" class="pl" data-d="1" aria-label="Plus">${icon("i-plus")}</button></div></div></div>
+    <button type="button" class="rm" data-rm="${j}" aria-label="Retirer">${icon("i-x")}</button></div>`; }).join("")}
+  <div class="sum box">
+    <div class="ln row"><span>Sous-total</span><b>${esc(fmt(cartTotal()))}</b></div>
+    <a class="ln row" href="#infos/livraison"><span>Livraison</span><b>À convenir avec le livreur ›</b></a>
+    <div class="ln tt row"><span>Total</span><b>${esc(fmt(cartTotal()))}</b></div>
+    <a class="btn green" href="${esc(waLink(cartMsg()))}" target="_blank" rel="noopener">${icon("i-wa")}Commander sur WhatsApp</a>
+  </div>
+  <div style="margin:0 16px">${payBox("Bonjour Mali Prix Global, je viens de payer par Orange Money pour ma commande de " + fmt(cartTotal()) + ". Je vous envoie la capture du paiement.")}</div>
+  <p class="note row" style="margin:12px 16px 0">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p>${foot()}`;
+}
+
+/* ---------- Favoris ---------- */
+function favView() {
+  const list = FAV.map(k => byKey(k)).filter(Boolean);
+  if (!list.length) return pageHead("Mes favoris") + `<div class="empty"><span class="ei">${icon("i-heart")}</span><b>Aucun favori pour l'instant</b>Touchez le cœur sur un produit pour le garder ici et le retrouver plus tard.<a class="btn navy" href="#c/tout">${icon("i-search")}Voir les produits</a></div>${foot()}`;
+  return pageHead("Mes favoris") + `<div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "produits gardés" : "produit gardé"}</p></div>${grid(list)}${foot()}`;
+}
+
+/* ---------- Recherche ---------- */
+let lastQ = "";
+let RQ = load("mpg_q", []).filter(q => typeof q === "string").slice(0, 6);
+const saveQ = q => { q = String(q || "").trim(); if (q.length < 2) return; RQ = [q].concat(RQ.filter(x => norm(x) !== norm(q))).slice(0, 6); save("mpg_q", RQ); };
+/* Mots de tous les jours → mots des fiches. */
+const SYN = {frigo: ["refrigerateur", "congelateur"], frigidaire: ["refrigerateur"], frigos: ["refrigerateur", "congelateur"], congelo: ["congelateur"], clim: ["climatiseur"], clims: ["climatiseur"], climatisation: ["climatiseur"], tele: ["televiseur", "tv"], tv: ["televiseur"], television: ["televiseur", "tv"], ordi: ["ordinateur"], pc: ["ordinateur"], laptop: ["ordinateur portable"], ordinateurs: ["ordinateur"], mixer: ["mixeur", "blender"], mixeur: ["blender"], blender: ["mixeur"], baffle: ["enceinte", "haut-parleur"], enceinte: ["haut-parleur"], sono: ["enceinte", "haut-parleur"], cafe: ["cafetiere", "expresso"], coffrefort: ["coffre-fort"], chaise: ["fauteuil"], fauteuil: ["chaise"], fer: ["fer a repasser"], cuiseur: ["cuiseur"], riz: ["cuiseur a riz"], tondeuse: ["tondeuse"], rasoir: ["rasoir", "tondeuse"], four: ["four", "micro-ondes"], microonde: ["micro-ondes"], imprimantes: ["imprimante"], bureaux: ["bureau"]};
+/* Rang du mot trouvé : 0 = le mot lui-même ou son premier synonyme, plus = synonyme plus lointain, -1 = absent. */
+const wordRank = (hay, w) => {
+  const alts = [w].concat(SYN[w] || []);
+  if (w.length > 3 && /[sx]$/.test(w)) alts.push(w.slice(0, -1));
+  for (let j = 0; j < alts.length; j++) if (hay.indexOf(alts[j]) >= 0) return Math.max(0, j - 1);
+  return -1;
+};
+const wordHit = (hay, w) => wordRank(hay, w) >= 0;
+const QIDEAS = ["Réfrigérateur", "Climatiseur", "Congélateur", "Friteuse", "Bureau", "Chaise", "Imprimante", "Coffre-fort", "Enceinte", "Fer à repasser"];
+function searchView() {
+  return `<header class="ph row"><a class="rb lt" href="#" data-back="1" aria-label="Retour">${icon("i-back")}</a>
+    <label class="sfield row">${icon("i-search")}<input id="q" type="search" placeholder="Bureau, frigo, coffre-fort…" aria-label="Rechercher un produit" autocomplete="off" value="${esc(lastQ)}"></label></header>
+  <div id="res"></div>`;
+}
+/* Tous les mots doivent se trouver ; les articles dont le nom contient les mots passent en premier. */
+function searchList(t) {
+  const words = t.split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const out = [];
+  ITEMS.forEach((it, j) => {
+    const nm = norm(it.n + " " + (it.o || []).map(o => o[0]).join(" "));
+    const hay = nm + " " + norm((it.d || "") + " " + (it.pts || []).join(" ") + " " + catName(it.c));
+    if (!words.every(w => wordHit(hay, w))) return;
+    const sc = words.reduce((s, w) => { const k = wordRank(nm, w); return s + (k >= 0 ? 3 - Math.min(k, 2) * 0.5 : 1); }, 0) + (nm.indexOf(words[0]) === 0 ? 1 : 0);
+    out.push([sc, j, it]);
+  });
+  return out.sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+}
+function drawRes() {
+  const t = norm(lastQ.trim());
+  const res = document.getElementById("res");
+  if (!t) {
+    const ideas = QIDEAS.filter(q => searchList(norm(q)).length).slice(0, 8);
+    const sug = byNew(POSTERS()).map(p => byKey("a" + p.id)).filter(Boolean).concat(BUILTIN.filter(it => it.pr)).filter((it, j, a) => a.indexOf(it) === j).slice(0, 6);
+    res.innerHTML = (RQ.length ? `<p class="hint row"><span>Recherches récentes</span><button type="button" class="clr" data-clearq="1">Effacer</button></p><div class="qchips">${RQ.map(q => `<button type="button" data-q="${esc(q)}"><span>${icon("i-clock")}${esc(q)}</span></button>`).join("")}</div>` : "")
+      + (ideas.length ? `<p class="hint">Idées de recherche</p><div class="qchips">${ideas.map(q => `<button type="button" data-q="${esc(q)}"><span>${icon("i-search")}${esc(q)}</span></button>`).join("")}</div>` : "")
+      + `<p class="hint">Catégories</p><div class="pills">${realCats.map(([k, nm]) => `<a class="pill row" href="#c/${k}">${icon("c-" + k)}${esc(nm)}</a>`).join("")}</div>`
+      + (sug.length ? `<section class="sec">${sh("Nouveautés et promotions", "", "")}${grid(sug)}</section>` : "");
+    return;
+  }
+  const list = searchList(t);
+  const ask = waLink("Bonjour Mali Prix Global, je cherche : " + lastQ.trim() + ". L'avez-vous ?");
+  res.innerHTML = `<div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "résultats" : "résultat"}</p></div>` +
+    (list.length ? grid(list) : `<div class="empty"><span class="ei">${icon("i-search")}</span><b>Aucun produit trouvé</b>Écrivez-nous sur WhatsApp, nous l'avons peut-être en stock.<a class="btn green" href="${esc(ask)}" target="_blank" rel="noopener">${icon("i-wa")}Demander « ${esc(lastQ.trim().slice(0, 30))} »</a></div>`);
+}
+
+/* ---------- Contact ---------- */
+function contactView() {
+  return pageHead("Contact") +
+  `<div class="ccard"><h2>Nous contacter</h2>
+    <a class="cl row" href="${esc(HELLO)}" target="_blank" rel="noopener"><span class="cic g">${icon("i-wa")}</span><div><b>+223 68 35 35 54</b>WhatsApp, réponse rapide</div>${icon("i-chev")}</a>
+    <a class="cl row" href="tel:+22378353554"><span class="cic">${icon("i-phone")}</span><div><b>+223 78 35 35 54</b>Appel téléphonique</div>${icon("i-chev")}</a>
+    <a class="cl row" href="mailto:maliprixglobal@gmail.com"><span class="cic">${icon("i-mail")}</span><div><b>maliprixglobal@gmail.com</b>E-mail</div>${icon("i-chev")}</a>
+    <a class="cl row" href="#infos/livraison"><span class="cic">${icon("i-pin")}</span><div><b>Bamako, Mali</b>Livraison dans votre quartier à Bamako</div>${icon("i-chev")}</a>
+  </div>
+  ${notifCard()}
+  <div style="margin:0 16px 14px">${modeBox()}${payBox("Bonjour Mali Prix Global, je viens de payer par Orange Money pour ma commande. Je vous envoie la capture du paiement.")}</div>
+  <div class="ccard"><h2>Commander, c'est simple</h2><ol class="steps">
+    <li>Ajoutez vos produits au panier avec le bouton « + ».</li>
+    <li>Ouvrez le panier et appuyez sur « Commander sur WhatsApp ».</li>
+    <li>Envoyez le message déjà écrit : nous confirmons le prix et la disponibilité.</li>
+    <li>Payez par Orange Money au ${OM} et envoyez la capture.</li></ol>
+    <p class="note row" style="margin-top:0">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p></div>
+  <div class="ccard shr"><h2>Faites découvrir Mali Prix Global</h2><p>Envoyez l'application à un ami, un collègue ou un groupe WhatsApp.</p>
+    <button type="button" class="btn navy" data-shareapp="1">${icon("i-share")}Partager l'application</button></div>
+  ${biz()}${perks()}${SELLER ? `<p class="foot"><a class="vlink" href="#vendeur">Espace vendeur</a></p>` : ""}${foot()}${appVersion() ? `<p class="ver">Version ${esc(appVersion())}</p>` : ""}`;
+}
+
+/* ---------- 2.5 : notifications des nouveautés ---------- */
+function notifCard() {
+  if (!window.MPG || !MPG.notifOn) return "";
+  const on = mpgFlag("notifOn");
+  return `<div class="ccard"><h2>Notifications</h2>
+    <div class="cl row"><span class="cic">${icon("i-bell")}</span><div><b>Nouveautés</b>${on ? "Activées : une alerte avec le son dès qu'une nouvelle affiche arrive" : "Désactivées : touchez « Activer » pour être prévenu des nouveautés"}</div>${on ? icon("i-check") : `<button type="button" class="cpy" data-notif="1">Activer</button>`}</div></div>`;
+}
+window.onNotif = () => { if (curHash === "contact") redraw(); };
+
+/* ---------- 2.5 : explications des étiquettes (livraison, Orange Money, prix de gros, après-vente) ---------- */
+function infoView(kind, k) {
+  const it = k ? byKey(keyOf(k)) : null;
+  const about = it ? " : " + nameOf(it) : "";
+  const wa = (txt, label) => `<a class="btn green" href="${esc(waLink(txt))}" target="_blank" rel="noopener">${icon("i-wa")}${label}</a>`;
+  const call = `<a class="btn line" href="tel:+22378353554">${icon("i-phone")}Appeler le +223 78 35 35 54</a>`;
+  if (kind === "paiement") return pageHead("Paiement Orange Money") + `<div class="ccard info"><h2>Paiement après accord</h2>
+      <p>Vous payez seulement après accord sur le prix et la disponibilité, sur WhatsApp. Le numéro de la boutique se copie d'une touche.</p></div>
+    <div style="margin:0 16px 14px">${payBox(proofMsg(it))}</div>
+    <div class="ccard info"><p>Pas encore commandé ? Ajoutez vos produits au panier, puis envoyez votre commande sur WhatsApp.</p>
+      <a class="btn navy" href="#panier">${icon("i-bag")}Voir mon panier</a></div>${foot()}`;
+  if (kind === "gros") return pageHead("Prix de gros et de détail") + `<div class="ccard info"><h2>À l'unité ou en grande quantité</h2>
+      <p>Vous pouvez acheter un seul article au prix de détail, ou en grande quantité au prix de gros : boutiques, revendeurs, entreprises et administrations.</p>
+      <p>Le prix de gros dépend de l'article et de la quantité. Demandez-le sur WhatsApp, nous vous répondons avec un prix.</p>
+      ${wa("Bonjour Mali Prix Global, je voudrais un prix de gros pour" + (it ? " : " + nameOf(it) + ". Quantité souhaitée : " : " : "), "Demander un prix de gros")}</div>
+    ${biz()}${foot()}`;
+  if (kind === "sav") return pageHead("Service après-vente") + `<div class="ccard info"><h2>Un souci avec un produit ?</h2>
+      <p>Écrivez-nous sur WhatsApp avec une photo du produit et votre preuve d'achat, ou appelez-nous. Nous vous répondons pour trouver une solution.</p>
+      ${wa("Bonjour Mali Prix Global, j'ai besoin du service après-vente pour un produit acheté chez vous" + (it ? " : " + nameOf(it) + "." : " : "), "Écrire au service après-vente")}
+      ${call}</div>${foot()}`;
+  return pageHead("Livraison") + `<div class="ccard info"><h2>Livraison à Bamako</h2>
+      <p>Nous sommes à Bamako. Pour le moment, nous livrons seulement à Bamako, dans votre quartier.</p>
+      <ol class="steps"><li>Commandez sur WhatsApp, depuis un article ou depuis votre panier.</li><li>Nous confirmons le prix et la disponibilité.</li><li>La livraison se règle avec le livreur.</li></ol>
+      <p class="note row" style="margin-top:0">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE} ${DELIVERY}</span></p>
+      ${wa("Bonjour Mali Prix Global, je voudrais une livraison" + (it ? " de « " + nameOf(it) + " »" : "") + " à Bamako. Mon quartier : ", "Demander pour mon quartier")}</div>${foot()}`;
+}
+
+/* ---------- 2.5 : espace vendeur (rupture de stock) ---------- */
+function ownerBox(it) {
+  const st = stateOf(it), k = esc(skey(it)), n = leftOf(it);
+  const b = (v, ic, label) => `<button type="button" class="btn line${st === v ? " on" : ""}" data-stock="${k}" data-etat="${v}">${icon(ic)}${label}</button>`;
+  const now = st === "rupture" ? "Rupture de stock" : st === "reste" ? leftTxt(n) : "Stock disponible";
+  return `<section class="box own"><h2>Espace vendeur<small>Les clients voient : ${now}.</small></h2>
+    <div class="seg">${b("dispo", "i-check", "Stock disponible")}${b("rupture", "i-x", "Rupture de stock")}</div>
+    <div class="nrow row${st === "reste" ? " on" : ""}"><span>Il reste</span><input id="nleft" type="number" inputmode="numeric" min="1" max="999" step="1" value="${n || ""}" placeholder="2" aria-label="Nombre de pièces restantes"><span>pièce(s)</span><button type="button" class="cpy" data-stock="${k}" data-etat="n">Afficher</button></div>
+    <p class="hint">Quand il en reste peu, tapez le nombre (par exemple 2) puis « Afficher ». Les clients verront « Il reste 2 pièces ».</p></section>`;
+}
+function sellerView() {
+  if (!isOwner()) return pageHead("Espace vendeur") + `<div class="ccard"><h2>Réservé au vendeur</h2>
+      <p>Entrez votre code vendeur pour indiquer si un article est en stock, combien de pièces il reste quand il en reste peu, ou s'il est en rupture.</p>
+      ${stockOn() ? "" : `<p class="note row">${icon("i-lock")}<span>La rupture de stock n'est pas encore activée. Elle s'active quand la boutique a terminé son réglage.</span></p>`}
+      <label class="vfield row">${icon("i-lock")}<input id="vcode" type="password" autocomplete="off" placeholder="Code vendeur" aria-label="Code vendeur"></label>
+      <button type="button" class="btn navy" id="vgo">${icon("i-check")}Entrer</button></div>${foot()}`;
+  const outs = ITEMS.filter(isOut), lows = ITEMS.filter(isLow);
+  const row = it => `<div class="cl row vl"><a class="row fill" href="#p/${it.k}"><img src="${esc(thumbOf(it))}" alt=""><div><b>${esc(it.n)}</b>${isLow(it) ? leftTxt(leftOf(it)) : esc(catName(it.c))}</div></a><button type="button" class="cpy" data-stock="${esc(skey(it))}" data-etat="dispo">Stock disponible</button></div>`;
+  return pageHead("Espace vendeur") + `<div class="ccard"><h2>Comment faire</h2><ol class="steps">
+      <li>Ouvrez un article depuis le catalogue ou une catégorie.</li><li>Sous le prix, dans le cadre « Espace vendeur », touchez « Stock disponible » ou « Rupture de stock ». Quand il en reste peu, tapez le nombre puis « Afficher ».</li><li>Tous les clients le voient aussitôt, sans mise à jour.</li></ol></div>
+    <div class="ccard"><h2>Articles en rupture (${outs.length})</h2>${outs.length ? outs.map(row).join("") : `<p>Aucun article en rupture pour le moment.</p>`}</div>
+    <div class="ccard"><h2>Il reste peu de pièces (${lows.length})</h2>${lows.length ? lows.map(row).join("") : `<p>Aucun article pour le moment.</p>`}</div>
+    <div style="margin:0 16px"><button type="button" class="btn line" id="vout">${icon("i-x")}Fermer l'espace vendeur sur ce téléphone</button></div>${foot()}`;
+}
+function bindSeller() {
+  const go = document.getElementById("vgo"), inp = document.getElementById("vcode"), out = document.getElementById("vout");
+  if (go) {
+    const send = () => {
+      const c = inp.value.trim();
+      if (!c) { toast("Entrez votre code"); return; }
+      go.disabled = true; go.textContent = "Vérification…";
+      try { MPG.ownerLogin(c); } catch (e) { go.disabled = false; go.textContent = "Entrer"; toast("Impossible pour le moment"); }
+    };
+    go.addEventListener("click", send);
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") send(); });
+  }
+  if (out) out.addEventListener("click", () => { try { MPG.ownerLogout(); } catch (e) {} toast("Espace vendeur fermé"); redraw(); });
+}
+window.onOwner = (ok, msg) => { readStock(); toast(ok ? "Espace vendeur ouvert" : (msg || "Code incorrect.")); if (curHash === "vendeur") redraw(); };
+window.onStockSet = (key, ok, msg) => {
+  readStock();
+  toast(ok ? (STOCK.has(key) ? "Rupture de stock, visible par tous" : LOW.has(key) ? leftTxt(LOW.get(key)) + ", visible par tous" : "Stock disponible, visible par tous") : (msg || "Échec. Réessayez."));
+  const c = (curHash || "").split("/")[0];
+  if (c === "p" || c === "a") { const y = window.scrollY; route(); window.scrollTo(0, y); } else redraw();
+};
+
+/* ---------- Barre du bas ---------- */
+let curTab = "home";
+function drawNav() {
+  const n = cartCount();
+  const tabs = [["home", "#", "i-home", "Accueil"], ["cats", "#cats", "c-tout", "Catégories"], ["fav", "#favoris", "i-heart", "Favoris"], ["cart", "#panier", "i-bag", "Panier"], ["contact", "#contact", "i-chat", "Contact"]];
+  document.getElementById("nav").innerHTML = tabs.map(([t, h, ic, lb]) => `<a href="${h}"${t === curTab ? ` class="on"` : ""} aria-label="${lb}">${icon(ic)}<span>${lb}</span>${t === "cart" && n ? `<b class="cnt">${n}</b>` : ""}${t === "fav" && FAV.length && t !== curTab ? `<b class="cnt">${FAV.length}</b>` : ""}</a>`).join("");
+}
+
+/* ---------- Navigation ---------- */
+const pos = {};
+let curHash = null;
+function route() {
+  const h = location.hash.replace(/^#\/?/, "");
+  if (curHash !== null) pos[curHash] = window.scrollY;
+  curHash = h;
+  const m = h.split("/");
+  curTab = "home";
+  document.body.className = "";
+  if (m[0] === "bienvenue") { app.innerHTML = welcomeView(); document.body.className = "welc"; setBars(true); bindWelcome(); drawNav(); window.scrollTo(0, 0); return; }
+  setBars(isDark());
+  if (ZV.isOpen()) ZV.close();
+  if (m[0] === "p" || (m[0] === "a" && m[1] && byKey("a" + m[1]))) { const pk = m[0] === "a" ? "a" + m[1] : keyOf(m[1] || ""); const it = byKey(pk); app.innerHTML = prodView(pk); if (it) { document.body.className = "prod"; bindProd(it); noteSeen(it.k); } curTab = ""; }
+  else if (m[0] === "c") { app.innerHTML = catView(m[1] || "tout"); curTab = "cats"; const on = app.querySelector(".pill.on"); if (on) on.parentNode.scrollLeft = on.offsetLeft - 16; }
+  else if (m[0] === "cats") { app.innerHTML = catsView(); curTab = "cats"; }
+  else if (m[0] === "panier") { app.innerHTML = cartView(); curTab = "cart"; }
+  else if (m[0] === "favoris") { app.innerHTML = favView(); curTab = "fav"; }
+  else if (m[0] === "recherche") {
+    app.innerHTML = searchView(); curTab = ""; drawRes();
+    const q = document.getElementById("q");
+    q.addEventListener("input", () => { lastQ = q.value; drawRes(); });
+    q.addEventListener("keydown", e => { if (e.key === "Enter") { saveQ(lastQ); q.blur(); } });
+    document.getElementById("res").addEventListener("click", e => {
+      const qb = e.target.closest("[data-q]");
+      if (qb) { lastQ = q.value = qb.dataset.q; drawRes(); return; }
+      if (e.target.closest("[data-clearq]")) { RQ = []; save("mpg_q", RQ); drawRes(); return; }
+      if (e.target.closest("a[href^='#p/'],a[href^='#a/']")) saveQ(lastQ);
+    });
+    if (!SHOT) setTimeout(() => q.focus(), 60);
+  }
+  else if (m[0] === "contact") { app.innerHTML = contactView(); curTab = "contact"; }
+  else if (m[0] === "infos") { app.innerHTML = infoView(m[1] || "livraison", m[2]); curTab = ""; }
+  else if (m[0] === "vendeur" && SELLER) { app.innerHTML = sellerView(); curTab = "contact"; bindSeller(); }
+  else if (m[0] === "affiches" || m[0] === "nouveautes") { app.innerHTML = postersView(); curTab = ""; }
+  else if (m[0] === "a" && m[1]) { app.innerHTML = posterView(m[1]); curTab = ""; bindPoster(m[1]); }
+  else { app.innerHTML = home(); startCarousel("bn", "bdots", 0, 5000); }
+  drawNav();
+  window.scrollTo(0, pos[h] || 0);
+}
+const redraw = () => { const y = window.scrollY; route(); window.scrollTo(0, y); };
+document.addEventListener("click", e => {
+  const tg = e.target.closest("[data-toggle-theme]");
+  if (tg) { THEME = isDark() ? "light" : "dark"; save("mpg_theme", THEME); applyTheme(); redraw(); toast(THEME === "dark" ? "Mode sombre" : "Mode clair"); return; }
+  const md = e.target.closest("[data-mode]");
+  if (md) { THEME = md.dataset.mode; save("mpg_theme", THEME); applyTheme(); redraw(); return; }
+  const f = e.target.closest("[data-fav]");
+  if (f) { e.preventDefault(); const on = toggleFav(keyOf(f.dataset.fav)); if (curHash === "favoris") redraw(); else f.className = f.className.replace(/ on$/, "") + (on ? " on" : ""); return; }
+  const sb = e.target.closest("[data-stock]");
+  if (sb) { e.preventDefault(); if (sb.disabled) return; if (!window.MPG || !MPG.setStock) { toast("Disponible dans l'application"); return; } if (/ on$/.test(sb.className)) return; let st = sb.dataset.etat; if (st === "n") { const v = (document.getElementById("nleft") || {}).value || "", n = +v; if (!/^\d{1,3}$/.test(v.trim()) || n < 1) { toast("Tapez un nombre de 1 à 999"); return; } st = String(n); } sb.disabled = true; sb.textContent = "Un instant…"; try { MPG.setStock(sb.dataset.stock, st); } catch (er) { sb.disabled = false; toast("Impossible pour le moment"); } return; }
+  const shb = e.target.closest("[data-share]");
+  if (shb) { const it = byKey(keyOf(shb.dataset.share)); if (it) shareText(shareMsg(it)); return; }
+  if (e.target.closest("[data-shareapp]")) { shareText(APP_MSG); return; }
+  const nb = e.target.closest("[data-notif]");
+  if (nb) { try { MPG.askNotif(); } catch (er) {} return; }
+  const ad = e.target.closest("[data-add]");
+  if (ad) { e.preventDefault(); addToCart(keyOf(ad.dataset.add), 0, 1); if (curHash === "") redraw(); return; }
+  const st = e.target.closest("[data-line] button");
+  if (st) { const l = CART[+st.parentNode.dataset.line]; l.q = Math.max(1, Math.min(999, l.q + +st.dataset.d)); save("mpg_cart", CART); redraw(); return; }
+  const rm = e.target.closest("[data-rm]");
+  if (rm) { CART.splice(+rm.dataset.rm, 1); save("mpg_cart", CART); redraw(); toast("Produit retiré"); return; }
+  if (e.target.closest("#clear")) { if (Date.now() - (window.clearAsk || 0) < 3000) { CART = []; save("mpg_cart", CART); redraw(); toast("Panier vidé"); } else { window.clearAsk = Date.now(); toast("Touchez encore pour vider le panier"); } return; }
+  const a = e.target.closest("a[href^='#']");
+  if (a) {
+    const target = a.getAttribute("href").replace(/^#\/?/, "");
+    if (a.dataset.back && inApp) { e.preventDefault(); history.back(); return; }
+    if (a.dataset.r) { e.preventDefault(); location.replace("#" + target); return; }
+    delete pos[target];
+    if (target === curHash) { e.preventDefault(); window.scrollTo(0, 0); }
+    return;
+  }
+  const c = e.target.closest("[data-copy]");
+  if (c) { copyText(c.dataset.copy); return; }
+  const s = e.target.closest("#sort button");
+  if (s) { sortMode = +s.dataset.s; redraw(); }
+});
+let inApp = false;
+/* 2.6 : sans réseau, un bandeau le dit ; au retour du réseau, l'application relit aussitôt les affiches. */
+window.addEventListener("offline", () => { if (curHash === "") redraw(); });
+window.addEventListener("online", () => { try { if (window.MPG && MPG.refresh) MPG.refresh(); } catch (e) {} if (curHash === "") redraw(); });
+window.addEventListener("hashchange", () => { inApp = true; route(); });
+document.body.insertAdjacentHTML("afterbegin", BDEFS);
+rebuild();
+if (!SHOT && !load("mpg_seen", 0) && !location.hash) location.replace("#bienvenue");
+route();
+})();
+</script>
+</body>
+</html>

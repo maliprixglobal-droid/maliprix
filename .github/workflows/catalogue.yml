@@ -1,0 +1,31 @@
+# Mali Prix Global, version iPhone : relit les dossiers Google Drive toutes les 15 minutes
+# et met à jour docs/donnees/catalogue.json (affiches, fiches, stock) quand il y a du nouveau.
+name: Catalogue Mali Prix
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["outils/**", ".github/workflows/**"]
+permissions:
+  contents: write
+concurrency:
+  group: catalogue
+  cancel-in-progress: false
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lire Google Drive
+        run: python3 outils/catalogue.py docs/donnees
+      - name: Enregistrer s'il y a du nouveau
+        run: |
+          git config user.name "Mali Prix (catalogue)"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/donnees
+          if git diff --cached --quiet; then echo "rien de nouveau"; exit 0; fi
+          git commit -m "Catalogue : mise à jour des affiches"
+          git push
