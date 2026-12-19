@@ -19,7 +19,7 @@ import re
 import sys
 import time
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 AFFICHES = "1Gmy9eeJRZDT7FU_7bi9tbj-uDmZ_sJtZ"
 FICHES = "1CiBIxllHkkCUBPLDiAM_VOOlTqz-9a-U"
@@ -82,12 +82,22 @@ def looks_like_folder(html):
     return bool(html) and ("flip-" in html or "/file/d/" in html)
 
 
-def parse_date(s, now_ms):
-    """Dates courtes de Drive en anglais : « 1:31 pm » (aujourd'hui), « Dec 16 », « Dec 16, 2025 », « 12/16/25 »."""
+try:
+    from zoneinfo import ZoneInfo
+    DRIVE_TZ = ZoneInfo("America/Los_Angeles")
+except Exception:  # pas de base des fuseaux : heure du Pacifique d'hiver
+    DRIVE_TZ = timezone(timedelta(hours=-8))
+
+
+def parse_date(s, now_ms, tz=None):
+    """Dates courtes de Drive en anglais : « 1:31 pm » (aujourd'hui), « Dec 16 », « Dec 16, 2025 », « 12/16/25 ».
+    Vue sans compte, la page de Drive écrit ces dates à l'heure du Pacifique (Californie), pas à l'heure de Bamako :
+    vérifié le 19/12/2026 (« 1:19 AM » pour une affiche ajoutée à 09:19 à Bamako)."""
     if not s:
         return 0
+    tz = tz or DRIVE_TZ
     s = s.replace("\u202f", " ").replace("\xa0", " ").strip()
-    now = datetime.fromtimestamp(now_ms / 1000, timezone.utc)
+    now = datetime.fromtimestamp(now_ms / 1000, tz)
     for fmt, kind in (("%I:%M %p", "time"), ("%b %d, %Y", "full"), ("%m/%d/%y", "full"), ("%b %d", "md")):
         try:
             d = datetime.strptime(s, fmt)
@@ -98,15 +108,15 @@ def parse_date(s, now_ms):
             return min(int(r.timestamp() * 1000), now_ms)
         if kind == "md":
             d = d.replace(year=now.year)
-            t = int(d.replace(tzinfo=timezone.utc).timestamp() * 1000)
+            t = int(d.replace(tzinfo=tz).timestamp() * 1000)
             if t > now_ms + 86400000:
-                t = int(d.replace(year=now.year - 1, tzinfo=timezone.utc).timestamp() * 1000)
+                t = int(d.replace(year=now.year - 1, tzinfo=tz).timestamp() * 1000)
             return t
-        return int(d.replace(tzinfo=timezone.utc).timestamp() * 1000)
+        return int(d.replace(tzinfo=tz).timestamp() * 1000)
     return 0
 
 
-def posters(html, seen, now_ms):
+def posters(html, seen, now_ms, tz=None):
     """Comme Posters.build : renvoie (liste, vus) ; vus garde quand chaque affiche a été vue la 1re fois."""
     first = not seen
     items = []
@@ -116,7 +126,7 @@ def posters(html, seen, now_ms):
         if name and SKIP.match(name):
             continue
         mm = MOD.search(chunk)
-        mod = parse_date(unescape(mm.group(1)), now_ms) if mm else 0
+        mod = parse_date(unescape(mm.group(1)), now_ms, tz) if mm else 0
         fs = seen.get(fid) or (1 if first else now_ms)
         items.append({"id": fid, "n": name, "t": max(mod, fs), "_o": order, "_fs": fs})
     items.sort(key=lambda x: (-x["t"], x["_o"]))
