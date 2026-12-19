@@ -4,18 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mali Prix Global</title>
-<meta name="claude:search" content="Version web de l'application Mali Prix Global, une boutique de commerce général au Mali : catalogue de produits avec prix, catégories, recherche, favoris, panier et commande sur WhatsApp. Une fenêtre explique comment l'installer sur iPhone (Partager puis Sur l'écran d'accueil) ou télécharger l'application Android. Bleu marine et or.">
-<meta name="description" content="Le catalogue Mali Prix Global dans votre téléphone. Commande sur WhatsApp, livraison partout au Mali.">
 <meta name="theme-color" content="#0c1a3a">
+<meta name="claude:search" content="Mali Prix Global, boutique de Bamako : catalogue d'électroménager, cuisine, informatique et mobilier de bureau avec affiches, prix de gros et de détail, panier et commande sur WhatsApp. Application mobile pour iPhone, à ajouter à l'écran d'accueil.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Mali Prix">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<link rel="artifact-thumbnail" href="icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
+<script src="mpg-web.js"></script>
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{--navy:#0c1a3a;--navy2:#1a2f66;--gold:#c9961c;--gold2:#f3cf63;--goldg:linear-gradient(135deg,#b8860b,#f3cf63 48%,#c9961c);--green:#1fae4b;--bg:#f4f4f1;--soft:#ebebe6;--card:#fff;--card2:#eef0f4;--ink:#141b2d;--mute:#6b7387;--line:#e6e6e1;--sh:0 1px 2px rgba(12,26,58,.05),0 6px 18px rgba(12,26,58,.07)}
@@ -277,11 +276,6 @@ body.prod .nav{display:none}
 
 .toast{position:fixed;left:50%;bottom:96px;-webkit-transform:translate(-50%,20px);transform:translate(-50%,20px);background:var(--ink);color:#fff;font-size:13.5px;font-weight:500;padding:10px 16px;border-radius:14px;opacity:0;pointer-events:none;-webkit-transition:all .25s;transition:all .25s;z-index:60;white-space:nowrap}
 .toast.on{opacity:1;-webkit-transform:translate(-50%,0);transform:translate(-50%,0)}
-dialog:not([open]){display:none}
-dialog{border:0;padding:0;background:#000;max-width:100vw;max-height:100vh;width:100vw;height:100vh;margin:0}
-dialog::backdrop{background:#000}
-dialog img{width:100%;height:100%;object-fit:contain}
-#zclose{position:fixed;top:14px;right:14px;background:rgba(255,255,255,.92);color:var(--navy);font-weight:700;padding:9px 16px;border-radius:999px}
 
 /* ===== Thème sombre (html.dark) ===== */
 html.dark{--bg:#0a0e18;--soft:#0f1420;--card:#151b29;--card2:#1e2536;--ink:#f2f3f7;--mute:#8d95a9;--line:rgba(255,255,255,.07);--sh:0 10px 26px rgba(0,0,0,.35)}
@@ -486,45 +480,58 @@ html.dark .nrow{border-color:var(--gold);color:var(--ink)}
 .apg .hint .i{width:15px;height:15px;vertical-align:-3px;margin-right:4px}
 .apg .btn{margin-top:4px}
 .apg .note{margin-top:14px}
+/* ===== 2.6 : visionneuse avec zoom, accueil sans doublons, partage, recherche ===== */
+.card .nm{height:51px;-webkit-line-clamp:3}
+.aff .nm{height:51px;-webkit-line-clamp:3;font-size:13px}
+.card .ct.when{color:var(--gold);font-weight:600}
+html.dark .card .ct.when{color:var(--gold2)}
+button.stage{display:block;padding:0;font:inherit;cursor:pointer;color:inherit}
+.pv .frame .zh{top:10px;right:10px;bottom:auto;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;z-index:2}
+.pv .frame .zh .i{width:15px;height:15px;margin-right:4px}
+.pv{padding-bottom:26px}
+.zv{position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;background:#05070d;color:#fff;-webkit-user-select:none;user-select:none;-webkit-transition:background .15s;transition:background .15s}
+.zv[hidden]{display:none}
+.zvst{position:absolute;left:0;top:0;right:0;bottom:0;overflow:hidden;touch-action:none}
+.zvst img{position:absolute;left:0;top:0;max-width:none;-webkit-transform-origin:0 0;transform-origin:0 0;will-change:transform;-webkit-user-drag:none}
+.zvtop{position:absolute;left:0;right:0;top:0;padding:12px 12px 26px 16px;background:linear-gradient(rgba(5,7,13,.88),rgba(5,7,13,0))}
+.zvtop p{font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-right:10px}
+.zvtop{pointer-events:none}
+.zvx{pointer-events:auto;background:rgba(255,255,255,.95);color:var(--navy);font-weight:700;font-size:14px;padding:10px 16px 10px 12px;border-radius:999px;-webkit-flex:none;flex:none}
+.zvx .i{width:18px;height:18px;margin-right:4px}
+.zvbar{position:absolute;left:50%;bottom:22px;-webkit-transform:translateX(-50%);transform:translateX(-50%);background:rgba(20,26,40,.9);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:5px}
+.zvbar button{min-width:48px;height:44px;border-radius:999px;font-size:22px;font-weight:600;color:#fff;line-height:1}
+.zvbar #zvpct{font-size:13px;min-width:88px;background:rgba(255,255,255,.1)}
+.zvhint{position:absolute;left:20px;right:20px;bottom:88px;text-align:center;font-size:12.5px;line-height:1.4;color:#e6e9f2;-webkit-transition:opacity .6s;transition:opacity .6s;pointer-events:none}
+.zvhint span{display:inline-block;background:rgba(20,26,40,.88);border-radius:14px;padding:7px 12px}
+.zvhint.off{opacity:0}
+.zvld{position:absolute;left:50%;top:66px;-webkit-transform:translateX(-50%);transform:translateX(-50%);font-size:12px;white-space:nowrap;background:rgba(20,26,40,.9);padding:6px 12px;border-radius:999px;pointer-events:none}
+.zvld[hidden]{display:none}
+body.zvon{overflow:hidden}
+.feat .nt2{font-size:13px;color:var(--mute);margin-top:6px}
+.feat .btn{margin-top:10px;height:46px}
+.feat .btn.line{background:transparent}
+html.dark .btn.line{border-color:var(--gold2);color:var(--gold2)}
+.grp{padding:6px 16px 10px;font-size:13px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.4px}
+.sh .clr{color:var(--mute);font-weight:500}
+.offl{margin:12px 16px 0;padding:10px 14px;border-radius:14px;background:#fff4d6;color:#7a5600;font-size:12.5px;font-weight:600;-webkit-box-align:start;-webkit-align-items:flex-start;align-items:flex-start}
+.offl .i{width:18px;height:18px;margin-right:8px;-webkit-flex:none;flex:none}
+html.dark .offl{background:rgba(243,207,99,.12);color:var(--gold2)}
+.qchips{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:0 16px 4px}
+.qchips button{height:36px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500;margin:0 8px 8px 0}
+.qchips button .i{width:15px;height:15px;margin-right:6px;color:var(--gold)}
+.qchips button span{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.hint.row{-webkit-box-pack:justify;-webkit-justify-content:space-between;justify-content:space-between}
+.hint .clr{font-weight:500;color:var(--gold)}
+.shr .btn{margin-top:10px}
+.ver{text-align:center;font-size:11px;color:var(--mute);margin-top:-2px}
+.empty .btn+.btn{margin-top:10px}
 </style>
-<style>
-/* Version web : barres du bas au-dessus du trait de l'iPhone */
-.nav{bottom:calc(14px + env(safe-area-inset-bottom))}
-.obar{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
-body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
-#zclose{top:calc(14px + env(safe-area-inset-top))}
-/* Fenêtre d'installation */
-#inst{position:fixed;inset:0;z-index:200;display:none;background:rgba(6,12,28,.62);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font-family:Poppins,system-ui,sans-serif}
-#inst.on{display:block}
-#inst .sheet{position:absolute;left:0;right:0;bottom:0;max-width:520px;margin:0 auto;background:#fff;color:#141b2d;border-radius:26px 26px 0 0;padding:20px 20px calc(96px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.35);max-height:92vh;overflow:auto}
-#inst .ihd{display:flex;align-items:center;gap:14px;margin-bottom:14px;padding-right:44px;background:none;color:#141b2d;box-shadow:none;border-radius:0}
-#inst .ihd img{width:62px;height:62px;border-radius:16px;flex:none;box-shadow:0 4px 12px rgba(12,26,58,.25)}
-#inst h2{font-size:20px;line-height:1.2;font-weight:800;margin:0;color:#0c1a3a!important}
-#inst .ihd p{margin:3px 0 0;font-size:13.5px;color:#6b7387}
-#inst ol{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:9px}
-#inst li{display:flex;align-items:center;gap:12px;background:#f3f4f7;border-radius:16px;padding:11px 12px;font-size:15px;line-height:1.35}
-#inst li b{color:#0c1a3a}
-#inst .n{flex:none;width:32px;height:32px;border-radius:50%;background:#0c1a3a;color:#f3cf63;font-weight:800;display:grid;place-items:center}
-#inst .ic{flex:none;width:30px;height:30px;color:#0a84ff}
-#inst .warn{font-size:13px;color:#6b7387;background:#fff7e3;border-radius:12px;padding:9px 12px;margin:0 0 14px}
-#inst .btns{display:flex;gap:10px;flex-wrap:wrap}
-#inst .btns button,#inst .btns a{flex:1 1 140px;min-height:48px;border-radius:14px;font:600 15px Poppins,system-ui,sans-serif;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 12px;text-decoration:none}
-#inst .gold{background:linear-gradient(135deg,#b8860b,#f3cf63 48%,#c9961c);color:#0c1a3a;font-weight:800}
-#inst .plain{background:#eef0f4;color:#0c1a3a}
-#inst .arrow{position:absolute;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;color:#0c1a3a;font-size:12.5px;font-weight:700;animation:mpgb 1.1s ease-in-out infinite}
-#inst .arrow svg{width:40px;height:40px;color:#c9961c}
-#inst .x{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;background:#eef0f4;color:#0c1a3a;font-size:22px;line-height:40px;text-align:center;border:0}
-@keyframes mpgb{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
-@media (prefers-reduced-motion:reduce){#inst .arrow{animation:none}}
-#instpill{position:fixed;right:12px;top:calc(12px + env(safe-area-inset-top));z-index:45;display:none;background:linear-gradient(135deg,#b8860b,#f3cf63 48%,#c9961c);color:#0c1a3a;font:700 13px Poppins,system-ui,sans-serif;border:0;border-radius:999px;padding:9px 14px;box-shadow:0 6px 16px rgba(0,0,0,.25)}
-#instpill.on{display:block}
-</style>
+<link rel="stylesheet" href="web.css">
 </head>
 <body>
 <main id="app"></main>
 <nav class="nav row" id="nav" aria-label="Menu"></nav>
 <div class="toast" id="toast" role="status"></div>
-<dialog id="zoom"><img id="zimg" alt=""><button type="button" id="zclose">Fermer</button></dialog>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
@@ -565,6 +572,9 @@ body{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></symbol>
 <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.3 10.8l7.4-4.1M8.3 13.2l7.4 4.1"/></symbol>
+<symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5.3 12.4a10 10 0 0 1 13.4 0M8.7 15.9a5 5 0 0 1 6.6 0"/><path d="M12 19.5h.01M3 3l18 18"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
 <symbol id="i-auto" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
 </svg>
 <script>
@@ -756,8 +766,6 @@ const SYM = {};
 Array.prototype.forEach.call(document.querySelectorAll("symbol"), s => { SYM[s.id] = [s.getAttribute("viewBox"), s.innerHTML]; });
 const icon = (id, cls) => { const s = SYM[id] || (id.indexOf("c-") === 0 && SYM["i-tag"]) || ["0 0 24 24", ""]; return `<svg class="i${cls ? " " + cls : ""}" viewBox="${s[0]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${s[1]}</svg>`; };
 const app = document.getElementById("app");
-const zoom = document.getElementById("zoom");
-const zimg = document.getElementById("zimg");
 
 BUILTIN.forEach((it, k) => { it.k = k; it.sel = 0; it.q = 1; });
 /* 2.2 : ITEMS = produits des affiches qui ont un prix (en premier) + catalogue intégré. Voir rebuild(). */
@@ -821,6 +829,122 @@ function copyText(t) {
 }
 
 
+/* ---------- 2.6 : visionneuse plein écran (zoom à deux doigts, double toucher, déplacement) ---------- */
+/* Calculs seuls (testés) : z = {s, tx, ty, W, H, bw, bh}. L'image (bw x bh à l'échelle 1) est dessinée en translate(tx,ty) scale(s). */
+const ZMAX = 6;
+const zClamp = z => {
+  z.s = Math.max(1, Math.min(ZMAX, z.s));
+  const sw = z.bw * z.s, shh = z.bh * z.s;
+  z.tx = sw <= z.W ? (z.W - sw) / 2 : Math.min(0, Math.max(z.W - sw, z.tx));
+  z.ty = shh <= z.H ? (z.H - shh) / 2 : Math.min(0, Math.max(z.H - shh, z.ty));
+  return z;
+};
+const zAt = (z, ns, fx, fy) => {
+  ns = Math.max(1, Math.min(ZMAX, ns));
+  z.tx = fx - (fx - z.tx) * ns / z.s; z.ty = fy - (fy - z.ty) * ns / z.s; z.s = ns;
+  return zClamp(z);
+};
+const zFit = (z, nw, nh) => {
+  const r = nw > 0 && nh > 0 ? Math.min(z.W / nw, z.H / nh) : 1;
+  z.bw = nw > 0 ? nw * r : z.W; z.bh = nh > 0 ? nh * r : z.H;
+  return z;
+};
+window.MPGZ = {clamp: zClamp, at: zAt, fit: zFit};
+const ZV = (() => {
+  document.body.insertAdjacentHTML("beforeend", `<div id="zv" class="zv" role="dialog" aria-modal="true" aria-label="Affiche en grand" hidden>
+    <div class="zvst" id="zvst"><img id="zvimg" alt="" draggable="false"></div>
+    <div class="zvtop row"><p class="fill" id="zvtt"></p><button type="button" class="zvx row" id="zvx">${icon("i-x")}Fermer</button></div>
+    <p class="zvld" id="zvld" hidden>Chargement en haute qualité…</p>
+    <p class="zvhint" id="zvhint"><span>Écartez deux doigts pour zoomer, ou touchez deux fois.<br>Glissez pour vous déplacer.</span></p>
+    <div class="zvbar row"><button type="button" data-zs="-1" aria-label="Dézoomer">−</button><button type="button" data-zs="0" id="zvpct">Ajuster</button><button type="button" data-zs="1" aria-label="Zoomer">+</button></div>
+  </div>`);
+  const el = document.getElementById("zv"), st = document.getElementById("zvst"), img = document.getElementById("zvimg");
+  const ld = document.getElementById("zvld"), hint = document.getElementById("zvhint"), pct = document.getElementById("zvpct");
+  const z = {s: 1, tx: 0, ty: 0, W: 1, H: 1, bw: 1, bh: 1};
+  let open = false, token = 0, g = null, lastTap = null, hintT = 0, dragY = 0;
+  const dims = () => [img.naturalWidth || 0, img.naturalHeight || 0];
+  const measure = () => { z.W = st.clientWidth || window.innerWidth || 360; z.H = st.clientHeight || window.innerHeight || 640; const d = dims(); zFit(z, d[0], d[1]); img.style.width = z.bw + "px"; img.style.height = z.bh + "px"; };
+  const draw = anim => {
+    zClamp(z);
+    img.style.transition = anim ? "transform .22s ease-out" : "none";
+    img.style.transform = "translate(" + z.tx + "px," + (z.ty + dragY) + "px) scale(" + z.s + ")";
+    pct.textContent = z.s > 1.02 ? Math.round(z.s * 100) + " %" : "Ajuster";
+    el.style.background = dragY > 0 ? "rgba(5,7,13," + Math.max(.35, 1 - dragY / 400) + ")" : "";
+  };
+  const reset = anim => { z.s = 1; z.tx = 0; z.ty = 0; dragY = 0; measure(); draw(anim); };
+  const pt = (t, r) => ({x: t.clientX - r.left, y: t.clientY - r.top});
+  const begin = ts => {
+    const r = st.getBoundingClientRect();
+    if (ts.length >= 2) { const a = pt(ts[0], r), b = pt(ts[1], r); g = {m: "pinch", mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2, d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: z.s, tx: z.tx, ty: z.ty, moved: true}; }
+    else if (ts.length === 1) { const a = pt(ts[0], r); g = {m: "pan", x: a.x, y: a.y, tx: z.tx, ty: z.ty, t: Date.now(), moved: false}; }
+    else g = null;
+  };
+  const move = ts => {
+    if (!g) return;
+    const r = st.getBoundingClientRect();
+    if (g.m === "pinch" && ts.length >= 2) {
+      const a = pt(ts[0], r), b = pt(ts[1], r), mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2, d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+      const ns = Math.max(1, Math.min(ZMAX, g.s * d / g.d));
+      z.tx = mx - (g.mx - g.tx) * ns / g.s; z.ty = my - (g.my - g.ty) * ns / g.s; z.s = ns;
+      draw(false);
+    } else if (g.m === "pan" && ts.length === 1) {
+      const a = pt(ts[0], r), dx = a.x - g.x, dy = a.y - g.y;
+      if (Math.abs(dx) > 8 || Math.abs(dy) > 8) g.moved = true;
+      if (z.s > 1.01) { z.tx = g.tx + dx; z.ty = g.ty + dy; dragY = 0; }
+      else dragY = Math.max(0, dy);
+      draw(false);
+    }
+  };
+  const end = (left, ch) => {
+    if (left && left.length) { begin(left); return; }
+    const was = g; g = null;
+    if (!was) return;
+    if (was.m === "pan" && dragY > 110) { close(); return; }
+    if (was.m === "pan" && !was.moved && Date.now() - was.t < 300 && ch && ch[0]) {
+      const r = st.getBoundingClientRect(), p = pt(ch[0], r), now = Date.now();
+      if (lastTap && now - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 40) { lastTap = null; toggle(p.x, p.y); return; }
+      lastTap = {t: now, x: p.x, y: p.y};
+    }
+    dragY = 0; draw(true);
+  };
+  const toggle = (x, y) => { if (z.s > 1.05) reset(true); else { zAt(z, 2.5, x, y); draw(true); } hideHint(); };
+  const hideHint = () => { clearTimeout(hintT); hint.className = "zvhint off"; };
+  st.addEventListener("touchstart", e => { e.preventDefault(); begin(e.touches); }, {passive: false});
+  st.addEventListener("touchmove", e => { e.preventDefault(); move(e.touches); if (e.touches.length >= 2) hideHint(); }, {passive: false});
+  st.addEventListener("touchend", e => { e.preventDefault(); end(e.touches, e.changedTouches); }, {passive: false});
+  st.addEventListener("touchcancel", () => { g = null; dragY = 0; draw(true); });
+  st.addEventListener("dblclick", e => { const r = st.getBoundingClientRect(); toggle(e.clientX - r.left, e.clientY - r.top); });
+  st.addEventListener("wheel", e => { e.preventDefault(); const r = st.getBoundingClientRect(); zAt(z, z.s * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX - r.left, e.clientY - r.top); draw(false); }, {passive: false});
+  el.addEventListener("click", e => {
+    if (e.target.closest("#zvx")) { close(); return; }
+    const b = e.target.closest("[data-zs]");
+    if (b) { const k = +b.dataset.zs; if (!k) reset(true); else { zAt(z, z.s * (k > 0 ? 1.6 : 1 / 1.6), z.W / 2, z.H / 2); draw(true); } hideHint(); }
+  });
+  /* Nouvelle image (HD) ou nouvelle taille d'écran : on garde le zoom et le même endroit au centre. */
+  const refit = () => { if (!open) return; const s0 = z.s, cx = (z.W / 2 - z.tx) / (z.bw * s0), cy = (z.H / 2 - z.ty) / (z.bh * s0); measure(); z.tx = z.W / 2 - cx * z.bw * s0; z.ty = z.H / 2 - cy * z.bh * s0; draw(false); };
+  img.addEventListener("load", refit);
+  window.addEventListener("resize", refit);
+  function show(lo, hi, title) {
+    const my = ++token;
+    open = true; el.hidden = false; document.body.classList.add("zvon");
+    document.getElementById("zvtt").textContent = title || "";
+    img.src = lo; reset(false);
+    hint.className = "zvhint"; clearTimeout(hintT); hintT = setTimeout(hideHint, 3500);
+    ld.hidden = true;
+    if (hi && hi !== lo) {
+      ld.hidden = false;
+      const im = new Image();
+      im.onload = () => { if (open && my === token) { img.src = hi; ld.hidden = true; } };
+      im.onerror = () => { if (my === token) ld.hidden = true; };
+      im.src = hi;
+    }
+  }
+  function close() { if (!open) return; open = false; token++; el.hidden = true; document.body.classList.remove("zvon"); g = null; dragY = 0; }
+  return {show: show, close: close, isOpen: () => open, state: () => z};
+})();
+/* Touche Retour d'Android : ferme d'abord la visionneuse. */
+window.mpgBack = () => { if (ZV.isOpen()) { ZV.close(); return 1; } return 0; };
+
 /* ---------- Panier et favoris (gardés sur le téléphone) ---------- */
 const SHOT = /[?&]shot/.test(location.search);
 const mem = {};
@@ -834,6 +958,21 @@ function save(key, val) {
 }
 let CART = load("mpg_cart", []).filter(l => l && (typeof l.k === "string" || BUILTIN[l.k]));
 let FAV = load("mpg_fav", []).filter(k => typeof k === "string" || BUILTIN[k]);
+/* 2.6 : articles vus récemment (sur ce téléphone seulement). */
+let RECENT = load("mpg_recent", []).filter(k => typeof k === "string" || BUILTIN[k]);
+function noteSeen(k) { RECENT = [k].concat(RECENT.filter(x => x !== k)).slice(0, 12); save("mpg_recent", RECENT); }
+/* 2.6 : partager un article ou l'application (WhatsApp, SMS, Facebook…, au choix du téléphone). */
+const PAGE = (() => { try { if (window.MPG && MPG.page) { const u = String(MPG.page()); if (/^https:\/\//.test(u)) return u; } } catch (e) {} return "https://claude.ai/artifact/QBN9t8yKMequrWUXYnjkpW"; })();
+const appVersion = () => { try { if (window.MPG && MPG.version) return String(MPG.version()); } catch (e) {} return ""; };
+const shareMsg = it => `${nameOf(it)} : ${it.o && it.sel === 0 && it.o.length > 1 ? "à partir de " + fmt(minOf(it)) : fmt(priceOf(it))}, chez Mali Prix Global à Bamako.`
+  + (it.img ? `\nAffiche : https://drive.google.com/file/d/${it.img}/view` : "")
+  + `\nCommande sur WhatsApp : +223 68 35 35 54\nApplication Mali Prix Global : ${PAGE}`;
+const APP_MSG = "Je te conseille Mali Prix Global à Bamako : électroménager, cuisine, informatique et mobilier de bureau, prix de gros et de détail, commande sur WhatsApp et paiement Orange Money.\nTélécharge l'application : " + PAGE;
+function shareText(t) {
+  try { if (window.MPG && MPG.share) { MPG.share(t); return; } } catch (e) {}
+  try { if (navigator.share) { navigator.share({text: t}).catch(() => {}); return; } } catch (e) {}
+  location.href = "https://wa.me/?text=" + encodeURIComponent(t);
+}
 if (SHOT) {
   const f = k => BUILTIN.findIndex(it => it.c === k);
   const pick = [f("mobilier"), f("menager"), f("info"), f("cuisine")].filter(k => k >= 0);
@@ -890,7 +1029,7 @@ function cartMsg() {
 /* ---------- Petits morceaux réutilisés ---------- */
 function badge(it) {
   if (it.pr) return `<span class="badge promo">Promo</span>`;
-  if (it.nw) return `<span class="badge">Nouveau</span>`;
+  if (it.img && it.nw) return `<span class="badge">Nouveau</span>`;
   return "";
 }
 const heart = (k, cls) => `<button type="button" class="${cls || "fav"}${isFav(k) ? " on" : ""}" data-fav="${k}" aria-label="Favori">${icon("i-heart")}</button>`;
@@ -898,13 +1037,13 @@ function amount(it) {
   const pre = it.o ? `<small>À partir de</small>` : "";
   return `<div class="amt">${pre}${esc(num(minOf(it)))} <span>F CFA</span></div>`;
 }
-function card(it, withCat) {
+function card(it, withCat, sub) {
   const out = isOut(it);
   return `<div class="card${out ? " rupt" : ""}">
     <a class="pic" href="#p/${it.k}">${out ? `<span class="badge out">Rupture de stock</span>` : isLow(it) ? `<span class="badge low">${leftTxt(leftOf(it))}</span>` : badge(it)}<img src="${esc(thumbOf(it))}" alt="" loading="lazy"${imgErr(it)}></a>${heart(it.k)}
     <div class="cb">
       <a href="#p/${it.k}" class="nm">${esc(it.n)}</a>
-      ${withCat ? `<p class="ct">${esc(catName(it.c))}</p>` : ""}
+      ${sub ? `<p class="ct when">${esc(sub)}</p>` : withCat ? `<p class="ct">${esc(catName(it.c))}</p>` : ""}
       ${isOwner() ? `<a class="ostk${out ? " out" : ""}" href="#p/${it.k}">Stock : ${out ? "rupture" : isLow(it) ? "il reste " + leftOf(it) : "disponible"} ›</a>` : ""}
       <div class="pr row">${amount(it)}${out ? `<a class="add off" href="#p/${it.k}" aria-label="Rupture de stock">${icon("i-x")}</a>` : it.o ? `<a class="add" href="#p/${it.k}" aria-label="Choisir le modèle">${icon("i-plus")}</a>` : `<button type="button" class="add" data-add="${it.k}" aria-label="Ajouter au panier">${icon("i-plus")}</button>`}</div>
     </div>
@@ -966,7 +1105,20 @@ const POSTERS = () => {
   return [];
 };
 const pImg = (id, w) => SHOT && id.indexOf("SHOT") === 0 ? "z/" + id.slice(4, 7) + ".webp" : "https://lh3.googleusercontent.com/d/" + id + "=w" + w;
-const pNew = p => p.t > 1 && Date.now() - p.t < 3 * 864e5;
+/* 2.6 : « Nouveau » seulement sur les 6 affiches les plus récentes, et seulement si elles ont moins de 7 jours. */
+const NEW_DAYS = 7, NEW_MAX = 6;
+let NEWIDS = new Set();
+const markNew = list => { NEWIDS = new Set(list.filter(p => p.t > 1 && Date.now() - p.t < NEW_DAYS * 864e5).sort((a, b) => b.t - a.t).slice(0, NEW_MAX).map(p => p.id)); };
+const pNew = p => NEWIDS.has(p.id);
+/* « Ajouté aujourd'hui », « hier », « il y a 3 jours » (date lue dans le dossier Drive). */
+const ago = t => {
+  if (!(t > 1)) return "";
+  const d0 = new Date(); d0.setHours(0, 0, 0, 0);
+  const d1 = new Date(t); d1.setHours(0, 0, 0, 0);
+  const n = Math.round((d0 - d1) / 864e5);
+  return n <= 0 ? "Ajouté aujourd'hui" : n === 1 ? "Ajouté hier" : n <= 30 ? "Ajouté il y a " + n + " jours" : "";
+};
+const byNew = l => l.slice().sort((a, b) => b.t - a.t);
 /* 2.2 : le nom du fichier donne le nom, le prix et la catégorie.
    Exemple : « Congélateur Fizzen 210 L - 210000 - Électroménager.png ».
    Séparateurs : tiret entouré d'espaces, « | », « ; », tiret long. Prix : 210000, 210.000, 210 000, avec ou sans F / FCFA. */
@@ -1062,6 +1214,7 @@ let FMAP = {};
 const pName = p => (FMAP[p.id] && String(FMAP[p.id].nom || "").trim()) || parseName(p.n).name || "Nouvelle affiche";
 let EXTRA = [];
 function posterItems(list) {
+  markNew(list);
   Object.keys(PCACHE).forEach(k => { PCACHE[k].live = false; });
   EXTRA = [];
   FMAP = FICHES();
@@ -1092,7 +1245,7 @@ function posterItems(list) {
     it.o = opts || undefined;
     if (!it.o || it.sel >= it.o.length) it.sel = 0;
     it.pts = pts || undefined;
-    it.d = desc || (pts ? pts.join(", ") : "Nouvelle affiche, touchez l'image pour voir tous les détails");
+    it.d = desc || (pts ? pts.join(", ") : "");
     it.nw = pNew(p) ? 1 : 0; it.pr = promo ? 1 : 0;
     out.push(it);
   });
@@ -1107,54 +1260,69 @@ function rebuild() {
   shownCats = ALLCATS.filter(c => c[0] === "tout" || used.has(c[0]));
   realCats = shownCats.filter(c => c[0] !== "tout");
   const nc = CART.filter(l => byKey(l.k)), nf = FAV.filter(k => byKey(k));
+  if (RECENT.some(k => !byKey(k))) RECENT = RECENT.filter(k => byKey(k));
   let fixed = false;
   nc.forEach(l => { const it = byKey(l.k); const n = it && it.o ? it.o.length : 0; if (n ? !(l.sel >= 0 && l.sel < n) : l.sel) { l.sel = 0; fixed = true; } });
   if (fixed && nc.length === CART.length) save("mpg_cart", CART);
   if (nc.length !== CART.length) { CART = nc; save("mpg_cart", CART); }
   if (nf.length !== FAV.length) { FAV = nf; save("mpg_fav", FAV); }
 }
-const pCard = p => byKey("a" + p.id) ? card(byKey("a" + p.id)) : `<div class="card aff"><a class="pic" href="#a/${esc(p.id)}">${pNew(p) ? `<span class="badge">Nouveau</span>` : ""}<img src="${esc(pImg(p.id, 480))}" alt="Affiche : ${esc(pName(p))}" loading="lazy" onerror="var c=this.closest('.card');if(c)c.style.display='none'"></a><a class="cb" href="#a/${esc(p.id)}"><span class="nm">${esc(pName(p))}</span><span class="ct">Voir l'affiche</span></a></div>`;
-function postersSec() {
-  const l = POSTERS();
-  if (!l.length) return "";
-  return `<section class="sec">${sh("Nouvelles affiches", "Nos dernières offres", l.length > 1 ? "#affiches" : "", "Tout voir")}<div class="hs">${l.slice(0, 12).map(pCard).join("")}</div></section>`;
-}
+const pCard = p => byKey("a" + p.id) ? card(byKey("a" + p.id)) : `<div class="card aff"><a class="pic" href="#a/${esc(p.id)}">${pNew(p) ? `<span class="badge">Nouveau</span>` : ""}<img src="${esc(pImg(p.id, 480))}" alt="Affiche : ${esc(pName(p))}" loading="lazy" onerror="var c=this.closest('.card');if(c)c.style.display='none'"></a><a class="cb" href="#a/${esc(p.id)}"><span class="nm">${esc(pName(p))}</span><span class="ct${ago(p.t) ? " when" : ""}">${esc(ago(p.t) || "Voir l'affiche")}</span></a></div>`;
+const fCard = p => { const it = byKey("a" + p.id); return it ? card(it, false, ago(p.t)) : pCard(p); };
 function postersView() {
-  const l = POSTERS();
-  return pageHead("Nouvelles affiches") + (l.length
-    ? `<div class="grid" style="margin-top:8px">${l.map(pCard).join("")}</div>`
-    : `<div class="empty"><span class="ei">${icon("i-tag")}</span><b>Pas de nouvelle affiche pour le moment</b>Revenez bientôt, ou écrivez-nous sur WhatsApp.</div>`) + foot();
+  const l = byNew(POSTERS());
+  const week = l.filter(p => p.t > 1 && Date.now() - p.t < NEW_DAYS * 864e5), rest = l.filter(p => week.indexOf(p) < 0);
+  const g = (t, list) => list.length ? (t ? `<p class="grp">${t}</p>` : "") + `<div class="grid">${list.map(fCard).join("")}</div>` : "";
+  return pageHead("Nouveautés") + (l.length
+    ? `<div style="margin-top:6px">${week.length && rest.length ? g("Cette semaine", week) + g("Plus tôt", rest) : g("", l)}</div>`
+    : `<div class="empty"><span class="ei">${icon("i-tag")}</span><b>Pas de nouveauté pour le moment</b>Revenez bientôt, ou écrivez-nous sur WhatsApp.<a class="btn green" href="${esc(HELLO)}" target="_blank" rel="noopener">${icon("i-wa")}Écrire sur WhatsApp</a></div>`) + foot();
 }
 function posterView(id) {
   const p = POSTERS().find(x => x.id === id) || { id: id, n: "", t: 0 };
   const msg = "Bonjour Mali Prix Global, je suis intéressé(e) par cette affiche vue dans l'application : https://drive.google.com/file/d/" + id + "/view . Est-ce disponible ?";
   return pageHead(pName(p)) + `<div class="apg">
     <button type="button" class="frame" id="pzbtn" aria-label="Voir l'affiche en grand"><img src="${esc(pImg(id, 1400))}" alt="Affiche : ${esc(pName(p))}"></button>
-    <p class="hint">${icon("i-zoom")}Touchez l'affiche pour l'agrandir</p>
+    <button type="button" class="hint" data-zoom="1" style="display:block;width:100%">${icon("i-zoom")}Touchez l'affiche pour l'agrandir et zoomer</button>
     <a class="btn green" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${icon("i-wa")}Commander sur WhatsApp</a>
     <p class="note row">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p>
   </div>` + foot();
 }
 function bindPoster(id) {
-  const b = document.getElementById("pzbtn");
-  if (b) b.addEventListener("click", () => {
-    zimg.src = pImg(id, 2000);
-    zimg.alt = "Affiche";
-    if (zoom.showModal) zoom.showModal(); else zoom.setAttribute("open", "");
-  });
+  const p = POSTERS().find(x => x.id === id);
+  const z = () => ZV.show(pImg(id, 1400), pImg(id, 2000), p ? pName(p) : "Affiche");
+  Array.prototype.forEach.call(app.querySelectorAll("#pzbtn,[data-zoom]"), b => b.addEventListener("click", z));
 }
 window.onPosters = () => {
   rebuild();
   const c = (curHash || "").split("/")[0];
   if (c === "recherche") drawRes();
-  else if (curHash !== null && ["", "affiches", "cats", "c", "panier", "favoris", "a", "vendeur"].indexOf(c) >= 0) redraw();
+  else if (curHash !== null && !ZV.isOpen() && ["", "affiches", "nouveautes", "cats", "c", "panier", "favoris", "a", "vendeur"].indexOf(c) >= 0) redraw();
 };
 
 /* ---------- Accueil ---------- */
+/* 2.6 : chaque article n'apparaît qu'une fois sur l'accueil. Ordre : Nouveautés (juste sous la recherche),
+   catégories, vus récemment, sélection, entreprises, puis 3 catégories. */
+function homeParts() {
+  const shown = new Set();
+  const fl = byNew(POSTERS()).slice(0, 12);
+  fl.forEach(p => { const it = byKey("a" + p.id); if (it) shown.add(it); });
+  const rec = RECENT.map(byKey).filter(it => it && !shown.has(it)).slice(0, 8);
+  if (rec.length >= 2) rec.forEach(it => shown.add(it)); else rec.length = 0;
+  const pool = ITEMS.filter(it => !shown.has(it));
+  const sel = pool.filter(it => it.pr).concat(realCats.map(([k]) => pool.find(x => x.c === k)), pool).filter((it, j, a) => it && a.indexOf(it) === j).slice(0, 6);
+  sel.forEach(it => shown.add(it));
+  const rows = [];
+  realCats.slice(0, 3).forEach(([k, nm]) => {
+    const all = inCat(k), list = all.filter(it => !shown.has(it)).slice(0, 8);
+    list.forEach(it => shown.add(it));
+    if (list.length) rows.push([k, nm, all.length, list]);
+  });
+  return {fl: fl, rec: rec, sel: sel, rows: rows};
+}
+const offBar = () => navigator.onLine === false ? `<p class="offl row">${icon("i-wifi")}<span>Pas de connexion internet : les nouveautés s'afficheront dès le retour du réseau.</span></p>` : "";
 function home() {
   const n = cartCount();
-  const fresh = ITEMS.filter(it => it.nw).slice(0, 10);
-  const sel = ITEMS.filter(it => it.pr || it.nw).concat(realCats.map(([k]) => ITEMS.find(x => x.c === k))).filter((it, j, a) => it && a.indexOf(it) === j).slice(0, 8);
+  const P = homeParts();
   const bn = [
     ["b1", "menager", "Électroménager", "Réfrigérateurs, congélateurs, TV et ventilateurs"],
     ["b2", "cuisine", "Cuisine", "Micro-ondes, cafetières, autocuiseurs et jus"],
@@ -1175,16 +1343,16 @@ function home() {
       <div class="chipsr row"><a href="#infos/livraison"><span>${icon("i-truck")}Livraison à Bamako</span></a><a href="#infos/paiement"><span>${icon("i-wallet")}Orange Money</span></a></div>
     </div>
   </header>
+  ${offBar()}
   ${isOwner() ? `<a class="ownbar row" href="#vendeur">${icon("i-lock")}<span class="fill">Espace vendeur ouvert : touchez un article pour régler son stock</span>${icon("i-chev")}</a>` : ""}
-  ${postersSec()}
+  ${P.fl.length ? `<section class="sec nouv">${sh("Nouveautés", "Les derniers arrivages en premier", "#nouveautes", "Tout voir")}<div class="hs">${P.fl.map(fCard).join("")}</div></section>` : ""}
   <section class="sec">${sh("Catégories", "", "#cats")}
     <div class="pills">${shownCats.map(([k, nm], j) => `<a class="pill row${j ? "" : " on"}" href="${k === "tout" ? "#c/tout" : "#c/" + k}">${icon("c-" + k)}${esc(k === "tout" ? "Tout" : nm)}</a>`).join("")}</div></section>
-  <section class="sec">${sh("Sélection pour vous", "Promotions, nouveautés et incontournables", "#c/tout")}${grid(sel.slice(0, 6))}</section>
-  ${fresh.length ? `<section class="sec">${sh("Nouveautés", "Les derniers arrivages", "")}<div class="hs">${fresh.map(it => card(it)).join("")}</div></section>` : ""}
+  ${P.rec.length ? `<section class="sec">${sh("Vus récemment", "", "")}<div class="hs">${P.rec.map(it => card(it)).join("")}</div></section>` : ""}
+  ${P.sel.length ? `<section class="sec">${sh("Sélection pour vous", "Promotions et incontournables", "#c/tout")}${grid(P.sel)}</section>` : ""}
   ${biz()}`;
-  realCats.slice(0, 3).forEach(([k, nm]) => {
-    const list = inCat(k);
-    h += `<section class="sec">${sh(nm, list.length + (list.length > 1 ? " produits" : " produit"), "#c/" + k)}<div class="hs">${list.slice(0, 8).map(it => card(it)).join("")}</div></section>`;
+  P.rows.forEach(([k, nm, total, list]) => {
+    h += `<section class="sec">${sh(nm, total + (total > 1 ? " produits" : " produit"), "#c/" + k)}<div class="hs">${list.map(it => card(it)).join("")}</div></section>`;
   });
   return h + contactFoot() + foot();
 }
@@ -1258,24 +1426,33 @@ function catView(k) {
   let list = inCat(k).slice();
   if (sortMode === 1) list.sort((a, b) => minOf(a) - minOf(b));
   if (sortMode === 2) list.sort((a, b) => minOf(b) - minOf(a));
+  if (sortMode === 3) list.sort((a, b) => (b.img ? b.t || 1 : 0) - (a.img ? a.t || 1 : 0));
   return pageHead(k === "tout" ? "Tous les produits" : catName(k), `<a class="rb lt" href="#recherche" aria-label="Rechercher">${icon("i-search")}</a>`) +
   `<div class="pills" id="chips">${shownCats.map(([c, nm]) => `<a class="pill row${c === k ? " on" : ""}" href="#c/${c}" data-r="1">${icon("c-" + c)}${esc(c === "tout" ? "Tout" : nm)}</a>`).join("")}</div>
   <div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "produits" : "produit"}</p>
-    <div class="sort row" id="sort">${["Pertinence", "Prix ↑", "Prix ↓"].map((s, j) => `<button type="button" data-s="${j}"${j === sortMode ? ` class="on"` : ""}>${s}</button>`).join("")}</div></div>
+    <div class="sort row" id="sort">${[["Pertinence", 0], ["Récents", 3], ["Prix ↑", 1], ["Prix ↓", 2]].map(([s, j]) => `<button type="button" data-s="${j}"${j === sortMode ? ` class="on"` : ""}>${s}</button>`).join("")}</div></div>
   ${grid(list)}${foot()}`;
 }
 
 /* ---------- Fiche produit ---------- */
+/* 2.6 : « Points clés » quand on les connaît ; sinon on dit franchement que tout est sur l'affiche, avec un bouton pour l'agrandir. */
+const askMsg = it => `Bonjour Mali Prix Global, j'ai une question sur : ${nameOf(it)} (${fmt(priceOf(it))}).` + (it.img ? ` (affiche : https://drive.google.com/file/d/${it.img}/view)` : "") + " Ma question : ";
+function featBox(it) {
+  const pts = it.d || it.pts ? specs(it) : [];
+  const zoomBtn = `<button type="button" class="btn line" data-zoom="1">${icon("i-zoom")}Agrandir l'affiche</button>`;
+  const ask = `<a class="btn line" href="${esc(waLink(askMsg(it)))}" target="_blank" rel="noopener">${icon("i-wa")}Poser une question sur WhatsApp</a>`;
+  if (pts.length) return `<div class="box feat"><h2>Points clés</h2><ul class="spec">${pts.map(s => `<li class="row">${icon("i-check")}<span>${esc(s)}</span></li>`).join("")}</ul>${it.img ? `<p class="nt2">Tous les détails sont aussi sur l'affiche.</p>${zoomBtn}` : ""}</div>`;
+  return `<div class="box feat"><h2>Caractéristiques</h2><p class="nt2">Toutes les caractéristiques de cet article sont écrites sur l'affiche. Agrandissez-la pour les lire, ou posez-nous la question.</p>${zoomBtn}${ask}</div>`;
+}
 function prodView(k) {
   const it = byKey(k);
   if (!it) return home();
   const sim = ITEMS.filter(x => x.c === it.c && x !== it).slice(0, 8);
   const opts = it.o ? `<div class="box"><h2>Choisir le modèle</h2><div class="opt" id="opt">${it.o.map((o, j) => `<button type="button" data-j="${j}"${j === it.sel ? ` class="on"` : ""}>${esc(o[0])}<small>${esc(fmt(o[1]))}</small></button>`).join("")}</div></div>` : "";
   return `<div class="pv">
-    <div class="tb row"><a class="rb lt" href="#c/${it.c}" data-back="1" aria-label="Retour">${icon("i-back")}</a><div class="row">${heart(it.k, "rb lt")}<a class="rb lt" href="${esc(HELLO)}" target="_blank" rel="noopener" aria-label="WhatsApp">${icon("i-wa")}</a></div></div>
-    <button type="button" class="frame" id="zbtn" aria-label="Voir l'affiche en grand">${badge(it)}<img src="${esc(bigOf(it))}" alt="Affiche : ${esc(it.n)}"></button>
-    <div class="stage"><i>${icon("i-zoom")}Touchez l'affiche pour l'agrandir</i></div>
-    ${sim.length ? `<div class="thumbs"><p>Autres modèles de la même catégorie</p><div class="hs"><a class="th on" href="#p/${it.k}" data-r="1"><img src="${esc(thumbOf(it))}" alt=""></a>${sim.map(x => `<a class="th" href="#p/${x.k}" data-r="1"><img src="${esc(thumbOf(x))}" alt="" loading="lazy"></a>`).join("")}</div></div>` : ""}
+    <div class="tb row"><a class="rb lt" href="#c/${it.c}" data-back="1" aria-label="Retour">${icon("i-back")}</a><div class="row">${heart(it.k, "rb lt")}<button type="button" class="rb lt" data-share="${it.k}" aria-label="Partager">${icon("i-share")}</button></div></div>
+    <button type="button" class="frame" id="zbtn" aria-label="Voir l'affiche en grand">${badge(it)}<img src="${esc(bigOf(it))}" alt="Affiche : ${esc(it.n)}"><span class="zh">${icon("i-zoom")}Agrandir</span></button>
+    <button type="button" class="stage" data-zoom="1"><i>${icon("i-zoom")}Touchez pour agrandir et zoomer</i></button>
   </div>
   <div class="det">
     <a class="cat" href="#c/${it.c}">${esc(catName(it.c))}</a>
@@ -1285,7 +1462,7 @@ function prodView(k) {
     <div class="ptrust row"><a href="#infos/livraison/${it.k}">${icon("i-truck")}Livraison<br>à Bamako</a><a href="#infos/gros/${it.k}">${icon("i-tag")}Prix de gros<br>et de détail</a><a href="#infos/sav/${it.k}">${icon("i-shield")}Service<br>après-vente</a></div>
     ${isOwner() ? ownerBox(it) : ""}
     ${opts}
-    <div class="box"><h2>Points clés</h2><ul class="spec">${specs(it).map(s => `<li class="row">${icon("i-check")}<span>${esc(s)}</span></li>`).join("")}</ul></div>
+    ${featBox(it)}
     <div class="box qty row"><h2>Quantité<small><a href="#infos/gros/${it.k}">Prix de gros pour les grandes quantités ›</a></small></h2>
       <div class="step row"><button type="button" data-d="-1" aria-label="Moins">${icon("i-minus")}</button><output id="qn">${it.q}</output><button type="button" class="pl" data-d="1" aria-label="Plus">${icon("i-plus")}</button></div></div>
     ${payBox(proofMsg(it))}
@@ -1316,11 +1493,8 @@ function bindProd(it) {
     upd();
   });
   document.getElementById("addp").addEventListener("click", () => isOut(it) ? toast("Cet article est en rupture de stock") : addToCart(it.k, it.sel, it.q));
-  document.getElementById("zbtn").addEventListener("click", () => {
-    zimg.src = zoomOf(it);
-    zimg.alt = "Affiche : " + it.n;
-    if (zoom.showModal) zoom.showModal(); else zoom.setAttribute("open", "");
-  });
+  const z = () => ZV.show(bigOf(it), zoomOf(it), it.n);
+  Array.prototype.forEach.call(app.querySelectorAll("#zbtn,[data-zoom]"), b => b.addEventListener("click", z));
 }
 
 /* ---------- Panier ---------- */
@@ -1355,23 +1529,54 @@ function favView() {
 
 /* ---------- Recherche ---------- */
 let lastQ = "";
+let RQ = load("mpg_q", []).filter(q => typeof q === "string").slice(0, 6);
+const saveQ = q => { q = String(q || "").trim(); if (q.length < 2) return; RQ = [q].concat(RQ.filter(x => norm(x) !== norm(q))).slice(0, 6); save("mpg_q", RQ); };
+/* Mots de tous les jours → mots des fiches. */
+const SYN = {frigo: ["refrigerateur", "congelateur"], frigidaire: ["refrigerateur"], frigos: ["refrigerateur", "congelateur"], congelo: ["congelateur"], clim: ["climatiseur"], clims: ["climatiseur"], climatisation: ["climatiseur"], tele: ["televiseur", "tv"], tv: ["televiseur"], television: ["televiseur", "tv"], ordi: ["ordinateur"], pc: ["ordinateur"], laptop: ["ordinateur portable"], ordinateurs: ["ordinateur"], mixer: ["mixeur", "blender"], mixeur: ["blender"], blender: ["mixeur"], baffle: ["enceinte", "haut-parleur"], enceinte: ["haut-parleur"], sono: ["enceinte", "haut-parleur"], cafe: ["cafetiere", "expresso"], coffrefort: ["coffre-fort"], chaise: ["fauteuil"], fauteuil: ["chaise"], fer: ["fer a repasser"], cuiseur: ["cuiseur"], riz: ["cuiseur a riz"], tondeuse: ["tondeuse"], rasoir: ["rasoir", "tondeuse"], four: ["four", "micro-ondes"], microonde: ["micro-ondes"], imprimantes: ["imprimante"], bureaux: ["bureau"]};
+/* Rang du mot trouvé : 0 = le mot lui-même ou son premier synonyme, plus = synonyme plus lointain, -1 = absent. */
+const wordRank = (hay, w) => {
+  const alts = [w].concat(SYN[w] || []);
+  if (w.length > 3 && /[sx]$/.test(w)) alts.push(w.slice(0, -1));
+  for (let j = 0; j < alts.length; j++) if (hay.indexOf(alts[j]) >= 0) return Math.max(0, j - 1);
+  return -1;
+};
+const wordHit = (hay, w) => wordRank(hay, w) >= 0;
+const QIDEAS = ["Réfrigérateur", "Climatiseur", "Congélateur", "Friteuse", "Bureau", "Chaise", "Imprimante", "Coffre-fort", "Enceinte", "Fer à repasser"];
 function searchView() {
   return `<header class="ph row"><a class="rb lt" href="#" data-back="1" aria-label="Retour">${icon("i-back")}</a>
     <label class="sfield row">${icon("i-search")}<input id="q" type="search" placeholder="Bureau, frigo, coffre-fort…" aria-label="Rechercher un produit" autocomplete="off" value="${esc(lastQ)}"></label></header>
   <div id="res"></div>`;
 }
+/* Tous les mots doivent se trouver ; les articles dont le nom contient les mots passent en premier. */
+function searchList(t) {
+  const words = t.split(/\s+/).filter(Boolean);
+  if (!words.length) return [];
+  const out = [];
+  ITEMS.forEach((it, j) => {
+    const nm = norm(it.n + " " + (it.o || []).map(o => o[0]).join(" "));
+    const hay = nm + " " + norm((it.d || "") + " " + (it.pts || []).join(" ") + " " + catName(it.c));
+    if (!words.every(w => wordHit(hay, w))) return;
+    const sc = words.reduce((s, w) => { const k = wordRank(nm, w); return s + (k >= 0 ? 3 - Math.min(k, 2) * 0.5 : 1); }, 0) + (nm.indexOf(words[0]) === 0 ? 1 : 0);
+    out.push([sc, j, it]);
+  });
+  return out.sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+}
 function drawRes() {
   const t = norm(lastQ.trim());
   const res = document.getElementById("res");
   if (!t) {
-    res.innerHTML = `<p class="hint">Catégories</p><div class="pills">${realCats.map(([k, nm]) => `<a class="pill row" href="#c/${k}">${icon("c-" + k)}${esc(nm)}</a>`).join("")}</div>
-      <section class="sec">${sh("Suggestions", "", "")}${grid(ITEMS.filter((x, j) => j % 9 === 0).slice(0, 6))}</section>`;
+    const ideas = QIDEAS.filter(q => searchList(norm(q)).length).slice(0, 8);
+    const sug = byNew(POSTERS()).map(p => byKey("a" + p.id)).filter(Boolean).concat(BUILTIN.filter(it => it.pr)).filter((it, j, a) => a.indexOf(it) === j).slice(0, 6);
+    res.innerHTML = (RQ.length ? `<p class="hint row"><span>Recherches récentes</span><button type="button" class="clr" data-clearq="1">Effacer</button></p><div class="qchips">${RQ.map(q => `<button type="button" data-q="${esc(q)}"><span>${icon("i-clock")}${esc(q)}</span></button>`).join("")}</div>` : "")
+      + (ideas.length ? `<p class="hint">Idées de recherche</p><div class="qchips">${ideas.map(q => `<button type="button" data-q="${esc(q)}"><span>${icon("i-search")}${esc(q)}</span></button>`).join("")}</div>` : "")
+      + `<p class="hint">Catégories</p><div class="pills">${realCats.map(([k, nm]) => `<a class="pill row" href="#c/${k}">${icon("c-" + k)}${esc(nm)}</a>`).join("")}</div>`
+      + (sug.length ? `<section class="sec">${sh("Nouveautés et promotions", "", "")}${grid(sug)}</section>` : "");
     return;
   }
-  const words = t.split(/\s+/);
-  const list = ITEMS.filter(it => { const h = norm([it.n, it.d, catName(it.c)].concat((it.o || []).map(o => o[0])).join(" ")); return words.every(w => h.indexOf(w) >= 0); });
+  const list = searchList(t);
+  const ask = waLink("Bonjour Mali Prix Global, je cherche : " + lastQ.trim() + ". L'avez-vous ?");
   res.innerHTML = `<div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "résultats" : "résultat"}</p></div>` +
-    (list.length ? grid(list) : `<div class="empty"><span class="ei">${icon("i-search")}</span><b>Aucun produit trouvé</b>Écrivez-nous sur WhatsApp, nous l'avons peut-être en stock.<a class="btn green" href="${esc(HELLO)}" target="_blank" rel="noopener">${icon("i-wa")}Demander sur WhatsApp</a></div>`);
+    (list.length ? grid(list) : `<div class="empty"><span class="ei">${icon("i-search")}</span><b>Aucun produit trouvé</b>Écrivez-nous sur WhatsApp, nous l'avons peut-être en stock.<a class="btn green" href="${esc(ask)}" target="_blank" rel="noopener">${icon("i-wa")}Demander « ${esc(lastQ.trim().slice(0, 30))} »</a></div>`);
 }
 
 /* ---------- Contact ---------- */
@@ -1391,7 +1596,9 @@ function contactView() {
     <li>Envoyez le message déjà écrit : nous confirmons le prix et la disponibilité.</li>
     <li>Payez par Orange Money au ${OM} et envoyez la capture.</li></ol>
     <p class="note row" style="margin-top:0">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p></div>
-  ${biz()}${perks()}${SELLER ? `<p class="foot"><a class="vlink" href="#vendeur">Espace vendeur</a></p>` : ""}${foot()}`;
+  <div class="ccard shr"><h2>Faites découvrir Mali Prix Global</h2><p>Envoyez l'application à un ami, un collègue ou un groupe WhatsApp.</p>
+    <button type="button" class="btn navy" data-shareapp="1">${icon("i-share")}Partager l'application</button></div>
+  ${biz()}${perks()}${SELLER ? `<p class="foot"><a class="vlink" href="#vendeur">Espace vendeur</a></p>` : ""}${foot()}${appVersion() ? `<p class="ver">Version ${esc(appVersion())}</p>` : ""}`;
 }
 
 /* ---------- 2.5 : notifications des nouveautés ---------- */
@@ -1399,7 +1606,7 @@ function notifCard() {
   if (!window.MPG || !MPG.notifOn) return "";
   const on = mpgFlag("notifOn");
   return `<div class="ccard"><h2>Notifications</h2>
-    <div class="cl row"><span class="cic">${icon("i-bell")}</span><div><b>Nouvelles affiches</b>${on ? "Activées : nous vous prévenons des nouveautés" : "Désactivées : touchez « Activer » pour être prévenu"}</div>${on ? icon("i-check") : `<button type="button" class="cpy" data-notif="1">Activer</button>`}</div></div>`;
+    <div class="cl row"><span class="cic">${icon("i-bell")}</span><div><b>Nouveautés</b>${on ? "Activées : une alerte avec le son dès qu'une nouvelle affiche arrive" : "Désactivées : touchez « Activer » pour être prévenu des nouveautés"}</div>${on ? icon("i-check") : `<button type="button" class="cpy" data-notif="1">Activer</button>`}</div></div>`;
 }
 window.onNotif = () => { if (curHash === "contact") redraw(); };
 
@@ -1496,16 +1703,29 @@ function route() {
   document.body.className = "";
   if (m[0] === "bienvenue") { app.innerHTML = welcomeView(); document.body.className = "welc"; setBars(true); bindWelcome(); drawNav(); window.scrollTo(0, 0); return; }
   setBars(isDark());
-  if (m[0] === "p" || (m[0] === "a" && m[1] && byKey("a" + m[1]))) { const pk = m[0] === "a" ? "a" + m[1] : keyOf(m[1] || ""); const it = byKey(pk); app.innerHTML = prodView(pk); if (it) { document.body.className = "prod"; bindProd(it); } curTab = ""; }
+  if (ZV.isOpen()) ZV.close();
+  if (m[0] === "p" || (m[0] === "a" && m[1] && byKey("a" + m[1]))) { const pk = m[0] === "a" ? "a" + m[1] : keyOf(m[1] || ""); const it = byKey(pk); app.innerHTML = prodView(pk); if (it) { document.body.className = "prod"; bindProd(it); noteSeen(it.k); } curTab = ""; }
   else if (m[0] === "c") { app.innerHTML = catView(m[1] || "tout"); curTab = "cats"; const on = app.querySelector(".pill.on"); if (on) on.parentNode.scrollLeft = on.offsetLeft - 16; }
   else if (m[0] === "cats") { app.innerHTML = catsView(); curTab = "cats"; }
   else if (m[0] === "panier") { app.innerHTML = cartView(); curTab = "cart"; }
   else if (m[0] === "favoris") { app.innerHTML = favView(); curTab = "fav"; }
-  else if (m[0] === "recherche") { app.innerHTML = searchView(); curTab = ""; drawRes(); const q = document.getElementById("q"); q.addEventListener("input", () => { lastQ = q.value; drawRes(); }); if (!SHOT) setTimeout(() => q.focus(), 60); }
+  else if (m[0] === "recherche") {
+    app.innerHTML = searchView(); curTab = ""; drawRes();
+    const q = document.getElementById("q");
+    q.addEventListener("input", () => { lastQ = q.value; drawRes(); });
+    q.addEventListener("keydown", e => { if (e.key === "Enter") { saveQ(lastQ); q.blur(); } });
+    document.getElementById("res").addEventListener("click", e => {
+      const qb = e.target.closest("[data-q]");
+      if (qb) { lastQ = q.value = qb.dataset.q; drawRes(); return; }
+      if (e.target.closest("[data-clearq]")) { RQ = []; save("mpg_q", RQ); drawRes(); return; }
+      if (e.target.closest("a[href^='#p/'],a[href^='#a/']")) saveQ(lastQ);
+    });
+    if (!SHOT) setTimeout(() => q.focus(), 60);
+  }
   else if (m[0] === "contact") { app.innerHTML = contactView(); curTab = "contact"; }
   else if (m[0] === "infos") { app.innerHTML = infoView(m[1] || "livraison", m[2]); curTab = ""; }
   else if (m[0] === "vendeur" && SELLER) { app.innerHTML = sellerView(); curTab = "contact"; bindSeller(); }
-  else if (m[0] === "affiches") { app.innerHTML = postersView(); curTab = ""; }
+  else if (m[0] === "affiches" || m[0] === "nouveautes") { app.innerHTML = postersView(); curTab = ""; }
   else if (m[0] === "a" && m[1]) { app.innerHTML = posterView(m[1]); curTab = ""; bindPoster(m[1]); }
   else { app.innerHTML = home(); startCarousel("bn", "bdots", 0, 5000); }
   drawNav();
@@ -1521,6 +1741,9 @@ document.addEventListener("click", e => {
   if (f) { e.preventDefault(); const on = toggleFav(keyOf(f.dataset.fav)); if (curHash === "favoris") redraw(); else f.className = f.className.replace(/ on$/, "") + (on ? " on" : ""); return; }
   const sb = e.target.closest("[data-stock]");
   if (sb) { e.preventDefault(); if (sb.disabled) return; if (!window.MPG || !MPG.setStock) { toast("Disponible dans l'application"); return; } if (/ on$/.test(sb.className)) return; let st = sb.dataset.etat; if (st === "n") { const v = (document.getElementById("nleft") || {}).value || "", n = +v; if (!/^\d{1,3}$/.test(v.trim()) || n < 1) { toast("Tapez un nombre de 1 à 999"); return; } st = String(n); } sb.disabled = true; sb.textContent = "Un instant…"; try { MPG.setStock(sb.dataset.stock, st); } catch (er) { sb.disabled = false; toast("Impossible pour le moment"); } return; }
+  const shb = e.target.closest("[data-share]");
+  if (shb) { const it = byKey(keyOf(shb.dataset.share)); if (it) shareText(shareMsg(it)); return; }
+  if (e.target.closest("[data-shareapp]")) { shareText(APP_MSG); return; }
   const nb = e.target.closest("[data-notif]");
   if (nb) { try { MPG.askNotif(); } catch (er) {} return; }
   const ad = e.target.closest("[data-add]");
@@ -1544,72 +1767,16 @@ document.addEventListener("click", e => {
   const s = e.target.closest("#sort button");
   if (s) { sortMode = +s.dataset.s; redraw(); }
 });
-document.getElementById("zclose").addEventListener("click", () => zoom.close ? zoom.close() : zoom.removeAttribute("open"));
-zoom.addEventListener("click", e => { if (e.target === zoom && zoom.close) zoom.close(); });
 let inApp = false;
+/* 2.6 : sans réseau, un bandeau le dit ; au retour du réseau, l'application relit aussitôt les affiches. */
+window.addEventListener("offline", () => { if (curHash === "") redraw(); });
+window.addEventListener("online", () => { try { if (window.MPG && MPG.refresh) MPG.refresh(); } catch (e) {} if (curHash === "") redraw(); });
 window.addEventListener("hashchange", () => { inApp = true; route(); });
 document.body.insertAdjacentHTML("afterbegin", BDEFS);
 rebuild();
 if (!SHOT && !load("mpg_seen", 0) && !location.hash) location.replace("#bienvenue");
 route();
 })();
-</script>
-<div id="inst" role="dialog" aria-modal="true" aria-labelledby="insth"><div class="sheet" id="instsheet"></div></div>
-<button id="instpill" type="button">Installer l'appli</button>
-<script>
-{
-  const APK = "https://github.com/maliprixglobal-droid/maliprix/releases/latest/download/Mali-Prix-Global.apk";
-  const SHARE = "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 15V3M8 7l4-4 4 4\"/><path d=\"M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1\"/></svg>", ADD = "<svg class=\"ic\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"4\"/><path d=\"M12 8v8M8 12h8\"/></svg>";
-  const ua = navigator.userAgent || "";
-  const ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  const android = /Android/i.test(ua);
-  const inApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|TikTok|musical_ly|Bytedance|Snapchat|Twitter/i.test(ua);
-  const standalone = (window.navigator.standalone === true) || (window.matchMedia && matchMedia("(display-mode: standalone)").matches);
-  const box = document.getElementById("inst"), sheet = document.getElementById("instsheet"), pill = document.getElementById("instpill");
-  const KEY = "mpg-install-later";
-  const get = () => { try { return +localStorage.getItem(KEY) || 0; } catch (e) { return 0; } };
-  const put = v => { try { localStorage.setItem(KEY, String(v)); } catch (e) {} };
-  const head = (t, p) => `<button class="x" type="button" data-close aria-label="Fermer">×</button><div class="ihd"><img src="apple-touch-icon.png" alt=""><div><h2 id="insth">${t}</h2><p>${p}</p></div></div>`;
-  function iosHtml() {
-    return head("Installer Mali Prix sur votre iPhone", "Gratuit · l'icône s'ajoute à votre écran d'accueil")
-      + (inApp ? `<p class="warn">Vous êtes dans WhatsApp, TikTok ou Facebook. Ouvrez d'abord ce lien dans <b>Safari</b> (menu ••• puis « Ouvrir dans Safari »), ou copiez le lien et collez-le dans Safari.</p>` : "")
-      + `<ol><li><span class="n">1</span>${SHARE}<span>Touchez <b>Partager</b> en bas de Safari<br><small>(ou « ••• » puis Partager)</small></span></li>`
-      + `<li><span class="n">2</span>${ADD}<span>Choisissez <b>« Sur l'écran d'accueil »</b><br><small>faites glisser la liste vers le haut si besoin</small></span></li>`
-      + `<li><span class="n">3</span><span>Touchez <b>Ajouter</b>. L'icône Mali Prix apparaît avec vos applis.</span></li></ol>`
-      + `<div class="btns"><button class="plain" type="button" data-copy>Copier le lien</button><button class="gold" type="button" data-close>J'ai compris</button></div>`
-      + `<div class="arrow" aria-hidden="true">Partager est ici<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v15M5 12l7 7 7-7"/></svg></div>`;
-  }
-  function androidHtml() {
-    return head("Mali Prix Global sur Android", "Gratuit · l'application complète")
-      + `<div class="btns" style="margin-bottom:12px"><a class="gold" href="${APK}" target="_blank" rel="noopener">Télécharger l'application Android</a></div>`
-      + `<p class="warn">Le téléchargement démarre tout de suite. Ouvrez ensuite le fichier Mali-Prix-Global.apk et touchez Installer.</p>`
-      + `<div class="btns"><button class="plain" type="button" data-close>Continuer sur le site</button></div>`;
-  }
-  function open() {
-    sheet.innerHTML = ios ? iosHtml() : androidHtml();
-    sheet.style.paddingBottom = ios ? "" : "calc(22px + env(safe-area-inset-bottom))";
-    box.classList.add("on"); pill.classList.remove("on");
-  }
-  function close() { box.classList.remove("on"); put(Date.now()); pill.classList.add("on"); }
-  box.addEventListener("click", e => {
-    if (e.target === box || e.target.closest("[data-close]")) { close(); return; }
-    const c = e.target.closest("[data-copy]");
-    if (c) {
-      const url = location.href.split("#")[0] + "#installer";
-      const ok = () => { c.textContent = "Lien copié"; }, ko = () => { c.textContent = "Copie impossible"; };
-      try { navigator.clipboard.writeText(url).then(ok, ko); } catch (er) { ko(); }
-    }
-  });
-  pill.addEventListener("click", open);
-  if (!standalone && (ios || android)) {
-    const asked = /installer/.test(location.hash);
-    if (asked || Date.now() - get() > 3 * 864e5) setTimeout(open, asked ? 300 : 1500);
-    else pill.classList.add("on");
-  }
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
-    try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {}
-  }
-}
 </script>
 </body>
 </html>
