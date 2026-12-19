@@ -1,5 +1,6 @@
 # Mali Prix Global, version iPhone : relit les dossiers Google Drive toutes les 15 minutes
-# et met à jour docs/donnees/catalogue.json (affiches, fiches, stock) quand il y a du nouveau.
+# et met à jour donnees/catalogue.json (affiches, fiches, stock) sur la branche gh-pages,
+# celle que GitHub Pages publie à https://maliprixglobal-droid.github.io/maliprix/
 name: Catalogue Mali Prix
 on:
   schedule:
@@ -19,13 +20,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
       - name: Lire Google Drive
-        run: python3 outils/catalogue.py docs/donnees
+        run: python3 outils/catalogue.py site/donnees
       - name: Enregistrer s'il y a du nouveau
+        working-directory: site
         run: |
           git config user.name "Mali Prix (catalogue)"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/donnees
+          git add donnees
           if git diff --cached --quiet; then echo "rien de nouveau"; exit 0; fi
           git commit -m "Catalogue : mise à jour des affiches"
           git push
