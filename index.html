@@ -1295,7 +1295,7 @@ let AIDX = null;
 function albumIndex() {
   const byId = {}, byKey = {}, list = ALBUMS();
   list.forEach(a => {
-    const al = { f: a.f, n: String(a.n || ""), ph: (Array.isArray(a.ph) ? a.ph : []).filter(x => /^[\w-]{20,}$/.test(x)).slice(0, 15), d: String(a.d || "").trim() };
+    const al = { f: a.f, n: String(a.n || ""), ph: (Array.isArray(a.ph) ? a.ph : []).filter(x => /^[\w-]{20,}$/.test(x)).slice(0, 24), d: String(a.d || "").trim() };
     byId[al.f] = al;
     [akey(al.n), clean(parseName(al.n).name || "")].forEach(k => { if (k && k.length >= 3 && !byKey[k]) byKey[k] = al; });
   });
