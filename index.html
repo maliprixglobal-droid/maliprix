@@ -571,6 +571,87 @@ html.dark .desc .dmore{color:var(--gold2)}
 .zvn{position:absolute;left:50%;top:64px;-webkit-transform:translateX(-50%);transform:translateX(-50%);font-size:12.5px;font-weight:600;background:rgba(20,26,40,.9);padding:5px 12px;border-radius:999px;pointer-events:none;display:none}
 .zv.multi .zvn{display:block}
 .zv.multi .zvld{top:100px}
+
+/* 2.7 : suggestions sous la barre de recherche */
+.sugg{background:#fff;border-radius:18px;box-shadow:var(--sh);margin:0 16px 12px;overflow:hidden}
+.sugg a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;padding:8px 12px;border-top:1px solid var(--line);color:var(--ink)}
+.sugg a:first-child{border-top:0}
+.sugg img{width:44px;height:44px;border-radius:11px;object-fit:cover;background:var(--bg);-webkit-flex:none;flex:none;margin-right:11px}
+.sugg .st{-webkit-box-flex:1;-webkit-flex:1;flex:1;min-width:0}
+.sugg .sn{display:block;font-size:14px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg .sn b{color:var(--navy);font-weight:700}
+.sugg .sp{display:block;font-size:12.5px;color:var(--mute);margin-top:2px}
+.sugg .sp.out{color:#c0392b}
+.sugg .i{width:16px;height:16px;color:var(--mute);-webkit-flex:none;flex:none;margin-left:8px}
+html.dark .sugg{background:var(--card);border:1px solid var(--line);box-shadow:none}
+html.dark .sugg .sn b{color:var(--gold2)}
+
+/* ===== 2.7 : nouvelle présentation ===== */
+:root{--bg:#f5f6f9;--soft:#eceef3;--line:#e6e8ee;--ink:#111827;--mute:#677086;--sh:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.07);--sh2:0 14px 34px rgba(12,26,58,.14)}
+html,body{font-family:Jakarta,Poppins,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;word-spacing:.06em}
+h1,h2,h3,.sh h2,.det h1,.ph h1,.hello h1,.offer b{letter-spacing:-.35px}
+.sh h2{font-size:19px;font-weight:800}
+.sh h2 small{letter-spacing:0;font-weight:500}
+.sh a{font-weight:700}
+/* En-tête */
+.hd{background:radial-gradient(120% 90% at 85% -10%,#2b4384 0%,#14275a 42%,#0b1736 100%);border-radius:0 0 32px 32px;box-shadow:0 18px 40px rgba(12,26,58,.18)}
+.sb{border-radius:20px;height:56px;box-shadow:0 12px 28px rgba(5,12,32,.28);-webkit-transition:transform .15s;transition:transform .15s}
+.sb:active{-webkit-transform:scale(.985);transform:scale(.985)}
+.rb{-webkit-transition:transform .15s,background .2s;transition:transform .15s,background .2s}
+.rb:active{-webkit-transform:scale(.92);transform:scale(.92)}
+/* Cartes produits */
+.card{border-radius:22px;border:1px solid rgba(17,24,39,.04);box-shadow:var(--sh);-webkit-transition:transform .18s,box-shadow .18s;transition:transform .18s,box-shadow .18s}
+.card:active{-webkit-transform:scale(.975);transform:scale(.975)}
+.card .pic{margin:7px 7px 0;border-radius:17px}
+.card .cb{padding:10px 12px 12px}
+.card .nm{font-size:13.2px;font-weight:600;color:var(--ink);letter-spacing:-.1px}
+.amt{font-size:16px;font-weight:800;letter-spacing:-.3px}
+.amt span{font-weight:700;color:var(--gold)}
+.add{width:38px;height:38px;border-radius:50%;background:var(--goldg);color:var(--navy);box-shadow:0 6px 14px rgba(201,150,28,.35);-webkit-transition:transform .15s;transition:transform .15s}
+.add:active{-webkit-transform:scale(.88);transform:scale(.88)}
+.badge{font-size:10.5px;letter-spacing:.2px;padding:4px 10px;box-shadow:0 4px 10px rgba(12,26,58,.18)}
+.fav{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgba(255,255,255,.86)}
+.fav:active{-webkit-transform:scale(.88);transform:scale(.88)}
+/* Pastilles et tuiles */
+.pill{height:42px;font-weight:600;border-color:transparent;box-shadow:var(--sh);-webkit-transition:background .2s,color .2s;transition:background .2s,color .2s}
+.pill.on{background:linear-gradient(135deg,#13275a,#0c1a3a);box-shadow:0 8px 18px rgba(12,26,58,.25)}
+.rc span{box-shadow:var(--sh);border:1px solid rgba(17,24,39,.04)}
+.ctile,.box,.ccard,.perks,.ci,.sugg{border-radius:22px;box-shadow:var(--sh);border:1px solid rgba(17,24,39,.04)}
+.offer{border-radius:26px;box-shadow:var(--sh2)}
+/* Boutons */
+.btn{border-radius:18px;height:52px;letter-spacing:-.1px;-webkit-transition:transform .15s,filter .2s;transition:transform .15s,filter .2s}
+.btn:active{-webkit-transform:scale(.97);transform:scale(.97)}
+.btn.gold{box-shadow:0 10px 22px rgba(201,150,28,.32)}
+.btn.green{box-shadow:0 10px 22px rgba(31,174,75,.28)}
+.btn.navy{box-shadow:0 10px 22px rgba(12,26,58,.25)}
+/* Barre du bas */
+.nav{height:68px;border-radius:34px;background:rgba(12,26,58,.96);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 16px 36px rgba(12,26,58,.38);border:1px solid rgba(255,255,255,.06)}
+.nav a{-webkit-transition:background .25s,color .25s,padding .25s;transition:background .25s,color .25s,padding .25s}
+.nav a.on{box-shadow:0 6px 16px rgba(201,150,28,.35)}
+/* Fiche produit */
+.pv{background:linear-gradient(180deg,#e9ecf3 0%,var(--bg) 100%);border-radius:0 0 34px 34px}
+.det h1{font-size:21px;font-weight:800;line-height:1.28}
+.det .big{font-size:28px;letter-spacing:-.6px}
+.det .big span{color:var(--gold)}
+.det .cat{background:rgba(201,150,28,.1);padding:4px 10px;border-radius:999px;font-size:12px}
+.obar{border-radius:26px 26px 0 0;box-shadow:0 -10px 30px rgba(12,26,58,.12);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);background:rgba(255,255,255,.97)}
+.obar .wa{border-radius:18px;box-shadow:0 8px 18px rgba(31,174,75,.3)}
+.ph{background:rgba(245,246,249,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.sfield{border-radius:18px;border:1.5px solid transparent;-webkit-transition:border-color .2s,box-shadow .2s;transition:border-color .2s,box-shadow .2s}
+.sfield:focus-within{border-color:var(--gold2);box-shadow:0 0 0 4px rgba(243,207,99,.22),var(--sh)}
+/* Entrée des pages */
+@-webkit-keyframes pgin{from{opacity:0;-webkit-transform:translateY(10px)}to{opacity:1;-webkit-transform:none}}
+@keyframes pgin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#app.pgin>*{-webkit-animation:pgin .28s cubic-bezier(.2,.7,.2,1) both;animation:pgin .28s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion:reduce){#app.pgin>*{-webkit-animation:none;animation:none}}
+/* Thème sombre */
+html.dark .card,html.dark .ctile,html.dark .box,html.dark .perks,html.dark .ci{border-color:var(--line)}
+html.dark .pill{box-shadow:none;border-color:var(--line)}
+html.dark .pv{background:linear-gradient(180deg,#121827 0%,var(--bg) 100%)}
+html.dark .ph{background:rgba(10,14,24,.9)}
+html.dark .obar{background:rgba(21,27,41,.97)}
+html.dark .nav{background:rgba(24,30,46,.94)}
+html.dark .fav{background:rgba(10,14,24,.72)}
 </style>
 <link rel="stylesheet" href="web.css">
 </head>
@@ -721,6 +802,10 @@ const BUILTIN = [
   {c: "cuisine", i: "p77", n: "Friteuse à air RAF R.5268", d: "9 litres, 2 200 W, garantie 3 ans", p: 65000},
   {c: "audio", i: "p78", n: "Enceinte portable OKOP KP-8013", d: "500 W, Bluetooth, étanche IPX6", p: 125000},
   {c: "cuisine", i: "p79", n: "Hachoir électrique Winning Star ST-5565", d: "12 litres, 1 800 W, bol inox", p: 60000},
+  {c: "cuisine", i: "p155", n: "Machine à gâteaux RAF R.260W", d: "1 400 W, chauffage des deux côtés, revêtement antiadhésif, garantie 3 ans", p: 35000},
+  {c: "menager", i: "p156", n: "Support mobile réglable pour réfrigérateur et machine à laver", d: "Réglable jusqu'à 60 × 60 cm, roulettes avec blocage, hauteur 10 cm, jusqu'à 138 kg", p: 12500},
+  {c: "maison", i: "p157", n: "Tondeuse professionnelle Kemei KM-809A", d: "Rechargeable sans fil, lame inox, affichage numérique", p: 20000},
+  {c: "audio", i: "p158", n: "Écouteurs sans fil LANGEER LGE-MINI", d: "Bluetooth 5.3, jusqu'à 22 h, réduction de bruit (ANC), noir ou blanc", p: 20000},
   {c: "audio", i: "p80", n: "Enceinte Bluetooth OKOP KP-8005", d: "Batterie 16 000 mAh, 350 W, lumière RGB", p: 100000},
   {c: "audio", i: "p81", n: "Enceinte Bluetooth OKOP KP-8006", d: "Batterie 6 000 mAh, 100 W, USB et carte TF", p: 65000},
   {c: "audio", i: "p82", n: "Enceinte Bluetooth OKOP KP-8010", d: "Batterie 12 000 mAh, 250 W, son 360°", p: 80000},
@@ -744,7 +829,7 @@ const BUILTIN = [
   {c: "maison", i: "p100", n: "Tondeuse de finition Kemei KM-2299", d: "Batterie 1 200 mAh, recharge USB", o: [["Noire", 18500], ["Dorée, corps en métal", 20000]]},
   {c: "maison", i: "p101", n: "Rasoir électrique Kemei KM-T228", d: "Double grille, écran LED, IPX6", p: 20000},
   {c: "maison", i: "p102", n: "Tondeuse professionnelle Kemei KM-2362", d: "Batterie 1 200 mAh, écran LCD", p: 17500},
-  {c: "maison", i: "p103", n: "Aspirateur professionnel Sonifer SF-2211", d: "21 litres, 2 100 W, eau et poussière", p: 65000},
+  {c: "maison", i: "p103", n: "Aspirateur professionnel Sonifer SF-2211", d: "21 litres, 2 100 W, aspiration à sec", p: 65000},
   {c: "cuisine", i: "p104", n: "Machine à café à capsules Sonifer SF-3579", d: "4 en 1, 19 bars, 1 400 W", p: 85000},
   {c: "maison", i: "p105", n: "Tondeuse bébé Kemei KM-1319", d: "Silencieuse, rechargeable", p: 10000},
   {c: "tv", i: "p106", n: "Téléviseur TCL 85 pouces Premium QLED", d: "Google TV, son Onkyo 2.1", p: 790000},
@@ -1736,13 +1821,31 @@ function searchList(t) {
   if (!words.length) return [];
   const out = [];
   ITEMS.forEach((it, j) => {
-    const nm = norm(it.n + " " + (it.o || []).map(o => o[0]).join(" "));
+    const nm0 = norm(it.n + " " + (it.o || []).map(o => o[0]).join(" ")), nm = nm0 + " " + nm0.replace(/[\s.\-]+/g, "");
     const hay = nm + " " + norm((it.d || "") + " " + (it.pts || []).join(" ") + " " + (it.dsc || "") + " " + catName(it.c));
     if (!words.every(w => wordHit(hay, w))) return;
     const sc = words.reduce((s, w) => { const k = wordRank(nm, w); return s + (k >= 0 ? 3 - Math.min(k, 2) * 0.5 : 1); }, 0) + (nm.indexOf(words[0]) === 0 ? 1 : 0);
     out.push([sc, j, it]);
   });
   return out.sort((a, b) => b[0] - a[0] || a[1] - b[1]).map(x => x[2]);
+}
+/* Met en gras, dans le nom, les mots tapés (sans tenir compte des accents ni des majuscules). */
+function markName(n, words) {
+  const src = String(n), low = Array.prototype.map.call(src, c => norm(c).charAt(0) || c).join("");
+  const on = new Array(src.length).fill(false);
+  words.forEach(w => { if (w.length < 1) return; let k = low.indexOf(w); if (k >= 0) for (let j = k; j < k + w.length && j < on.length; j++) on[j] = true; });
+  let h = "", b = false;
+  for (let j = 0; j < src.length; j++) { if (on[j] !== b) { h += on[j] ? "<b>" : "</b>"; b = on[j]; } h += esc(src[j]); }
+  return h + (b ? "</b>" : "");
+}
+function suggBox(list, t) {
+  const words = t.split(/\s+/).filter(Boolean);
+  const top = list.slice(0, 6);
+  if (!top.length) return "";
+  return `<div class="sugg" role="list" aria-label="Suggestions">${top.map(it => {
+    const out = isOut(it);
+    return `<a role="listitem" href="#p/${it.k}" data-sug="1"><img src="${esc(thumbOf(it))}" alt="" loading="lazy"><span class="st"><span class="sn">${markName(it.n, words)}</span><span class="sp${out ? " out" : ""}">${out ? "Rupture de stock" : (it.o ? "À partir de " : "") + esc(fmt(minOf(it)))}</span></span>${icon("i-chev")}</a>`;
+  }).join("")}</div>`;
 }
 function drawRes() {
   const t = norm(lastQ.trim());
@@ -1758,7 +1861,7 @@ function drawRes() {
   }
   const list = searchList(t);
   const ask = waLink("Bonjour Mali Prix Global, je cherche : " + lastQ.trim() + ". L'avez-vous ?");
-  res.innerHTML = `<div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "résultats" : "résultat"}</p></div>` +
+  res.innerHTML = suggBox(list, t) + `<div class="tools row"><p><b>${list.length}</b> ${list.length > 1 ? "résultats" : "résultat"}</p></div>` +
     (list.length ? grid(list) : `<div class="empty"><span class="ei">${icon("i-search")}</span><b>Aucun produit trouvé</b>Écrivez-nous sur WhatsApp, nous l'avons peut-être en stock.<a class="btn green" href="${esc(ask)}" target="_blank" rel="noopener">${icon("i-wa")}Demander « ${esc(lastQ.trim().slice(0, 30))} »</a></div>`);
 }
 
@@ -1954,7 +2057,7 @@ let inApp = false;
 /* 2.6 : sans réseau, un bandeau le dit ; au retour du réseau, l'application relit aussitôt les affiches. */
 window.addEventListener("offline", () => { if (curHash === "") redraw(); });
 window.addEventListener("online", () => { try { if (window.MPG && MPG.refresh) MPG.refresh(); } catch (e) {} if (curHash === "") redraw(); });
-window.addEventListener("hashchange", () => { inApp = true; route(); });
+window.addEventListener("hashchange", () => { inApp = true; route(); if (!SHOT) { app.classList.remove("pgin"); void app.offsetWidth; app.classList.add("pgin"); } });
 document.body.insertAdjacentHTML("afterbegin", BDEFS);
 rebuild();
 if (!SHOT && !load("mpg_seen", 0) && !location.hash) location.replace("#bienvenue");
