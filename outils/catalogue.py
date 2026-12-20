@@ -7,7 +7,10 @@ Fiches.java, Stock.java), car un navigateur n'a pas le droit de lire les pages
 de Google Drive directement :
   - liste les affiches du dossier public « Affiches Mali Prix », la plus récente d'abord ;
   - lit les fiches (fiche-<idAffiche>.json), le stock (stock-mali-prix.json) et le
-    repère de version (version-N) du dossier public « Fiches Mali Prix ».
+    repère de version (version-N) du dossier public « Fiches Mali Prix » ;
+  - 2.7 : lit les albums photos, c'est-à-dire les sous-dossiers du dossier des affiches :
+    leurs images (photos du produit) et leur fichier texte ou Google Doc (description),
+    comme Albums.java.
 Rien que la bibliothèque standard de Python. Si Drive ne répond pas, l'ancien
 catalogue est gardé tel quel.
 
@@ -26,6 +29,11 @@ FICHES = "1CiBIxllHkkCUBPLDiAM_VOOlTqz-9a-U"
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 
 FILE = re.compile(r"/file/d/([A-Za-z0-9_-]{20,})")
+LINK = re.compile(r"/(file/d|drive/folders|document/d)/([A-Za-z0-9_-]{20,})")
+IMAGE = re.compile(r"(?i).*\.(jpe?g|png|webp|heic|heif|gif|bmp)$")
+TEXT = re.compile(r"(?i).*\.(txt|text)$")
+OTHER = re.compile(r"(?i).*\.(mp4|mov|avi|mkv|3gp|webm|pdf|docx?|xlsx?|pptx?|zip|apk|mp3|m4a|wav|json)$")
+MAX_PHOTOS, MAX_TEXT = 15, 6000
 TITLE = re.compile(r'flip-entry-title"[^>]*>([^<]*)<')
 MOD = re.compile(r'flip-entry-last-modified"[^>]*>(?:\s*<[^>]+>)*\s*([^<]+?)\s*<')
 SKIP = re.compile(r"(?i).*\.(mp4|mov|avi|mkv|3gp|webm|pdf|docx?|xlsx?|pptx?|txt|zip|apk|mp3|m4a|wav)$")
@@ -75,6 +83,102 @@ def entries(html):
         a = starts[i]
         b = starts[i + 1] if i + 1 < len(ids) else min(len(html), a + 4000)
         out.append((fid, html[a:b]))
+    return out
+
+
+def links(html):
+    """Comme Albums.entries : [(sorte, id, titre, date)] ; sorte = file, folder ou doc."""
+    found, starts = [], []
+    seen = set()
+    for m in LINK.finditer(html or ""):
+        if m.group(2) in seen:
+            continue
+        seen.add(m.group(2))
+        kind = {"file/d": "file", "drive/folders": "folder"}.get(m.group(1), "doc")
+        found.append((kind, m.group(2)))
+        starts.append(m.start())
+    out = []
+    for i, (kind, fid) in enumerate(found):
+        a = starts[i]
+        b = starts[i + 1] if i + 1 < len(found) else min(len(html), a + 4000)
+        chunk = html[a:b]
+        tm, mm = TITLE.search(chunk), MOD.search(chunk)
+        out.append((kind, fid, unescape(tm.group(1)).strip() if tm else "", unescape(mm.group(1)).strip() if mm else ""))
+    return out
+
+
+def album_photos(es):
+    out = []
+    for kind, fid, title, _ in es:
+        if kind != "file" or len(out) >= MAX_PHOTOS:
+            continue
+        if title and (TEXT.match(title) or OTHER.match(title)):
+            continue
+        if title and not IMAGE.match(title) and "." in title[1:] and len(title) - title.rindex(".") <= 5:
+            continue
+        out.append(fid)
+    return out
+
+
+def album_text_entry(es):
+    doc = None
+    for e in es:
+        if e[0] == "file" and TEXT.match(e[2]):
+            return e
+        if e[0] == "doc" and doc is None:
+            doc = e
+    return doc
+
+
+def clean_text(s):
+    s = (s or "").replace("\ufeff", "").replace("\r\n", "\n").replace("\r", "\n")
+    s = re.sub(r"[ \t\xa0]+\n", "\n", s)
+    s = re.sub(r"\n{3,}", "\n\n", s).strip()
+    if len(s) > MAX_TEXT:
+        s = s[:MAX_TEXT].strip() + "…"
+    return s
+
+
+def read_text(entry):
+    kind, fid = entry[0], entry[1]
+    url = ("https://docs.google.com/document/d/%s/export?format=txt" % fid) if kind == "doc" else ("https://drive.google.com/uc?export=download&id=" + fid)
+    s = get(url, 64 * 1024)
+    t = s.strip()
+    if t.startswith("<!DOCTYPE") or t.lower().startswith("<html"):
+        raise IOError("page, pas du texte")
+    return s
+
+
+def albums(root_html, old, page=folder, text=read_text):
+    """Comme Albums.build : [{"f","n","ph","d","k"}] ; un dossier illisible garde son ancien album."""
+    prev = {o.get("f"): o for o in (old or []) if isinstance(o, dict) and o.get("f")}
+    out = []
+    for kind, fid, title, _ in links(root_html):
+        if kind != "folder":
+            continue
+        was = prev.get(fid)
+        try:
+            h = page(fid)
+            if not looks_like_folder(h):
+                raise IOError("pas un dossier")
+            es = links(h)
+        except Exception:
+            if was:
+                out.append(was)
+            continue
+        ph = album_photos(es)
+        d = album_text_entry(es)
+        key, txt = ("%s|%s" % (d[1], d[3]), "") if d else ("", "")
+        if d:
+            if was and was.get("k") == key:
+                txt = was.get("d", "")
+            else:
+                try:
+                    txt = clean_text(text(d))
+                except Exception:
+                    txt, key = (was.get("d", ""), was.get("k", "")) if was else ("", "")
+        if ph or txt:
+            out.append({"f": fid, "n": title, "ph": ph, "d": txt, "k": key})
     return out
 
 
@@ -186,12 +290,16 @@ def main(dest):
     except (OSError, ValueError):
         seen = {}
     now = int(time.time() * 1000)
-    cat = {k: old.get(k) for k in ("affiches", "fiches", "stock", "version")}
+    cat = {k: old.get(k) for k in ("affiches", "fiches", "stock", "version", "albums")}
 
     try:
         html = folder(AFFICHES)
         if looks_like_folder(html):
             cat["affiches"], seen = posters(html, seen, now)
+            try:
+                cat["albums"] = albums(html, old.get("albums"))
+            except Exception as e:
+                print("albums :", e)
     except Exception as e:  # pas de réseau : on garde l'ancienne liste
         print("affiches :", e)
 
@@ -231,7 +339,7 @@ def main(dest):
     except Exception as e:
         print("fiches :", e)
 
-    cat = {k: (v if v is not None else d) for (k, v), d in zip(cat.items(), ([], [], {"rupture": [], "reste": {}}, 0))}
+    cat = {k: (v if v is not None else d) for (k, v), d in zip(cat.items(), ([], [], {"rupture": [], "reste": {}}, 0, []))}
     same = all(old.get(k) == cat[k] for k in cat)
     if same and os.path.exists(cat_path):
         print("rien de nouveau")
@@ -241,7 +349,7 @@ def main(dest):
         json.dump(cat, f, ensure_ascii=False, separators=(",", ":"))
     with open(seen_path, "w", encoding="utf-8") as f:
         json.dump(seen, f, separators=(",", ":"))
-    print("catalogue mis à jour :", len(cat["affiches"]), "affiches,", len(cat["fiches"]), "fiches")
+    print("catalogue mis à jour :", len(cat["affiches"]), "affiches,", len(cat["fiches"]), "fiches,", len(cat["albums"]), "albums")
 
 
 if __name__ == "__main__":

@@ -24,6 +24,8 @@
     },
     posters: function () { return JSON.stringify(Array.isArray(cat.affiches) ? cat.affiches : []); },
     fiches: function () { return JSON.stringify(Array.isArray(cat.fiches) ? cat.fiches : []); },
+    /* 2.7 : albums photos et descriptions (sous-dossiers du dossier des affiches). */
+    albums: function () { return JSON.stringify(Array.isArray(cat.albums) ? cat.albums : []); },
     stock: function () { return JSON.stringify(cat.stock && typeof cat.stock === "object" ? cat.stock : {rupture: [], reste: {}}); },
     stockOn: function () { return false; },
     owner: function () { return false; },
@@ -31,7 +33,7 @@
       try { if (navigator.share) { navigator.share({text: String(t)}).catch(function () {}); return; } } catch (e) {}
       location.href = "https://wa.me/?text=" + encodeURIComponent(String(t));
     },
-    version: function () { return "2.6"; },
+    version: function () { return "2.7"; },
     /* Lien « Partager l'application » : l'adresse du site une fois publié, sinon la page de téléchargement Android. */
     page: function () { return /(^|\.)github\.io$|^localhost$/.test(location.hostname) ? BASE : "https://claude.ai/artifact/QBN9t8yKMequrWUXYnjkpW"; },
     refresh: function () { load(); }
@@ -49,7 +51,7 @@
     }).then(function (txt) {
       var o = JSON.parse(txt);
       if (!valid(o)) return;
-      var changed = JSON.stringify([o.affiches, o.fiches, o.stock]) !== JSON.stringify([cat.affiches, cat.fiches, cat.stock]);
+      var changed = JSON.stringify([o.affiches, o.fiches, o.stock, o.albums]) !== JSON.stringify([cat.affiches, cat.fiches, cat.stock, cat.albums]);
       cat = o; lsSet(KEY, txt);
       if (changed && window.onPosters) { try { window.onPosters(); } catch (e) {} }
       news();
