@@ -525,6 +525,52 @@ html.dark .offl{background:rgba(243,207,99,.12);color:var(--gold2)}
 .shr .btn{margin-top:10px}
 .ver{text-align:center;font-size:11px;color:var(--mute);margin-top:-2px}
 .empty .btn+.btn{margin-top:10px}
+
+/* ===== 2.7 : album photos du produit, description qui s'ouvre et se ferme ===== */
+.gal{position:relative;width:72%;margin:0 auto;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(12,26,58,.22);background:#fff}
+.gal .badge{top:10px;left:10px;z-index:3}
+.gtr{display:-webkit-box;display:-webkit-flex;display:flex;overflow-x:auto;overflow-y:hidden;-webkit-scroll-snap-type:x mandatory;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+.gtr::-webkit-scrollbar{display:none}
+.gsl{-webkit-flex:0 0 100%;flex:0 0 100%;position:relative;padding:0;border:0;margin:0;background:#fff;scroll-snap-align:center;scroll-snap-stop:always;cursor:zoom-in}
+.gsl:before{content:"";display:block;padding-top:133.33%}
+.gsl img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;-webkit-user-drag:none}
+.gsl.ph img{object-fit:cover}
+.gtr{position:relative;z-index:0}
+.gcnt,.gal .zh,.gar,.gal .badge{-webkit-transform:translateZ(0);transform:translateZ(0)}
+.gcnt{position:absolute;right:10px;bottom:10px;z-index:3;background:rgba(12,26,58,.78);color:#fff;font-size:11.5px;font-weight:600;padding:4px 10px;border-radius:999px;pointer-events:none}
+.gal .zh{position:absolute;top:10px;right:10px;z-index:3;background:rgba(12,26,58,.78);color:#fff;font-size:11.5px;font-weight:500;padding:5px 10px 5px 8px;border-radius:999px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;pointer-events:none}
+.gal .zh .i{width:15px;height:15px;margin-right:4px}
+.gar{position:absolute;top:50%;z-index:3;width:34px;height:34px;margin-top:-17px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--navy);font-size:22px;line-height:32px;font-weight:600;box-shadow:0 2px 8px rgba(0,0,0,.18);display:none}
+.gpv{left:8px}.gnx{right:8px}
+.gar[disabled]{opacity:0;pointer-events:none}
+@media (hover:hover) and (pointer:fine){.gar{display:block}}
+.gdots{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin:12px auto 0;max-width:80%}
+.gdots button{width:8px;height:8px;border-radius:999px;background:rgba(12,26,58,.22);margin:0 3px;padding:0;-webkit-transition:width .2s,background .2s;transition:width .2s,background .2s}
+.gdots button.on{width:20px;background:var(--gold)}
+.pv .gdots+.stage{margin-top:4px}
+.stage i .i.cam{width:14px;height:14px}
+html.dark .gal{width:64%;box-shadow:0 34px 60px rgba(0,0,0,.65),0 0 0 1px rgba(243,207,99,.28);background:var(--card)}
+html.dark .gsl{background:#fff}
+html.dark .gdots button{background:rgba(255,255,255,.25)}
+html.dark .gdots button.on{background:var(--gold2)}
+.apg .gal{width:100%;margin-top:4px}
+.phc{position:absolute;left:8px;bottom:8px;z-index:2;background:rgba(12,26,58,.8);color:#fff;font-size:10.5px;font-weight:600;padding:2px 7px 2px 5px;border-radius:999px;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;pointer-events:none}
+.phc .i{width:13px;height:13px;margin-right:3px}
+.desc .dtx{margin-top:8px;font-size:14px;line-height:1.6;white-space:pre-line;word-wrap:break-word;overflow-wrap:anywhere;color:var(--ink)}
+.desc .dtx.cl{max-height:9.6em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);cursor:pointer}
+.desc .dmore{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--navy2);padding:6px 0;display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center}
+.desc .dmore .i{width:16px;height:16px;margin-left:4px;-webkit-transform:rotate(90deg);transform:rotate(90deg);-webkit-transition:transform .2s;transition:transform .2s}
+.desc .dmore.op .i{-webkit-transform:rotate(-90deg);transform:rotate(-90deg)}
+.desc .btn{margin-top:10px;height:46px}
+.desc .btn.line{background:transparent}
+html.dark .desc .dmore{color:var(--gold2)}
+.zvnav{position:absolute;top:50%;margin-top:-24px;width:44px;height:48px;border-radius:12px;background:rgba(20,26,40,.75);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:28px;line-height:44px;font-weight:600;display:none}
+.zv.multi .zvnav{display:block}
+.zvnav[disabled]{opacity:0;pointer-events:none}
+.zvprev{left:10px}.zvnext{right:10px}
+.zvn{position:absolute;left:50%;top:64px;-webkit-transform:translateX(-50%);transform:translateX(-50%);font-size:12.5px;font-weight:600;background:rgba(20,26,40,.9);padding:5px 12px;border-radius:999px;pointer-events:none;display:none}
+.zv.multi .zvn{display:block}
+.zv.multi .zvld{top:100px}
 </style>
 <link rel="stylesheet" href="web.css">
 </head>
@@ -539,6 +585,7 @@ html.dark .offl{background:rgba(243,207,99,.12);color:var(--gold2)}
   <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.8l1.6-2.2h6.2L16.7 7h2.8A1.5 1.5 0 0 1 21 8.5V18a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18z"/><circle cx="12" cy="13" r="3.6"/></symbol>
   <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M8 11h6M11 8v6"/></symbol>
   <symbol id="c-tout" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
   <symbol id="c-mobilier" viewBox="0 0 24 24"><path d="M3 9h18M5 9v10M19 9v10M13 9v6h6"/></symbol>
@@ -855,23 +902,28 @@ const ZV = (() => {
     <div class="zvst" id="zvst"><img id="zvimg" alt="" draggable="false"></div>
     <div class="zvtop row"><p class="fill" id="zvtt"></p><button type="button" class="zvx row" id="zvx">${icon("i-x")}Fermer</button></div>
     <p class="zvld" id="zvld" hidden>Chargement en haute qualité…</p>
+    <p class="zvn" id="zvn"></p>
+    <button type="button" class="zvnav zvprev" data-nav="-1" aria-label="Photo précédente">‹</button><button type="button" class="zvnav zvnext" data-nav="1" aria-label="Photo suivante">›</button>
     <p class="zvhint" id="zvhint"><span>Écartez deux doigts pour zoomer, ou touchez deux fois.<br>Glissez pour vous déplacer.</span></p>
     <div class="zvbar row"><button type="button" data-zs="-1" aria-label="Dézoomer">−</button><button type="button" data-zs="0" id="zvpct">Ajuster</button><button type="button" data-zs="1" aria-label="Zoomer">+</button></div>
   </div>`);
   const el = document.getElementById("zv"), st = document.getElementById("zvst"), img = document.getElementById("zvimg");
   const ld = document.getElementById("zvld"), hint = document.getElementById("zvhint"), pct = document.getElementById("zvpct");
   const z = {s: 1, tx: 0, ty: 0, W: 1, H: 1, bw: 1, bh: 1};
-  let open = false, token = 0, g = null, lastTap = null, hintT = 0, dragY = 0;
+  let open = false, token = 0, g = null, lastTap = null, hintT = 0, dragY = 0, dragX = 0;
+  /* 2.7 : plusieurs images (l'affiche puis les photos) : on glisse sur le côté pour passer à la suivante. */
+  let list = null, idx = 0, ttl = "", onClose = null;
+  const cnt = document.getElementById("zvn"), prevB = el.querySelector(".zvprev"), nextB = el.querySelector(".zvnext");
   const dims = () => [img.naturalWidth || 0, img.naturalHeight || 0];
   const measure = () => { z.W = st.clientWidth || window.innerWidth || 360; z.H = st.clientHeight || window.innerHeight || 640; const d = dims(); zFit(z, d[0], d[1]); img.style.width = z.bw + "px"; img.style.height = z.bh + "px"; };
   const draw = anim => {
     zClamp(z);
     img.style.transition = anim ? "transform .22s ease-out" : "none";
-    img.style.transform = "translate(" + z.tx + "px," + (z.ty + dragY) + "px) scale(" + z.s + ")";
+    img.style.transform = "translate(" + (z.tx + dragX) + "px," + (z.ty + dragY) + "px) scale(" + z.s + ")";
     pct.textContent = z.s > 1.02 ? Math.round(z.s * 100) + " %" : "Ajuster";
     el.style.background = dragY > 0 ? "rgba(5,7,13," + Math.max(.35, 1 - dragY / 400) + ")" : "";
   };
-  const reset = anim => { z.s = 1; z.tx = 0; z.ty = 0; dragY = 0; measure(); draw(anim); };
+  const reset = anim => { z.s = 1; z.tx = 0; z.ty = 0; dragY = 0; dragX = 0; measure(); draw(anim); };
   const pt = (t, r) => ({x: t.clientX - r.left, y: t.clientY - r.top});
   const begin = ts => {
     const r = st.getBoundingClientRect();
@@ -891,7 +943,8 @@ const ZV = (() => {
       const a = pt(ts[0], r), dx = a.x - g.x, dy = a.y - g.y;
       if (Math.abs(dx) > 8 || Math.abs(dy) > 8) g.moved = true;
       if (z.s > 1.01) { z.tx = g.tx + dx; z.ty = g.ty + dy; dragY = 0; }
-      else dragY = Math.max(0, dy);
+      else if (!g.v && list && (g.h || (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)))) { g.h = true; dragX = dx; dragY = 0; }
+      else { if (Math.abs(dy) > 10) g.v = true; dragY = Math.max(0, dy); }
       draw(false);
     }
   };
@@ -899,6 +952,7 @@ const ZV = (() => {
     if (left && left.length) { begin(left); return; }
     const was = g; g = null;
     if (!was) return;
+    if (was.m === "pan" && was.h) { const dx = dragX; dragX = 0; if (dx < -60 && step(1)) return; if (dx > 60 && step(-1)) return; draw(true); return; }
     if (was.m === "pan" && dragY > 110) { close(); return; }
     if (was.m === "pan" && !was.moved && Date.now() - was.t < 300 && ch && ch[0]) {
       const r = st.getBoundingClientRect(), p = pt(ch[0], r), now = Date.now();
@@ -917,6 +971,8 @@ const ZV = (() => {
   st.addEventListener("wheel", e => { e.preventDefault(); const r = st.getBoundingClientRect(); zAt(z, z.s * (e.deltaY < 0 ? 1.25 : 0.8), e.clientX - r.left, e.clientY - r.top); draw(false); }, {passive: false});
   el.addEventListener("click", e => {
     if (e.target.closest("#zvx")) { close(); return; }
+    const nv = e.target.closest("[data-nav]");
+    if (nv) { step(+nv.dataset.nav); return; }
     const b = e.target.closest("[data-zs]");
     if (b) { const k = +b.dataset.zs; if (!k) reset(true); else { zAt(z, z.s * (k > 0 ? 1.6 : 1 / 1.6), z.W / 2, z.H / 2); draw(true); } hideHint(); }
   });
@@ -924,12 +980,9 @@ const ZV = (() => {
   const refit = () => { if (!open) return; const s0 = z.s, cx = (z.W / 2 - z.tx) / (z.bw * s0), cy = (z.H / 2 - z.ty) / (z.bh * s0); measure(); z.tx = z.W / 2 - cx * z.bw * s0; z.ty = z.H / 2 - cy * z.bh * s0; draw(false); };
   img.addEventListener("load", refit);
   window.addEventListener("resize", refit);
-  function show(lo, hi, title) {
+  function paint(lo, hi) {
     const my = ++token;
-    open = true; el.hidden = false; document.body.classList.add("zvon");
-    document.getElementById("zvtt").textContent = title || "";
     img.src = lo; reset(false);
-    hint.className = "zvhint"; clearTimeout(hintT); hintT = setTimeout(hideHint, 3500);
     ld.hidden = true;
     if (hi && hi !== lo) {
       ld.hidden = false;
@@ -939,8 +992,35 @@ const ZV = (() => {
       im.src = hi;
     }
   }
-  function close() { if (!open) return; open = false; token++; el.hidden = true; document.body.classList.remove("zvon"); g = null; dragY = 0; }
-  return {show: show, close: close, isOpen: () => open, state: () => z};
+  const label = () => {
+    document.getElementById("zvtt").textContent = ttl;
+    cnt.textContent = list ? (idx === 0 && list.poster ? "Affiche · " : "Photo · ") + (idx + 1) + " / " + list.length : "";
+    prevB.disabled = !list || idx <= 0; nextB.disabled = !list || idx >= (list ? list.length - 1 : 0);
+  };
+  function go(i) {
+    idx = i; label(); paint(list[i][0], list[i][1]);
+    [i - 1, i + 1].forEach(j => { if (list[j]) { const im = new Image(); im.src = list[j][0]; } });
+  }
+  function step(d) {
+    if (!list || !open) return false;
+    const j = idx + d;
+    if (j < 0 || j >= list.length) { draw(true); return false; }
+    go(j); hideHint(); return true;
+  }
+  function show(lo, hi, title, items, at, cb) {
+    open = true; el.hidden = false; document.body.classList.add("zvon");
+    list = items && items.length > 1 ? items : null;
+    ttl = title || ""; onClose = cb || null;
+    el.className = "zv" + (list ? " multi" : "");
+    hint.innerHTML = list ? "<span>Glissez sur le côté pour voir la photo suivante.<br>Écartez deux doigts pour zoomer.</span>" : "<span>Écartez deux doigts pour zoomer, ou touchez deux fois.<br>Glissez pour vous déplacer.</span>";
+    hint.className = "zvhint"; clearTimeout(hintT); hintT = setTimeout(hideHint, 3500);
+    if (list) go(Math.max(0, Math.min(list.length - 1, at || 0)));
+    else { idx = 0; label(); if (items && items.length === 1) { lo = items[0][0]; hi = items[0][1]; } paint(lo, hi); }
+  }
+  function close() { if (!open) return; open = false; token++; el.hidden = true; document.body.classList.remove("zvon"); g = null; dragY = 0; dragX = 0; const cb = onClose; onClose = null; if (cb) try { cb(idx); } catch (e) {} }
+  const many = (items, at, title, cb) => show(null, null, title, items, at, cb);
+  document.addEventListener("keydown", e => { if (!open) return; if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "Escape") close(); });
+  return {show: show, many: many, close: close, isOpen: () => open, state: () => z, index: () => idx, count: () => list ? list.length : 1};
 })();
 /* Touche Retour d'Android : ferme d'abord la visionneuse. */
 window.mpgBack = () => { if (ZV.isOpen()) { ZV.close(); return 1; } return 0; };
@@ -1040,7 +1120,7 @@ function amount(it) {
 function card(it, withCat, sub) {
   const out = isOut(it);
   return `<div class="card${out ? " rupt" : ""}">
-    <a class="pic" href="#p/${it.k}">${out ? `<span class="badge out">Rupture de stock</span>` : isLow(it) ? `<span class="badge low">${leftTxt(leftOf(it))}</span>` : badge(it)}<img src="${esc(thumbOf(it))}" alt="" loading="lazy"${imgErr(it)}></a>${heart(it.k)}
+    <a class="pic" href="#p/${it.k}">${out ? `<span class="badge out">Rupture de stock</span>` : isLow(it) ? `<span class="badge low">${leftTxt(leftOf(it))}</span>` : badge(it)}<img src="${esc(thumbOf(it))}" alt="" loading="lazy"${imgErr(it)}>${it.ph && it.ph.length ? `<span class="phc" aria-label="${photoWord(it.ph.length)}">${icon("i-cam")}${it.ph.length}</span>` : ""}</a>${heart(it.k)}
     <div class="cb">
       <a href="#p/${it.k}" class="nm">${esc(it.n)}</a>
       ${sub ? `<p class="ct when">${esc(sub)}</p>` : withCat ? `<p class="ct">${esc(catName(it.c))}</p>` : ""}
@@ -1199,6 +1279,38 @@ const FICHES = () => {
 const ficheModels = f => (Array.isArray(f.modeles) ? f.modeles : [])
   .map(m => [String((m && (m.nom || m.modele)) || "").trim(), priceVal(m && m.prix)])
   .filter(m => m[1] > 0);
+/* 2.7 : albums photos. Chaque sous-dossier du dossier « Affiches Mali Prix » est un album :
+   ses images sont les photos du produit, son fichier texte (ou Google Doc) la description.
+   Il va avec l'affiche dont le nom (sans le prix ni la catégorie) ou le nom du produit est le même que celui
+   du dossier, ou dont l'identifiant est écrit dans le nom du dossier, ou dont la fiche dit "album":"<id du dossier>".
+   MPG.albums() = [{"f":"id du dossier","n":"nom du dossier","ph":["id photo",…],"d":"description"}] */
+const ALBUMS = () => {
+  if (SHOT) return SHOT_ALBUMS;
+  try { if (window.MPG && MPG.albums) { const l = JSON.parse(MPG.albums()); if (Array.isArray(l)) return l.filter(a => a && /^[\w-]{20,}$/.test(a.f)); } } catch (e) {}
+  return [];
+};
+const SHOT_ALBUMS = [{ f: "SHOTalbumxxxxxxxxxxxxxxxxxx", n: "Bureau direction", ph: ["SHOTp78xxxxxxxxxxxxxxxxxx", "SHOTp79xxxxxxxxxxxxxxxxxx", "SHOTp80xxxxxxxxxxxxxxxxxx"], d: "Bureau de direction en L, plateau épais finition bois.\nTiroirs à clé, passe-câbles, montage livré." }];
+const akey = s => clean(String(s || "").replace(/\.[a-z0-9]{2,5}$/i, ""));
+let AIDX = null;
+function albumIndex() {
+  const byId = {}, byKey = {}, list = ALBUMS();
+  list.forEach(a => {
+    const al = { f: a.f, n: String(a.n || ""), ph: (Array.isArray(a.ph) ? a.ph : []).filter(x => /^[\w-]{20,}$/.test(x)).slice(0, 15), d: String(a.d || "").trim() };
+    byId[al.f] = al;
+    [akey(al.n), clean(parseName(al.n).name || "")].forEach(k => { if (k && k.length >= 3 && !byKey[k]) byKey[k] = al; });
+  });
+  return { list: list.map(a => byId[a.f]).filter(Boolean), byId: byId, byKey: byKey };
+}
+function albumOf(p, name, f) {
+  const X = AIDX || (AIDX = albumIndex());
+  if (!X.list.length) return null;
+  if (f && f.album && X.byId[String(f.album).trim()]) return X.byId[String(f.album).trim()];
+  const withId = X.list.find(a => a.n.indexOf(p.id) >= 0);
+  if (withId) return withId;
+  const keys = [clean(parseName(p.n).name || ""), akey(p.n), clean(name || "")];
+  for (let j = 0; j < keys.length; j++) if (keys[j] && X.byKey[keys[j]]) return X.byKey[keys[j]];
+  return null;
+}
 function catFor(cat, catLabel, name) {
   let c = cat;
   if (!c && catLabel) {
@@ -1218,6 +1330,7 @@ function posterItems(list) {
   Object.keys(PCACHE).forEach(k => { PCACHE[k].live = false; });
   EXTRA = [];
   FMAP = FICHES();
+  AIDX = albumIndex();
   const out = [];
   list.forEach(p => {
     const r = parseName(p.n);
@@ -1247,6 +1360,9 @@ function posterItems(list) {
     it.pts = pts || undefined;
     it.d = desc || (pts ? pts.join(", ") : "");
     it.nw = pNew(p) ? 1 : 0; it.pr = promo ? 1 : 0;
+    const al = albumOf(p, name, f);
+    it.ph = al ? al.ph.filter(x => x !== p.id) : [];
+    it.dsc = (al && al.d) || (f && String(f.description || "").trim()) || "";
     out.push(it);
   });
   return out;
@@ -1280,17 +1396,21 @@ function postersView() {
 function posterView(id) {
   const p = POSTERS().find(x => x.id === id) || { id: id, n: "", t: 0 };
   const msg = "Bonjour Mali Prix Global, je suis intéressé(e) par cette affiche vue dans l'application : https://drive.google.com/file/d/" + id + "/view . Est-ce disponible ?";
+  const al = albumOf(p, pName(p), FMAP[id]), ph = al ? al.ph.filter(x => x !== id) : [];
   return pageHead(pName(p)) + `<div class="apg">
-    <button type="button" class="frame" id="pzbtn" aria-label="Voir l'affiche en grand"><img src="${esc(pImg(id, 1400))}" alt="Affiche : ${esc(pName(p))}"></button>
+    ${ph.length ? gallery(galOf(pImg(id, 1400), pImg(id, 2000), ph), pName(p)) : `<button type="button" class="frame" id="pzbtn" aria-label="Voir l'affiche en grand"><img src="${esc(pImg(id, 1400))}" alt="Affiche : ${esc(pName(p))}"></button>`}
     <button type="button" class="hint" data-zoom="1" style="display:block;width:100%">${icon("i-zoom")}Touchez l'affiche pour l'agrandir et zoomer</button>
+    ${al && al.d ? descBox(al.d) : ""}
     <a class="btn green" href="${esc(waLink(msg))}" target="_blank" rel="noopener">${icon("i-wa")}Commander sur WhatsApp</a>
     <p class="note row">${icon("i-truck")}<span><b>Note importante :</b> ${NOTE}</span></p>
   </div>` + foot();
 }
 function bindPoster(id) {
   const p = POSTERS().find(x => x.id === id);
-  const z = () => ZV.show(pImg(id, 1400), pImg(id, 2000), p ? pName(p) : "Affiche");
+  const al = p ? albumOf(p, pName(p), FMAP[id]) : null, ph = al ? al.ph.filter(x => x !== id) : [];
+  const z = (ph.length && bindGal(galOf(pImg(id, 1400), pImg(id, 2000), ph), p ? pName(p) : "Affiche")) || (() => ZV.show(pImg(id, 1400), pImg(id, 2000), p ? pName(p) : "Affiche"));
   Array.prototype.forEach.call(app.querySelectorAll("#pzbtn,[data-zoom]"), b => b.addEventListener("click", z));
+  bindDesc();
 }
 window.onPosters = () => {
   rebuild();
@@ -1434,11 +1554,70 @@ function catView(k) {
   ${grid(list)}${foot()}`;
 }
 
+/* ---------- 2.7 : galerie (l'affiche d'abord, puis les photos du produit) ---------- */
+/* L = [[petite image, image, image HD]] ; la 1re est l'affiche. */
+const galOf = (posterLo, posterHi, ph) => [[posterLo, posterLo, posterHi]].concat((ph || []).map(id => [pImg(id, 900), pImg(id, 1400), pImg(id, 2000)]));
+function gallery(L, alt, extra) {
+  const n = L.length;
+  return `<div class="gal" id="gal">${extra || ""}<div class="gtr" id="gtr">${L.map((s, j) => `<button type="button" class="gsl${j ? " ph" : ""}" data-gi="${j}" aria-label="${j ? "Photo " + j + " sur " + (n - 1) : "Affiche"} : voir en grand"><img src="${esc(s[0])}" alt="${j ? "Photo du produit" : "Affiche : " + esc(alt)}"${j > 1 ? ` loading="lazy"` : ""} draggable="false"></button>`).join("")}</div>
+    <span class="gcnt" id="gcnt">1 / ${n}</span><span class="zh">${icon("i-zoom")}Agrandir</span>
+    <button type="button" class="gar gpv" data-ga="-1" aria-label="Image précédente" disabled>‹</button><button type="button" class="gar gnx" data-ga="1" aria-label="Image suivante">›</button></div>
+  <div class="gdots" id="gdots">${L.map((s, j) => `<button type="button" data-gd="${j}"${j ? "" : ` class="on"`} aria-label="Image ${j + 1} sur ${n}"></button>`).join("")}</div>`;
+}
+const photoWord = n => n + (n > 1 ? " photos" : " photo");
+/* Relie la galerie : glisser, points, flèches, toucher = visionneuse à la même image. Renvoie la fonction « agrandir ». */
+function bindGal(L, title) {
+  const tr = document.getElementById("gtr");
+  if (!tr) return null;
+  const dots = document.getElementById("gdots"), cn = document.getElementById("gcnt"), gal = document.getElementById("gal");
+  const pv = gal.querySelector(".gpv"), nx = gal.querySelector(".gnx"), zl = L.map(s => [s[1], s[2]]);
+  zl.poster = true;
+  let cur = 0;
+  const set = j => {
+    cur = j; cn.textContent = (j + 1) + " / " + L.length;
+    Array.prototype.forEach.call(dots.children, (b, k) => { b.className = k === j ? "on" : ""; });
+    pv.disabled = j <= 0; nx.disabled = j >= L.length - 1;
+  };
+  const to = (j, smooth) => {
+    j = Math.max(0, Math.min(L.length - 1, j));
+    const x = j * (tr.clientWidth || 0);
+    try { tr.scrollTo({ left: x, behavior: smooth ? "smooth" : "auto" }); } catch (e) { tr.scrollLeft = x; }
+    set(j);
+  };
+  tr.addEventListener("scroll", () => { const w = tr.clientWidth || 1, j = Math.max(0, Math.min(L.length - 1, Math.round(tr.scrollLeft / w))); if (j !== cur) set(j); }, { passive: true });
+  const zoom = at => ZV.many(zl, at, title, j => { if (j !== cur) to(j, false); });
+  tr.addEventListener("click", e => { const b = e.target.closest("[data-gi]"); if (b) zoom(+b.dataset.gi); });
+  dots.addEventListener("click", e => { const b = e.target.closest("[data-gd]"); if (b) to(+b.dataset.gd, true); });
+  gal.addEventListener("click", e => { const b = e.target.closest("[data-ga]"); if (b) { e.stopPropagation(); to(cur + +b.dataset.ga, true); } });
+  return () => zoom(cur);
+}
+/* Description : coupée après quelques lignes ; un toucher l'ouvre en entier, un autre la referme. */
+const DESC_CUT = 240;
+function descBox(t, ask) {
+  t = String(t || "").trim();
+  if (!t) return "";
+  const long = t.length > DESC_CUT || t.split("\n").length > 5;
+  return `<div class="box desc"><h2>Description</h2><div class="dtx${long ? " cl" : ""}" id="dtx">${esc(t)}</div>${long ? `<button type="button" class="dmore" id="dmore" aria-expanded="false" aria-controls="dtx"><span>Lire la suite</span>${icon("i-chev")}</button>` : ""}${ask || ""}</div>`;
+}
+function bindDesc() {
+  const t = document.getElementById("dtx"), b = document.getElementById("dmore");
+  if (!t || !b) return;
+  const tog = () => {
+    const op = t.classList.toggle("cl") === false;
+    b.className = "dmore" + (op ? " op" : ""); b.setAttribute("aria-expanded", op ? "true" : "false");
+    b.firstChild.textContent = op ? "Réduire" : "Lire la suite";
+    if (!op) { const r = t.closest(".desc").getBoundingClientRect(); if (r.top < 0) window.scrollBy(0, r.top - 70); }
+  };
+  b.addEventListener("click", tog);
+  t.addEventListener("click", () => { if (window.getSelection && String(window.getSelection())) return; tog(); });
+}
+
 /* ---------- Fiche produit ---------- */
 /* 2.6 : « Points clés » quand on les connaît ; sinon on dit franchement que tout est sur l'affiche, avec un bouton pour l'agrandir. */
 const askMsg = it => `Bonjour Mali Prix Global, j'ai une question sur : ${nameOf(it)} (${fmt(priceOf(it))}).` + (it.img ? ` (affiche : https://drive.google.com/file/d/${it.img}/view)` : "") + " Ma question : ";
 function featBox(it) {
-  const pts = it.d || it.pts ? specs(it) : [];
+  const pts = it.dsc ? (it.pts || []).filter(x => x !== it.dsc) : it.d || it.pts ? specs(it) : [];
+  if (it.dsc && !pts.length) return "";
   const zoomBtn = `<button type="button" class="btn line" data-zoom="1">${icon("i-zoom")}Agrandir l'affiche</button>`;
   const ask = `<a class="btn line" href="${esc(waLink(askMsg(it)))}" target="_blank" rel="noopener">${icon("i-wa")}Poser une question sur WhatsApp</a>`;
   if (pts.length) return `<div class="box feat"><h2>Points clés</h2><ul class="spec">${pts.map(s => `<li class="row">${icon("i-check")}<span>${esc(s)}</span></li>`).join("")}</ul>${it.img ? `<p class="nt2">Tous les détails sont aussi sur l'affiche.</p>${zoomBtn}` : ""}</div>`;
@@ -1451,8 +1630,9 @@ function prodView(k) {
   const opts = it.o ? `<div class="box"><h2>Choisir le modèle</h2><div class="opt" id="opt">${it.o.map((o, j) => `<button type="button" data-j="${j}"${j === it.sel ? ` class="on"` : ""}>${esc(o[0])}<small>${esc(fmt(o[1]))}</small></button>`).join("")}</div></div>` : "";
   return `<div class="pv">
     <div class="tb row"><a class="rb lt" href="#c/${it.c}" data-back="1" aria-label="Retour">${icon("i-back")}</a><div class="row">${heart(it.k, "rb lt")}<button type="button" class="rb lt" data-share="${it.k}" aria-label="Partager">${icon("i-share")}</button></div></div>
-    <button type="button" class="frame" id="zbtn" aria-label="Voir l'affiche en grand">${badge(it)}<img src="${esc(bigOf(it))}" alt="Affiche : ${esc(it.n)}"><span class="zh">${icon("i-zoom")}Agrandir</span></button>
-    <button type="button" class="stage" data-zoom="1"><i>${icon("i-zoom")}Touchez pour agrandir et zoomer</i></button>
+    ${it.ph && it.ph.length ? gallery(galOf(bigOf(it), zoomOf(it), it.ph), it.n, badge(it)) + `
+    <button type="button" class="stage" data-zoom="1"><i>${icon("i-cam", "cam")}Glissez pour voir ${photoWord(it.ph.length)} du produit</i></button>` : `<button type="button" class="frame" id="zbtn" aria-label="Voir l'affiche en grand">${badge(it)}<img src="${esc(bigOf(it))}" alt="Affiche : ${esc(it.n)}"><span class="zh">${icon("i-zoom")}Agrandir</span></button>
+    <button type="button" class="stage" data-zoom="1"><i>${icon("i-zoom")}Touchez pour agrandir et zoomer</i></button>`}
   </div>
   <div class="det">
     <a class="cat" href="#c/${it.c}">${esc(catName(it.c))}</a>
@@ -1462,6 +1642,7 @@ function prodView(k) {
     <div class="ptrust row"><a href="#infos/livraison/${it.k}">${icon("i-truck")}Livraison<br>à Bamako</a><a href="#infos/gros/${it.k}">${icon("i-tag")}Prix de gros<br>et de détail</a><a href="#infos/sav/${it.k}">${icon("i-shield")}Service<br>après-vente</a></div>
     ${isOwner() ? ownerBox(it) : ""}
     ${opts}
+    ${descBox(it.dsc, `<a class="btn line" href="${esc(waLink(askMsg(it)))}" target="_blank" rel="noopener">${icon("i-wa")}Poser une question sur WhatsApp</a>`)}
     ${featBox(it)}
     <div class="box qty row"><h2>Quantité<small><a href="#infos/gros/${it.k}">Prix de gros pour les grandes quantités ›</a></small></h2>
       <div class="step row"><button type="button" data-d="-1" aria-label="Moins">${icon("i-minus")}</button><output id="qn">${it.q}</output><button type="button" class="pl" data-d="1" aria-label="Plus">${icon("i-plus")}</button></div></div>
@@ -1493,8 +1674,9 @@ function bindProd(it) {
     upd();
   });
   document.getElementById("addp").addEventListener("click", () => isOut(it) ? toast("Cet article est en rupture de stock") : addToCart(it.k, it.sel, it.q));
-  const z = () => ZV.show(bigOf(it), zoomOf(it), it.n);
+  const z = (it.ph && it.ph.length && bindGal(galOf(bigOf(it), zoomOf(it), it.ph), it.n)) || (() => ZV.show(bigOf(it), zoomOf(it), it.n));
   Array.prototype.forEach.call(app.querySelectorAll("#zbtn,[data-zoom]"), b => b.addEventListener("click", z));
+  bindDesc();
 }
 
 /* ---------- Panier ---------- */
@@ -1554,7 +1736,7 @@ function searchList(t) {
   const out = [];
   ITEMS.forEach((it, j) => {
     const nm = norm(it.n + " " + (it.o || []).map(o => o[0]).join(" "));
-    const hay = nm + " " + norm((it.d || "") + " " + (it.pts || []).join(" ") + " " + catName(it.c));
+    const hay = nm + " " + norm((it.d || "") + " " + (it.pts || []).join(" ") + " " + (it.dsc || "") + " " + catName(it.c));
     if (!words.every(w => wordHit(hay, w))) return;
     const sc = words.reduce((s, w) => { const k = wordRank(nm, w); return s + (k >= 0 ? 3 - Math.min(k, 2) * 0.5 : 1); }, 0) + (nm.indexOf(words[0]) === 0 ? 1 : 0);
     out.push([sc, j, it]);
