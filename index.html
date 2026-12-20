@@ -1370,6 +1370,7 @@ function posterItems(list) {
 function rebuild() {
   readStock();
   const pi = posterItems(POSTERS());
+  BUILTIN.forEach(it => { const al = AIDX && AIDX.list.length ? AIDX.byKey[clean(it.n)] : null; it.ph = al && al.ph.length ? al.ph : undefined; it.dsc = (al && al.d) || undefined; });
   ITEMS = pi.concat(BUILTIN);
   ALLCATS = CATS.concat(EXTRA);
   used = new Set(ITEMS.map(it => it.c));
@@ -1616,7 +1617,7 @@ function bindDesc() {
 /* 2.6 : « Points clés » quand on les connaît ; sinon on dit franchement que tout est sur l'affiche, avec un bouton pour l'agrandir. */
 const askMsg = it => `Bonjour Mali Prix Global, j'ai une question sur : ${nameOf(it)} (${fmt(priceOf(it))}).` + (it.img ? ` (affiche : https://drive.google.com/file/d/${it.img}/view)` : "") + " Ma question : ";
 function featBox(it) {
-  const pts = it.dsc ? (it.pts || []).filter(x => x !== it.dsc) : it.d || it.pts ? specs(it) : [];
+  const pts = it.dsc ? (it.pts || (!it.img && it.d ? specs(it) : [])).filter(x => x !== it.dsc) : it.d || it.pts ? specs(it) : [];
   if (it.dsc && !pts.length) return "";
   const zoomBtn = `<button type="button" class="btn line" data-zoom="1">${icon("i-zoom")}Agrandir l'affiche</button>`;
   const ask = `<a class="btn line" href="${esc(waLink(askMsg(it)))}" target="_blank" rel="noopener">${icon("i-wa")}Poser une question sur WhatsApp</a>`;
