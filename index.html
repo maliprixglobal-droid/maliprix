@@ -833,19 +833,19 @@ const BUILTIN = [
   {c: "cuisine", i: "p104", n: "Machine à café à capsules Sonifer SF-3579", d: "4 en 1, 19 bars, 1 400 W", p: 85000},
   {c: "maison", i: "p105", n: "Tondeuse bébé Kemei KM-1319", d: "Silencieuse, rechargeable", p: 10000},
   {c: "tv", i: "p106", n: "Téléviseur TCL 85 pouces Premium QLED", d: "Google TV, son Onkyo 2.1", p: 790000},
-  {c: "tv", i: "p107", n: "Support TV mobile, chariot en métal avec étagère", d: "Écrans de 50 à 100 pouces, jusqu'à 150 kg", p: 160000},
+  {c: "tv", i: "p107", x: 1, n: "Support TV mobile, chariot en métal avec étagère", d: "Écrans de 50 à 100 pouces, jusqu'à 150 kg", p: 160000},
   {c: "maison", i: "p108", n: "Station de vapeur électrique Sonifer SF-9112", d: "2 400 W, réservoir 1,5 litre", p: 55000},
   {c: "pro", i: "p109", n: "Machine automatique d'emballage verticale", d: "Pour liquides en sachets : eau, yaourt", p: 1310000},
-  {c: "tv", i: "p110", n: "Support mural pour téléviseur YSD-900", d: "Écrans de 60 à 120 pouces", p: 22500},
-  {c: "tv", i: "p111", n: "Support mural mobile pour téléviseur JR-502", d: "32 à 85 pouces, jusqu'à 65 kg", p: 30000},
-  {c: "tv", i: "p112", n: "Support mural pour téléviseur NS-400", d: "26 à 65 pouces, jusqu'à 40 kg", p: 18000},
+  {c: "tv", i: "p110", x: 1, n: "Support mural pour téléviseur YSD-900", d: "Écrans de 60 à 120 pouces", p: 22500},
+  {c: "tv", i: "p111", x: 1, n: "Support mural mobile pour téléviseur JR-502", d: "32 à 85 pouces, jusqu'à 65 kg", p: 30000},
+  {c: "tv", i: "p112", x: 1, n: "Support mural pour téléviseur NS-400", d: "26 à 65 pouces, jusqu'à 40 kg", p: 18000},
   {c: "cuisine", i: "p113", n: "Blender portable Sonifer SF-8175", d: "500 ml, rechargeable USB", p: 20000},
   {c: "menager", i: "p114", n: "Support mural pour climatiseur Tianzao TZ-500", d: "Pour unité extérieure de clim split", p: 10000},
   {c: "cuisine", i: "p115", n: "Friteuse à air RAF R.50001", d: "8 litres, 1 700 W, 12 programmes", p: 60000},
   {c: "menager", i: "p116", n: "Support mural pour climatiseur Tianzao TZ-460", d: "Pour climatiseurs de 1 à 2 CV", p: 7500},
   {c: "mobilier", i: "p117", n: "Pupitre de conférence moderne", d: "Finition effet bois, structure robuste", p: 165000},
   {c: "cuisine", i: "p118", n: "Mini robot pâtissier BOMA BM-133T", d: "260 W, 7 vitesses, bol 2 litres", p: 22500},
-  {c: "tv", i: "p119", n: "Support TV mobile sur roulettes", d: "Écrans de 32 à 65 pouces, avec étagère", p: 100000},
+  {c: "tv", i: "p119", x: 1, n: "Support TV mobile sur roulettes", d: "Écrans de 32 à 65 pouces, avec étagère", p: 100000},
   {c: "mobilier", i: "p120", n: "Bureau de direction moderne 140 cm", d: "Caisson latéral clair à 3 tiroirs, passe-câbles", p: 125000},
   {c: "info", i: "p121", n: "Téléphone sans fil Panasonic KX-TG1611FX", d: "Répertoire 50 contacts, écran rétroéclairé", p: 35000},
   {c: "mobilier", i: "p122", n: "Table de bureau exécutive 2,00 m", d: "Grand espace de rangement", p: 275000},
@@ -901,7 +901,8 @@ const app = document.getElementById("app");
 
 BUILTIN.forEach((it, k) => { it.k = k; it.sel = 0; it.q = 1; });
 /* 2.2 : ITEMS = produits des affiches qui ont un prix (en premier) + catalogue intégré. Voir rebuild(). */
-let ITEMS = BUILTIN;
+const LIVE = it => !!it && !it.x; // 2.8 : article retiré = x
+let ITEMS = BUILTIN.filter(LIVE);
 let ALLCATS = CATS;
 let used = new Set(ITEMS.map(it => it.c));
 let shownCats = CATS.filter(c => c[0] === "tout" || used.has(c[0]));
@@ -910,7 +911,7 @@ const catName = k => (ALLCATS.find(c => c[0] === k) || [k, k])[1];
 const inCat = k => ITEMS.filter(it => k === "tout" || it.c === k);
 const PCACHE = {};
 const keyOf = s => /^\d+$/.test(String(s)) ? +s : String(s);
-const byKey = k => typeof k === "number" || /^\d+$/.test(String(k)) ? BUILTIN[+k] : PCACHE[k] && PCACHE[k].live ? PCACHE[k] : undefined;
+const byKey = k => typeof k === "number" || /^\d+$/.test(String(k)) ? (LIVE(BUILTIN[+k]) ? BUILTIN[+k] : undefined) : PCACHE[k] && PCACHE[k].live ? PCACHE[k] : undefined;
 const thumbOf = it => it.img ? pImg(it.img, 480) : "t/" + it.i + ".webp";
 const bigOf = it => it.img ? pImg(it.img, 1400) : "z/" + it.i + ".webp";
 const zoomOf = it => it.img ? pImg(it.img, 2000) : "z/" + it.i + ".webp";
@@ -1121,10 +1122,10 @@ function save(key, val) {
   mem[key] = val;
   try { if (window.localStorage) localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
 }
-let CART = load("mpg_cart", []).filter(l => l && (typeof l.k === "string" || BUILTIN[l.k]));
-let FAV = load("mpg_fav", []).filter(k => typeof k === "string" || BUILTIN[k]);
+let CART = load("mpg_cart", []).filter(l => l && (typeof l.k === "string" || LIVE(BUILTIN[l.k])));
+let FAV = load("mpg_fav", []).filter(k => typeof k === "string" || LIVE(BUILTIN[k]));
 /* 2.6 : articles vus récemment (sur ce téléphone seulement). */
-let RECENT = load("mpg_recent", []).filter(k => typeof k === "string" || BUILTIN[k]);
+let RECENT = load("mpg_recent", []).filter(k => typeof k === "string" || LIVE(BUILTIN[k]));
 function noteSeen(k) { RECENT = [k].concat(RECENT.filter(x => x !== k)).slice(0, 12); save("mpg_recent", RECENT); }
 /* 2.6 : partager un article ou l'application (WhatsApp, SMS, Facebook…, au choix du téléphone). */
 const PAGE = (() => { try { if (window.MPG && MPG.page) { const u = String(MPG.page()); if (/^https:\/\//.test(u)) return u; } } catch (e) {} return "https://claude.ai/artifact/QBN9t8yKMequrWUXYnjkpW"; })();
@@ -1139,7 +1140,7 @@ function shareText(t) {
   location.href = "https://wa.me/?text=" + encodeURIComponent(t);
 }
 if (SHOT) {
-  const f = k => BUILTIN.findIndex(it => it.c === k);
+  const f = k => BUILTIN.findIndex(it => it.c === k && LIVE(it));
   const pick = [f("mobilier"), f("menager"), f("info"), f("cuisine")].filter(k => k >= 0);
   CART = pick.slice(0, 3).map((k, j) => ({k: k, sel: 0, q: j === 0 ? 2 : 1}));
   FAV = pick.concat([f("coffre"), f("tv")]).filter(k => k >= 0).slice(0, 4);
@@ -1308,7 +1309,7 @@ let WORDCAT = null;
 function guessCat(name) {
   if (!WORDCAT) {
     WORDCAT = {};
-    BUILTIN.forEach(it => clean(it.n).split(" ").forEach(w => { if (w.length >= 4 && !/^\d/.test(w)) { const m = WORDCAT[w] || (WORDCAT[w] = {}); m[it.c] = (m[it.c] || 0) + 1; } }));
+    BUILTIN.filter(LIVE).forEach(it => clean(it.n).split(" ").forEach(w => { if (w.length >= 4 && !/^\d/.test(w)) { const m = WORDCAT[w] || (WORDCAT[w] = {}); m[it.c] = (m[it.c] || 0) + 1; } }));
   }
   const score = {};
   clean(name).split(" ").forEach(w => { const m = WORDCAT[w]; if (m) for (const c in m) score[c] = (score[c] || 0) + m[c]; });
@@ -1456,7 +1457,7 @@ function rebuild() {
   readStock();
   const pi = posterItems(POSTERS());
   BUILTIN.forEach(it => { const al = AIDX && AIDX.list.length ? AIDX.byKey[clean(it.n)] : null; it.ph = al && al.ph.length ? al.ph : undefined; it.dsc = (al && al.d) || undefined; });
-  ITEMS = pi.concat(BUILTIN);
+  ITEMS = pi.concat(BUILTIN.filter(LIVE));
   ALLCATS = CATS.concat(EXTRA);
   used = new Set(ITEMS.map(it => it.c));
   shownCats = ALLCATS.filter(c => c[0] === "tout" || used.has(c[0]));
@@ -1852,7 +1853,7 @@ function drawRes() {
   const res = document.getElementById("res");
   if (!t) {
     const ideas = QIDEAS.filter(q => searchList(norm(q)).length).slice(0, 8);
-    const sug = byNew(POSTERS()).map(p => byKey("a" + p.id)).filter(Boolean).concat(BUILTIN.filter(it => it.pr)).filter((it, j, a) => a.indexOf(it) === j).slice(0, 6);
+    const sug = byNew(POSTERS()).map(p => byKey("a" + p.id)).filter(Boolean).concat(BUILTIN.filter(it => it.pr && LIVE(it))).filter((it, j, a) => a.indexOf(it) === j).slice(0, 6);
     res.innerHTML = (RQ.length ? `<p class="hint row"><span>Recherches récentes</span><button type="button" class="clr" data-clearq="1">Effacer</button></p><div class="qchips">${RQ.map(q => `<button type="button" data-q="${esc(q)}"><span>${icon("i-clock")}${esc(q)}</span></button>`).join("")}</div>` : "")
       + (ideas.length ? `<p class="hint">Idées de recherche</p><div class="qchips">${ideas.map(q => `<button type="button" data-q="${esc(q)}"><span>${icon("i-search")}${esc(q)}</span></button>`).join("")}</div>` : "")
       + `<p class="hint">Catégories</p><div class="pills">${realCats.map(([k, nm]) => `<a class="pill row" href="#c/${k}">${icon("c-" + k)}${esc(nm)}</a>`).join("")}</div>`
