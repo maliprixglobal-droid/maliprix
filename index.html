@@ -652,6 +652,42 @@ html.dark .ph{background:rgba(10,14,24,.9)}
 html.dark .obar{background:rgba(21,27,41,.97)}
 html.dark .nav{background:rgba(24,30,46,.94)}
 html.dark .fav{background:rgba(10,14,24,.72)}
+/* 2.9 : glisser vers le bas pour actualiser */
+.ptr{position:fixed;left:50%;top:-48px;width:42px;height:42px;margin-left:-21px;border-radius:50%;background:var(--card);box-shadow:0 4px 16px rgba(12,26,58,.28);z-index:9999;opacity:0;display:flex;align-items:center;justify-content:center;pointer-events:none;transition:transform .25s,opacity .25s}
+.ptr.drag{transition:none}
+.ptr i{width:20px;height:20px;border-radius:50%;border:3px solid var(--gold);border-top-color:transparent;display:block}
+.ptr.spin i{animation:ptrs .8s linear infinite}
+@keyframes ptrs{to{transform:rotate(360deg)}}
+/* 3.0 : interface plus moderne */
+.ctl{display:-webkit-box;display:-webkit-flex;display:flex;overflow-x:auto;padding:4px 12px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ctl::-webkit-scrollbar{display:none}
+.ctt{-webkit-flex:none;flex:none;width:92px;margin:0 2px;text-align:center;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.ctt .cic{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;width:64px;height:64px;margin:0 auto 7px;border-radius:22px;background:linear-gradient(145deg,#13275a,#0c1a3a);box-shadow:0 8px 18px rgba(12,26,58,.22);-webkit-transition:transform .15s;transition:transform .15s}
+.ctt .cic .i{width:28px;height:28px;color:var(--gold2)}
+.ctt:active .cic{-webkit-transform:scale(.9);transform:scale(.9)}
+.ctt b{display:block;font-size:11.5px;letter-spacing:-.1px;font-weight:600;line-height:1.25;max-height:2.5em;overflow:hidden}
+.ctt small{display:block;font-size:11px;color:var(--mute);margin-top:2px}
+html.dark .ctt .cic{background:linear-gradient(145deg,#1d2a4a,#141c30);border:1px solid rgba(243,207,99,.18);box-shadow:none}
+/* Recherche qui reste en haut quand on descend dans l'accueil */
+.qbar{position:fixed;left:0;right:0;top:0;z-index:35;padding:10px 14px;background:rgba(12,26,58,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 20px rgba(12,26,58,.3);-webkit-transform:translateY(-110%);transform:translateY(-110%);-webkit-transition:transform .25s;transition:transform .25s}
+.qbar.on{-webkit-transform:none;transform:none}
+.qbar a{display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;height:44px;border-radius:15px;background:#fff;padding:0 14px;color:var(--mute);font-size:14px}
+.qbar a .i{width:20px;height:20px;color:var(--navy);margin-right:10px}
+html.dark .qbar{background:rgba(10,14,24,.94)}
+html.dark .qbar a{background:#1a2238;color:var(--mute)}
+html.dark .qbar a .i{color:#fff}
+/* Image qui se charge : un reflet passe sur la carte */
+.card .pic:not(.ld),.frame:not(.ld){background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 70%);background-size:220% 100%;-webkit-animation:shim 1.3s linear infinite;animation:shim 1.3s linear infinite}
+html.dark .card .pic:not(.ld){background-image:linear-gradient(100deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.07) 50%,rgba(255,255,255,0) 70%)}
+@-webkit-keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.card .pic img{-webkit-transition:opacity .3s;transition:opacity .3s}
+/* Bouton « haut de page » */
+.totop{position:fixed;right:18px;bottom:96px;z-index:38;width:46px;height:46px;border-radius:50%;background:var(--goldg);color:var(--navy);box-shadow:0 8px 20px rgba(12,26,58,.3);display:-webkit-box;display:-webkit-flex;display:flex;-webkit-box-align:center;-webkit-align-items:center;align-items:center;-webkit-box-pack:center;-webkit-justify-content:center;justify-content:center;opacity:0;-webkit-transform:scale(.6);transform:scale(.6);pointer-events:none;-webkit-transition:opacity .2s,transform .2s;transition:opacity .2s,transform .2s}
+.totop.on{opacity:1;-webkit-transform:none;transform:none;pointer-events:auto}
+.totop .i{width:22px;height:22px;-webkit-transform:rotate(-90deg);transform:rotate(-90deg)}
+body.prod .totop,body.welc .totop,body.prod .qbar,body.welc .qbar{display:none}
+@media (prefers-reduced-motion:reduce){.card .pic:not(.ld){-webkit-animation:none;animation:none}}
 </style>
 <link rel="stylesheet" href="web.css">
 </head>
@@ -815,7 +851,7 @@ const BUILTIN = [
   {c: "maison", i: "p86", n: "Sèche-cheveux professionnel BOMA BM-312", d: "2 200 W, 3 températures", p: 25000},
   {c: "cuisine", i: "p87", n: "Cafetière électrique BOMA BM-6838", d: "1,5 litre, 650 W", p: 25000},
   {c: "cuisine", i: "p88", n: "Extracteur de jus 2 en 1 BOMA BM-991", d: "Extraction lente et presse-agrumes, 400 W", p: 65000},
-  {c: "info", i: "p89", n: "Onduleur Premax UPS 1500 VA", d: "900 W, protection et secours électrique", p: 85000},
+  {c: "info", i: "p89", x: 1, n: "Onduleur Premax UPS 1500 VA", d: "900 W, protection et secours électrique", p: 85000},
   {c: "cuisine", i: "p90", n: "Plaque de cuisson infrarouge BOMA BM-15", d: "2 500 W, commandes tactiles", p: 35000},
   {c: "maison", i: "p91", n: "Aspirateur BOMA BM-35V", d: "35 litres, 2 200 W, eau et poussière", p: 75000},
   {c: "maison", i: "p92", n: "Kit de toilettage Kemei KM-600 11 en 1", d: "Cheveux, barbe, corps et nez", p: 22500},
@@ -850,7 +886,7 @@ const BUILTIN = [
   {c: "info", i: "p121", n: "Téléphone sans fil Panasonic KX-TG1611FX", d: "Répertoire 50 contacts, écran rétroéclairé", p: 35000},
   {c: "mobilier", i: "p122", n: "Table de bureau exécutive 2,00 m", d: "Grand espace de rangement", p: 275000},
   {c: "info", i: "p123", n: "Imprimante HP LaserJet Pro MFP 4103dw", d: "3 en 1, jusqu'à 40 pages par minute", p: 335000},
-  {c: "info", i: "p124", n: "Imprimante Canon i-SENSYS MF3010", d: "Laser 3 en 1, cartouche Canon 725", p: 210000},
+  {c: "info", i: "p124", x: 1, n: "Imprimante Canon i-SENSYS MF3010", d: "Laser 3 en 1, cartouche Canon 725", p: 210000},
   {c: "info", i: "p125", n: "Imprimante HP LaserJet Pro 137fnw", d: "Laser noir et blanc, impression, copie, scan et fax", p: 235000},
   {c: "info", i: "p126", n: "Imprimante HP Color LaserJet Pro 3303sdw", d: "Laser couleur, 3 en 1", p: 380000},
   {c: "maison", i: "p127", n: "Fer à repasser BOMA BM-2805", d: "Fer sec 1 000 W, semelle en téflon", p: 15000},
@@ -1500,6 +1536,7 @@ function bindPoster(id) {
   bindDesc();
 }
 window.onPosters = () => {
+  HP = null;
   rebuild();
   const c = (curHash || "").split("/")[0];
   if (c === "recherche") drawRes();
@@ -1527,9 +1564,11 @@ function homeParts() {
   return {fl: fl, rec: rec, sel: sel, rows: rows};
 }
 const offBar = () => navigator.onLine === false ? `<p class="offl row">${icon("i-wifi")}<span>Pas de connexion internet : les nouveautés s'afficheront dès le retour du réseau.</span></p>` : "";
+let HP = null, HKEEP = false;
 function home() {
   const n = cartCount();
-  const P = homeParts();
+  const P = (HKEEP && HP) || homeParts();
+  HP = P;
   const bn = [
     ["b1", "menager", "Électroménager", "Réfrigérateurs, congélateurs, TV et ventilateurs"],
     ["b2", "cuisine", "Cuisine", "Micro-ondes, cafetières, autocuiseurs et jus"],
@@ -1554,7 +1593,7 @@ function home() {
   ${isOwner() ? `<a class="ownbar row" href="#vendeur">${icon("i-lock")}<span class="fill">Espace vendeur ouvert : touchez un article pour régler son stock</span>${icon("i-chev")}</a>` : ""}
   ${P.fl.length ? `<section class="sec nouv">${sh("Nouveautés", "Les derniers arrivages en premier", "#nouveautes", "Tout voir")}<div class="hs">${P.fl.map(fCard).join("")}</div></section>` : ""}
   <section class="sec">${sh("Catégories", "", "#cats")}
-    <div class="pills">${shownCats.map(([k, nm], j) => `<a class="pill row${j ? "" : " on"}" href="${k === "tout" ? "#c/tout" : "#c/" + k}">${icon("c-" + k)}${esc(k === "tout" ? "Tout" : nm)}</a>`).join("")}</div></section>
+    <div class="ctl">${shownCats.map(([k, nm]) => `<a class="ctt" href="#c/${k}"><span class="cic">${icon("c-" + k)}</span><b>${esc(k === "tout" ? "Tout voir" : nm)}</b><small>${k === "tout" ? ITEMS.length : inCat(k).length}</small></a>`).join("")}</div></section>
   ${P.rec.length ? `<section class="sec">${sh("Vus récemment", "", "")}<div class="hs">${P.rec.map(it => card(it)).join("")}</div></section>` : ""}
   ${P.sel.length ? `<section class="sec">${sh("Sélection pour vous", "Promotions et incontournables", "#c/tout")}${grid(P.sel)}</section>` : ""}
   ${biz()}`;
@@ -1979,11 +2018,13 @@ function drawNav() {
 }
 
 /* ---------- Navigation ---------- */
-const pos = {};
+const pos = {}, hpos = {};
 let curHash = null;
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  if (curHash !== null) pos[curHash] = window.scrollY;
+  if (curHash !== null) { pos[curHash] = window.scrollY; hpos[curHash] = Array.prototype.map.call(app.querySelectorAll(".hs"), e => e.scrollLeft); }
+  const back = pos[h] !== undefined;
+  HKEEP = back;
   curHash = h;
   const m = h.split("/");
   curTab = "home";
@@ -2017,6 +2058,8 @@ function route() {
   else { app.innerHTML = home(); startCarousel("bn", "bdots", 0, 5000); }
   drawNav();
   window.scrollTo(0, pos[h] || 0);
+  const hx = back && hpos[h];
+  if (hx) Array.prototype.forEach.call(app.querySelectorAll(".hs"), (e, j) => { if (hx[j]) e.scrollLeft = hx[j]; });
 }
 const redraw = () => { const y = window.scrollY; route(); window.scrollTo(0, y); };
 document.addEventListener("click", e => {
@@ -2045,7 +2088,7 @@ document.addEventListener("click", e => {
     const target = a.getAttribute("href").replace(/^#\/?/, "");
     if (a.dataset.back && inApp) { e.preventDefault(); history.back(); return; }
     if (a.dataset.r) { e.preventDefault(); location.replace("#" + target); return; }
-    delete pos[target];
+    delete pos[target]; delete hpos[target];
     if (target === curHash) { e.preventDefault(); window.scrollTo(0, 0); }
     return;
   }
@@ -2058,6 +2101,70 @@ let inApp = false;
 /* 2.6 : sans réseau, un bandeau le dit ; au retour du réseau, l'application relit aussitôt les affiches. */
 window.addEventListener("offline", () => { if (curHash === "") redraw(); });
 window.addEventListener("online", () => { try { if (window.MPG && MPG.refresh) MPG.refresh(); } catch (e) {} if (curHash === "") redraw(); });
+/* 2.9 : glisser vers le bas en haut de page pour actualiser. L'appli relit tout de suite le dossier des affiches
+   (MPG.pull) et le dit à la page quand c'est fini (onRefreshDone) ; les nouveautés arrivent en premier. */
+(() => {
+  const box = document.createElement("div"), ring = document.createElement("i");
+  box.className = "ptr"; box.appendChild(ring); document.body.appendChild(box);
+  let y0 = -1, x0 = 0, d = 0, busy = false, tm = 0;
+  const atTop = () => (window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0) <= 0;
+  const show = h => { box.style.transform = "translateY(" + Math.min(h, 100) + "px)"; box.style.opacity = String(Math.min(1, h / 60)); if (!busy) ring.style.transform = "rotate(" + Math.round(h * 4) + "deg)"; };
+  const hide = () => { box.classList.remove("drag", "spin"); box.style.transform = ""; box.style.opacity = "0"; ring.style.transform = ""; };
+  const end = () => { if (!busy) return; busy = false; clearTimeout(tm); hide(); window.scrollTo(0, 0); };
+  window.onRefreshDone = end;
+  const start = () => {
+    busy = true; box.classList.remove("drag"); box.classList.add("spin"); ring.style.transform = ""; show(70);
+    tm = setTimeout(end, 20000);
+    try {
+      if (window.MPG && MPG.pull) MPG.pull();
+      else { if (window.MPG && MPG.refresh) MPG.refresh(); clearTimeout(tm); tm = setTimeout(end, 2500); }
+    } catch (e) { end(); }
+  };
+  addEventListener("touchstart", e => {
+    y0 = -1;
+    if (busy || e.touches.length !== 1 || !atTop() || ZV.isOpen()) return;
+    y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; d = 0;
+  }, {passive: true});
+  addEventListener("touchmove", e => {
+    if (y0 < 0) return;
+    const dy = e.touches[0].clientY - y0, dx = Math.abs(e.touches[0].clientX - x0);
+    if (dy <= 0 || dx > dy || !atTop()) { if (d) hide(); d = 0; if (dy < -10 || dx > 20) y0 = -1; return; }
+    d = dy * 0.5; box.classList.add("drag"); show(d);
+  }, {passive: true});
+  const up = () => { if (y0 < 0) return; y0 = -1; if (d >= 60) start(); else hide(); d = 0; };
+  addEventListener("touchend", up, {passive: true});
+  addEventListener("touchcancel", up, {passive: true});
+})();
+/* 3.0 : recherche fixée en haut de l'accueil, bouton « haut de page », fin du reflet quand l'image est chargée. */
+(() => {
+  const qb = document.createElement("div");
+  qb.className = "qbar"; qb.innerHTML = `<a href="#recherche">${icon("i-search")}<span>Rechercher un produit…</span></a>`;
+  document.body.appendChild(qb);
+  const tt = document.createElement("button");
+  tt.type = "button"; tt.className = "totop"; tt.setAttribute("aria-label", "Revenir en haut"); tt.innerHTML = icon("i-chev");
+  document.body.appendChild(tt);
+  tt.addEventListener("click", () => { try { window.scrollTo({top: 0, behavior: "smooth"}); } catch (e) { window.scrollTo(0, 0); } });
+  const LIST = ["", "c", "nouveautes", "affiches", "recherche", "favoris"];
+  const look = () => {
+    const y = window.scrollY || document.documentElement.scrollTop || 0, c = (curHash || "").split("/")[0];
+    const top = c === "" ? document.querySelector("#app .top") : null;
+    qb.classList.toggle("on", !!top && y > top.offsetHeight - 40);
+    tt.classList.toggle("on", LIST.indexOf(c) >= 0 && y > 1400);
+  };
+  addEventListener("scroll", look, {passive: true});
+  addEventListener("hashchange", () => setTimeout(look, 30));
+  document.addEventListener("load", e => {
+    const t = e.target;
+    if (t && t.tagName === "IMG") { const p = t.closest(".pic,.frame"); if (p) p.classList.add("ld"); }
+  }, true);
+  document.addEventListener("error", e => {
+    const t = e.target;
+    if (t && t.tagName === "IMG") { const p = t.closest(".pic,.frame"); if (p) p.classList.add("ld"); }
+  }, true);
+  window.mpgLook = look;
+})();
+
+
 window.addEventListener("hashchange", () => { inApp = true; route(); if (!SHOT) { app.classList.remove("pgin"); void app.offsetWidth; app.classList.add("pgin"); } });
 document.body.insertAdjacentHTML("afterbegin", BDEFS);
 rebuild();

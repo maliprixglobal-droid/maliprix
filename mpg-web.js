@@ -33,7 +33,7 @@
       try { if (navigator.share) { navigator.share({text: String(t)}).catch(function () {}); return; } } catch (e) {}
       location.href = "https://wa.me/?text=" + encodeURIComponent(String(t));
     },
-    version: function () { return "2.7"; },
+    version: function () { return "3.0"; },
     /* Lien « Partager l'application » : l'adresse du site une fois publié, sinon la page de téléchargement Android. */
     page: function () { return /(^|\.)github\.io$|^localhost$/.test(location.hostname) ? BASE : "https://claude.ai/artifact/QBN9t8yKMequrWUXYnjkpW"; },
     refresh: function () { load(); }
